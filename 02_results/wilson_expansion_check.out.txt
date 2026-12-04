@@ -1,0 +1,6 @@
+violations: 0  max R/bound: 0.501919834811225
+a=0.50  rel.diff=2.601e-03
+a=0.20  rel.diff=6.666e-05
+a=0.10  rel.diff=4.167e-06
+a=0.05  rel.diff=2.605e-07
+ALL ASSERTIONS PASSED

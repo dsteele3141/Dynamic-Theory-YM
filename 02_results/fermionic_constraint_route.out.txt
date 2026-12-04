@@ -1,0 +1,60 @@
+==========================================================================
+fermionic_constraint_route.sage -- u4 = 0 as a constraint on the field
+==========================================================================
+  [PASS] 5D Clifford algebra with gamma^4 = -i g5
+  [PASS] g5 = diag(-1,-1,1,1): upper = left-handed
+  [PASS] chi = Mop psi = 0 selects the zero modes: left exp(-My) (4), right exp(-My) (4')
+  [PASS] the other solution exp(+My) (right) is not normalisable on the half-line: excluded
+
+[A] First or second class?  {chi, chi^dag} = Mop Mop^dag on the continuum
+  [PASS] {chi, chi^dag} = diag(m_n^2) on the partners
+  [PASS] spectrum >= M^2 > 0: invertible, so the constraint is SECOND CLASS
+    A second-class constraint generates no gauge symmetry, so there are no
+    Faddeev-Popov ghosts: the commuting-ghost route does not exist. (A fermionic
+    gauge symmetry would need a first-class part, i.e. zero modes of Mop Mop^dag
+    on the continuum; the gap M forbids them.)
+
+[B] Consistency: chi-dot = {chi, H} must vanish on chi = 0
+  [PASS] 4D kinetic term and every mass-axis-independent VECTOR coupling (gluon, W, Z, photon; Q16): kept
+  [PASS] gravity with a mass-axis-independent metric (G8): vierbein and spin-connection couplings kept
+  [PASS] mass-axis Hamiltonian h_4 = gamma^0 Mop (and sqrt(g) x Lagrangian): kept (acts on chi itself)
+  [PASS] Yukawa (4 x 4', Q13): kept iff M_A = M_B (universal M, as in u4_constraint_closure [A])
+  [PASS] A_4 coupling (psibar gamma^4 psi) violates it: A_4 = 0 by Q16
+  [PASS] radion coupling (psibar gamma^4 d_4 psi) violates it: g44 frozen by G3
+  [PASS] a one-field Dirac mass (psibar psi of one 5D field) violates it: absent (Q13)
+  [PASS] DT's weight exp(-K y): violation proportional to K (K = H0/c: negligible, cf. bulk_mode_cancellation [D])
+    Exactly the conditions found before (Q16, G3, G8, universal M) make the
+    constraint consistent: imposed on the FIELD it is preserved by every
+    interaction DT adopts. (u4_constraint_closure excluded it only on STATES.)
+
+[C] Measure: Grassmann delta x second-class factor (one zero mode, two partners)
+  [PASS] integral = det K det K^dag x A_00: partners removed, their couplings to the zero mode drop out
+    The standard measure for second-class constraints (Senjanovic) carries
+    sqrt(sdet{chi, chi^dag}) = 1/(det K det K^dag) for Grassmann constraints:
+    the continuum is removed with UNIT weight. No extra field, no statistics.
+
+[D] Is the constraint u4 = 0 itself?
+  [PASS] every partner has <p_4> = 0 (a standing wave): u4 = 0 in the mean holds for ALL modes
+    Classical u4 = 0 means p_4 = 0, i.e. 4D mass m = sqrt(M^2 + p_4^2) = M: the
+    EDGE of the continuum. The zero mode (m = 0) is instead the edge-bound state
+    (imaginary p_4 = iM). So chi = Mop psi = 0 is not u4 = 0; it is Q20 restated.
+  [PASS] classification done
+
+NET.
+  * Route B (Faddeev-Popov ghosts): NO. The field constraint chi = Mop psi = 0
+    is SECOND CLASS ({chi, chi^dag} >= M^2 > 0), so it has no gauge symmetry and
+    no ghosts; DT does not supply commuting statistics this way either.
+  * But the constraint itself is a better form of Q20 than the commuting mirror
+    field: it is CONSISTENT with every interaction DT adopts (exactly the
+    conditions Q16, G3, G8 and universal M found before), violated only at O(K)
+    by DT's weight, and with the standard second-class measure it removes the
+    continuum with unit weight. It adds no field and needs no statistics.
+  * It is not derived from u4 = 0: every mode has <p_4> = 0, and the zero mode
+    is the edge-bound state, not p_4 = 0. Q20 therefore stays an ANSATZ, now in
+    its minimal form: "matter fields are confined to the edge-bound state,
+    chi = Mop psi = 0, a consistent second-class constraint". The determinant
+    ratio det D_H / det D_O is an equivalent representation that adds a field.
+  * The statistics question becomes moot for the manuscript: the constraint
+    form needs no commuting field.
+
+ALL ASSERTIONS PASSED

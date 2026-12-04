@@ -1,0 +1,24 @@
+name = "dtym_bridge"
+version = "0.1.0"
+defaultTargets = ["DTShared", "YangMillsBridge"]
+
+[leanOptions]
+autoImplicit = false
+
+# Apache-2.0 upstream (yang-mills-group/OpenAI-YM-20261028), pinned to the
+# commit independently rebuilt and kernel-replayed on 11 Nov 2026.
+[[require]]
+name = "ym_core"
+git = "https://github.com/yang-mills-group/OpenAI-YM-20261028.git"
+rev = "3456e5e75cf8d4cd558955a5c7638fba2d68f464"
+
+[[lean_lib]]
+name = "YangMillsBridge"
+
+# DT modules shared with Dynamic-Theory-GR-SM: same relative paths, byte-identical
+# files (check: scripts/check_shared.sh). Mathlib-only, so they build on both
+# Lean 4.32.0 (here) and 4.34.1 (DT).
+[[lean_lib]]
+name = "DTShared"
+roots = ["Layer2.Lean.T2_1_Minkowski5D", "Layer3.Lean.T_Q14_ColourCommutant",
+  "Layer3.Lean.T_Q15_ColourNormalisation", "Layer3.Lean.T_Q16_GaugeRestriction"]

@@ -1,0 +1,67 @@
+==========================================================================
+partner_running.sage -- DT's partner continuum and the strong coupling
+==========================================================================
+
+[A] Partner modes on [0, L]: edge f_R(0) = 0, end f_R(L) = 0 (M = 1 units)
+  [PASS] partner modes are orthonormal: the y-independent gluon couples diagonally, no mixing
+  [PASS] zero mode orthogonal to every partner (pair production only, as in heavy_massaxis_partners [B])
+    => each partner mode is one complete colour-triplet Dirac flavour of mass
+       m_n = sqrt(M^2 + (n pi / L)^2), with the full gauge coupling g.
+
+[B] Flavour count and the one-loop beta function
+    L = 1      (units 1/M): asymptotic freedom lost at mu* = 3.296908 M
+    L = 10     (units 1/M): asymptotic freedom lost at mu* = 1.048187 M
+    L = 100    (units 1/M): asymptotic freedom lost at mu* = 1.000493 M
+    L = 10000  (units 1/M): asymptotic freedom lost at mu* = 1.000000 M
+  [PASS] mu* decreases to M as L grows: on DT's half-line (L -> oo) asymptotic freedom is lost just above M
+    L = 100    alpha_s(M) = 0.088  ->  Landau pole at mu = 1.52913 M
+    L = 1000   alpha_s(M) = 0.088  ->  Landau pole at mu = 1.09988 M
+    L = 10000  alpha_s(M) = 0.088  ->  Landau pole at mu = 1.02092 M
+    (mu_pole - M) ratios per factor 10 in L: 5.30, 4.78 (L^(-2/3) predicts 4.64)
+  [PASS] the Landau pole approaches M as L grows, like M (1 + c (ML)^(-2/3))
+
+[C] Screening: partner vacuum polarisation is extensive in L
+    L = 10   Delta(1/g^2) = 30.8484   ratio to L = 3.08484
+    L = 20   Delta(1/g^2) = 62.0932   ratio to L = 3.10466
+    L = 40   Delta(1/g^2) = 124.5827   ratio to L = 3.11457
+    L = 80   Delta(1/g^2) = 249.5618   ratio to L = 3.11952
+  [PASS] Delta(1/g^2) grows linearly with L: as L -> oo the low-energy coupling g^2 -> 0
+    This is the pathology of gauge_fields_halfline [C] (g_4^2 = g_5^2/L -> 0),
+    now induced radiatively by the partner continuum even for a 4D gauge field.
+
+[D] DT's scales
+    mass axis up to water    density: L = 2.74e-05 m,  L*M = 1.39e+14  ->  mu* - M ~ 2.6e-28 M
+    mass axis up to nuclear  density: L = 6.30e+09 m,  L*M = 3.19e+28  ->  mu* - M ~ 4.8e-57 M
+    mass axis up to Planck   density: L = 1.41e+89 m,  L*M = 7.16e+107  ->  mu* - M ~ 9.6e-216 M
+  [PASS] even cut at water density, L*M > 1e13: asymptotic freedom is lost within 1e-26 M of M
+
+[E] Escapes
+    (i) DT's measure weight w(y) = exp(-K y), K = K_gamma a0 = H0/c, in the gauge
+        coupling: by completeness the summed polarisation ~ (1/pi) int w^2 dy = 1/(2 pi K)
+        per unit sqrt(mu^2 - M^2): finite in L but proportional to 1/K.
+        K = 7.57e-27 1/m  ->  effective partner flavours per TeV ~ 1.1e+44
+  [PASS] DT's own weight (K = H0/c) does not rescue asymptotic freedom
+    (ii) a compact mass axis with L < (pi/Lambda)(10.5/12): all partners above Lambda.
+         Consistent, but then x^4 = gamma/a0 cannot range over physical densities.
+    (iii) a cancellation of the bulk modes (as Pauli-Villars fields do for
+         lattice domain-wall fermions): not present in DT; would be new structure.
+
+NET.
+  * Each of DT's coloured partner modes is a full-strength colour-triplet Dirac
+    flavour (orthonormal modes, y-independent gluon). On DT's half-line their
+    number below mu grows like (L/pi) sqrt(mu^2 - M^2) per quark field.
+  * Consequences at one loop: asymptotic freedom is lost just above M, a Landau
+    pole follows immediately, and the partners' vacuum polarisation, extensive in
+    L, screens the low-energy gluon coupling to zero as L -> oo.
+  * So DT's adopted 4D gluon (Q16) and its partner continuum (Q17) are not
+    compatible as they stand. DT needs one of: a compact mass axis below 1/Lambda
+    (abandoning x^4 = gamma/a0 over physical densities), a localising weight with
+    a MICROSCOPIC scale (DT's own exp(-K_gamma gamma) is cosmological and fails),
+    or a cancellation of the bulk modes (new structure).
+  * ADOPTED (ASSUMPTIONS.md Q20): only the zero mode of each 5D field is
+    dynamical. With no partners the colour sector is QCD with six flavours,
+    asymptotically free at all scales.
+  * Scope: one-loop, perturbative, interval regulator; the pure-gauge YM
+    construction describes DT's colour sector only below M.
+
+ALL ASSERTIONS PASSED

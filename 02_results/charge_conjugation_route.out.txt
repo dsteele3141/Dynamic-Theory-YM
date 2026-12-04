@@ -1,0 +1,49 @@
+==========================================================================
+charge_conjugation_route.sage -- does C supply the cancelling field?
+==========================================================================
+  [PASS] Williams' 8x8: 5D Clifford algebra
+
+[A] Charge conjugation C: C conj(G_j) C^-1 = -G_j (psi^c = C psi* solves the
+    Dirac equation with the same M and opposite charge)
+  [PASS] C exists (dimension of solutions: 2)
+  [PASS] C invertible and correct
+  [PASS] EVERY solution C swaps the blocks A <-> B and KEEPS the edge condition P+ (the hand)
+    => C maps H_A (block A, edge P+) to H_B: the lepton-doublet partner of
+       su2_from_5d [D] -- a physical field DT already uses (Q6, Q19), not O.
+       C also maps O_A to O_B: the opposite hand would form its own doublet.
+
+[B] Mass-axis reflection S: S G_mu S^-1 = G_mu (mu = 0..3), S G_4 S^-1 = -G_4
+  [PASS] S exists
+  [PASS] S invertible and flips gamma^4
+  [PASS] EVERY solution S swaps the blocks (one reflection exchanges the two 5D irreps) and FLIPS the edge P+ <-> P-
+
+[C] CP4 = C S (antilinear): within ONE block, chosen hand -> opposite hand
+  [PASS] CS keeps each block
+  [PASS] CS maps the edge P+ to P-: H_A -> O_A
+  [PASS] CS = charge conjugation (4D part) x reflection of the mass axis
+    So the opposite-hand field O is the CP4 image of the chosen field H. This
+    is the structural reason for the exact matching of bulk_mode_cancellation
+    [B] and [F]: every coupling invariant under CP4 is identical for H and O,
+    and DT's y-independent gauge, Higgs and gravitational couplings are.
+
+[D] Statistics
+    C, S and CS act on one-particle wavefunctions; on fields they map psi to
+    C psi*, S psi, ... and preserve canonical ANTIcommutators {psi, psi^dag} = 1.
+    A commuting O cannot be obtained from H by any of them.
+  [PASS] C and S are unitary up to scale: they map anticommuting fields to anticommuting fields
+
+NET.
+  * DT's charge conjugation C swaps Williams' two blocks and KEEPS the edge
+    condition: it maps the chosen field of block A to the chosen field of block B,
+    the lepton-doublet partner (Q6). It does not produce the opposite hand.
+  * The mass-axis reflection S flips the edge condition (and also swaps blocks);
+    combined, CP4 = C S maps the chosen hand to the opposite hand WITHIN a block.
+    That explains bulk_mode_cancellation [B], [F]: H and O are CP4 images, so all
+    of DT's CP4-invariant couplings (gauge, Higgs, gravity) match exactly.
+  * None of these maps changes statistics. The charge-conjugation route supplies
+    the cancelling field's equations and quantum numbers (O_A, O_B form a doublet
+    like H_A, H_B), NOT its commuting statistics. Verdict: NO (Q20 not derived).
+  * Remaining candidate: u4 = 0 as a FERMIONIC gauge constraint, whose
+    Faddeev-Popov ghosts would be commuting spinors (route B of the plan).
+
+ALL ASSERTIONS PASSED

@@ -1,0 +1,21 @@
+#: table_doi: 10.17182/hepdata.135073.v2/t54
+#: name: Strong Coupling at scale Q ATEEC (MMHT 2014)
+#: description: Fitted values for the strong coupling constant at scale Q extracted from ATEEC with MMHT 2014 PDF
+#: data_file: table_mmht_ateec.yaml
+#: keyword reactions: P P --> JETS
+#: keyword observables: ATEEC
+#: keyword cmenergies: 13000
+#: keyword phrases: Transverse Energy-Energy Correlations | Multijet Production | NNLO pQCD
+#: Re,$pp \rightarrow jets
+$Q$,$\alpha_{s}(Q)$ [],"sys,exp +","sys,exp -","sys,scale variation +","sys,scale variation -","sys,PDF parametrization +","sys,PDF parametrization -","sys,non-pQCD tuning +","sys,non-pQCD tuning -","sys,modelling +","sys,modelling -"
+650.85,0.0935,0.0008,-0.0008,0.0014,0,0.0007,-0.0007,0.0003,-0.0003,0,0
+758.99,0.0918,0.0008,-0.0008,0.0012,-6e-05,0.0007,-0.0007,0.0002,-0.0002,0,0
+866.06,0.0903,0.001,-0.001,0.0015,-0.0002,0.0007,-0.0007,0.0006,-0.0006,0.0001,-0.0001
+972.12,0.0887,0.001,-0.001,0.0012,-3e-05,0.0007,-0.0007,0.0004,-0.0004,0,0
+1076.7,0.0876,0.0011,-0.0011,0.0012,-9e-05,0.0007,-0.0007,0.0004,-0.0004,0,0
+1198.0,0.0874,0.0011,-0.0011,0.0009,-2e-08,0.0007,-0.0007,0.0004,-0.0004,0.0002,-0.0002
+1353.0,0.0843,0.0016,-0.0016,0.0013,-6e-05,0.0008,-0.0008,0.0004,-0.0004,0.0001,-0.0001
+1520.8,0.0844,0.0017,-0.0017,0.0009,-1e-05,0.0008,-0.0008,0.0007,-0.0007,0.0004,-0.0004
+1737.9,0.0819,0.0027,-0.0027,0.0013,-0.0003,0.0009,-0.0009,0.0004,-0.0004,0.0006,-0.0006
+2094.3,0.0783,0.0042,-0.0042,0.0006,0,0.0005,-0.0005,0.0001,-0.0001,0.0004,-0.0004
+

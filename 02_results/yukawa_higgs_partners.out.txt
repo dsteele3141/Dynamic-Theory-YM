@@ -1,0 +1,60 @@
+== 1. profiles: the Yukawa overlap is diagonal in partner level
+  ok: field-1 L profiles and field-2 R profiles obey the same operator -d^2/dy^2 + M^2
+  ok: zero mode obeys f'(0) = -M f(0) (both fields)
+  ok: zero mode is an eigenfunction, m^2 = 0
+  ok: partner k obeys f'(0) = -M f(0) (both fields)
+  ok: partner k is an eigenfunction, m^2 = M^2 + k^2
+  ok: zero mode of one field is orthogonal to every partner of the other: no zero-partner Yukawa
+  ok: completeness: zero mode + normalised partners resolve a test profile (Parseval)
+  ok: for M1 != M2 the zero-partner overlap is non-zero (vanishes at M1 = M2)
+== 2. one partner level: spectrum and Higgs couplings
+  ok: det of the level's mass matrix = m^2, independent of v
+  ok: mass eigenvalues m_1 m_2 = m^2 (split by the mixing)
+  ok: h->gg from a level at m = 1000 GeV is < 1e-3 of the top's (-2.4e-05)
+  ok: h->gg from a level at m = 5000 GeV is < 1e-3 of the top's (-3.8e-08)
+     zero-mode top: Yukawa and gauge couplings unchanged (no zero-partner overlap, section 1)
+== 3. Higgs self-energy of one level (exact one loop)
+  ok: 2k.(k+p) = (k^2-m^2) + ((k+p)^2-m^2) + 2m^2 - p^2 (1D stand-in for the 4-vector identity)
+  ok: Q >> m: a level contributes exactly as the zero-mode top
+  ok: Q << m: decoupling, n_eff = (2/15) Q^2/m^2 (dimension six)
+  ok: tail beyond u = 20 is (2/15)/u^2 to 1%
+     linear coefficient: exact c = 0.5397, step approximation 1
+  ok: tower sum is linear in Q above M with an O(1) coefficient (step approx. good to O(1))
+== 4. with the truncation: the SM one-loop beta functions from DT's field content
+  ok: Higgs hypercharge 1/2 is fixed by the top Yukawa with DT's Y_Q, Y_t
+  ok: gauge: b3 = -7, b2 = -19/6, b1 = 41/6 (as Electroweak.lean)
+  ok: each open partner level adds (8, 8, 40/3) to (b3, b2, b1)
+  ok: y_t gauge terms 8 g3^2, 9/4 g2^2, 17/12 g'^2 from DT's charges
+  ok: y_t self-coupling term 9/2 = 3/2 (fermion legs, vertex) + 3 (Higgs leg)
+  ok: lambda gauge terms -9 g2^2 lambda, -3 g'^2 lambda from C(H)
+  ok: lambda Yukawa terms -6 y_t^4 and +12 lambda y_t^2
+  ok: truncated (SM) running: y_t stays perturbative to M_Pl, y_t = 0.406
+     SM lambda turns negative at Q = 8.05e+07 GeV (one loop; the SM's metastability)
+  ok: SM lambda < 0 at 10^7-10^12 GeV (one loop crosses below the NNLO ~10^10)
+== 5. without the truncation: breakdown just above M
+     LM      M (GeV)  Q_break/M   first   Q(lambda<0)/M   lambda(M)
+     1       1e+04    86.99       g3      20.35           +0.065
+     1       1e+17    152.8       g'      -               -0.035
+     10      1e+04    8.896       g3      3.687           +0.065
+     10      1e+17    17.32       g'      -               -0.035
+     100     1e+04    1.973       g3      1.458           +0.065
+     100     1e+17    3.034       g'      -               -0.035
+     10000   1e+04    1.036       g3      1.019           +0.065
+     10000   1e+17    1.069       g'      -               -0.035
+  ok: every axis (LM >= 1): a coupling reaches 4 pi within a factor 200 above M
+  ok: longer axis -> earlier breakdown (L-enhanced)
+  ok: long axis: breakdown within 10% of M, so on the half-line (L = oo) at M itself
+  ok: where lambda(M) > 0, lambda turns negative before the Landau pole (-6 y_t^4 per level)
+== 6. below M: the T parameter of the tower
+  ok: check: SM top-bottom T = Nc m_t^2/(16 pi s^2 c^2 m_Z^2)
+  ok: check: degenerate vector-like doublet gives T = 0
+  ok: check: singlet top partner matches Dawson-Furlan
+  ok: one level: T > 0, falls as 1/m^2 (T = 1.28e-02 at 1 TeV)
+  ok: tower: T = kT L/(2M) for long axes (L-enhanced, dim six)
+     indicative bound T_tower < 0.2 (valid for M >> y_t v / sqrt 2):
+       LM = 10     M > 538 GeV
+       LM = 100    M > 1.78e+03 GeV
+       LM = 10000  M > 1.79e+04 GeV
+  ok: the bounds lie above 3 y_t v / sqrt 2 (1/m^2 form valid)
+  ok: T bound grows as sqrt(LM)
+ALL 37 CHECKS PASSED

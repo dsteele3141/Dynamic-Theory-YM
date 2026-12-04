@@ -1,0 +1,94 @@
+==========================================================================
+bulk_mode_cancellation.sage -- can DT cancel its own mass-axis continuum?
+==========================================================================
+
+[A] The two hands on [0, L]
+  [PASS] hand H partners solve the 5D Dirac equations with mass m
+  [PASS] hand O partners solve the 5D Dirac equations with mass m
+  [PASS] edge conditions at gamma = 0: H has f_R(0) = 0, O has f_L(0) = 0
+  [PASS] both quantised at k_n = n pi / L: identical masses m_n = sqrt(M^2 + k_n^2)
+  [PASS] zero modes: H has f_L = exp(-M y) at gamma = 0; O has f_R = exp(M (y - L)) at the far end
+    On DT's half-line (L -> oo) O's zero mode leaves the spectrum: O = continuum only.
+
+[B] Couplings to mass-axis-independent fields (Q16), L = 20, M = 1, modes 1..6
+  [PASS] vector (gluon, photon, Z) vertex matrix identical for H and O
+  [PASS] left-only (W) vertex matrix identical for H and O
+  [PASS] right-only vertex matrix identical for H and O
+  [PASS] Yukawa (4 x 4') vertex matrix identical for H and O
+  [PASS] vertices diagonal: vector 1, chiral 1/2 for every partner (no mixing)
+  [PASS] H zero mode does not mix with any partner (single-partner vertices vanish)
+
+[C] Opposite statistics: the continuum cancels mode by mode
+    Z = det D_H / det D_O. Equal masses [A] and equal vertices [B] in every
+    mass-axis-independent interaction: each H partner loop is cancelled by
+    the O loop. Example: the 1/g^2 shift of partner_running [C].
+    L = 10    H alone: Delta(1/g^2) =   30.848   H - O: 0.0e+00
+    L = 40    H alone: Delta(1/g^2) =  124.583   H - O: 0.0e+00
+    L = 160   H alone: Delta(1/g^2) =  499.520   H - O: 0.0e+00
+  [PASS] H alone: extensive in L (screening); H with opposite-statistics O: exactly 0
+    What remains is the H zero mode: QCD with six flavours, asymptotically free.
+
+[D] A mass-axis-dependent weight w(y) = exp(-K y) (DT's measure weight)
+    K = 1e-01  L =      200   H alone:      25.22   residual H - O: -1.4664
+    K = 1e-01  L =      400   H alone:      25.22   residual H - O: -1.4664
+    K = 1e-02  L =     2000   H alone:     267.94   residual H - O: -1.6504
+    K = 1e-02  L =     4000   H alone:     267.94   residual H - O: -1.6504
+    K = 1e-03  L =    20000   H alone:    2697.04   residual H - O: -1.6708
+    K = 1e-03  L =    40000   H alone:    2697.04   residual H - O: -1.6708
+  [PASS] H alone grows like 1/K (DT's K = H0/c: ~1e44 flavours/TeV)
+  [PASS] residual finite, independent of L and of K as K -> 0: O(1) flavour, no screening
+    Analytic: per mode -(2 M k / m^2) int w^2 sin(2ky) / L ~ -(M/m^2)/L; summed with
+    density L/pi: -(1/pi) int dk M/(M^2 + k^2) log(...), finite and K-free.
+    Residual depends on Lambda (cutoff) like O(1) heavy flavours of mass ~ M: harmless.
+
+[E] What DT supplies, and what it does not
+    SUPPLIED: the opposite hand (Q4 leaves exactly two chiral edge conditions),
+    its equations and spectrum, and Q16 (mass-axis-independent 4D fields), which
+    makes the coupling match [B] exact. Universal M (u4_constraint_closure [A])
+    keeps the zero modes from mixing with either tower.
+    NOT SUPPLIED: the opposite (commuting) statistics of the O field. A
+    commuting spinor has negative-norm states; the standard reading is that
+    H-partner/O-partner pairs are null (a nilpotent fermionic symmetry exchanging
+    the two degenerate towers, as in Parisi-Sourlas or BRST quartets), so the
+    physical states are the zero modes only. This is ARGUED here, not computed.
+  [PASS] inventory done
+
+[F] Gravity (G8: metric independent of the mass axis; G3: g44 frozen; g_a4 = 0)
+  [PASS] O partner n = (-1)^(n+1) x (H partner n reflected y -> L - y, left <-> right)
+    So any coupling to a mass-axis-INDEPENDENT field that is even under the
+    reflection (left <-> right, d_y -> -d_y) has identical vertex matrices for
+    H and O, up to the removable mode signs (-1)^(n+1).
+  [PASS] sqrt(g) x Lagrangian: vertex = diag(m_n) for both hands (stress-tensor kinetic part = vector vertex, [B])
+  [PASS] radion-type scalar psibar psi: equal after the mode signs (even under the reflection)
+  [PASS] psibar gamma^4 psi is ODD: its vertices flip sign (it couples to A_4, g_mu4: zero in DT)
+    DT's adopted conditions remove every odd coupling: A_4 = 0 (Q16) and g_mu4 = 0
+    (recovered GR sector, G8). The even ones (stress tensor, sqrt(g), a radion even
+    if g44 were not frozen by G3) match. Gravity therefore matches EXACTLY.
+  [PASS] partner vacuum energy (the source of a cosmological constant): extensive in L for H alone, 0 for H - O
+    A mass-axis-DEPENDENT metric would act like the weight of [D]; it is already
+    excluded by G8 (graviton_halfline.sage: no normalisable massless graviton).
+
+NET.
+  * DT's two allowed edge conditions (Q4) give two towers with identical masses
+    and, because DT's gauge and Higgs fields do not depend on the mass axis (Q16),
+    identical couplings to every 4D field. With the opposite hand given opposite
+    statistics, Z = det D_H / det D_O and the continuum cancels exactly, mode by
+    mode: the effective theory is the zero modes, i.e. the Standard Model's
+    content. This is the continuum form of domain-wall / overlap fermions.
+  * A mass-axis-dependent weight (DT's exp(-K gamma)) leaves only a finite,
+    L- and K-independent residual (O(1) heavy flavour), not the 1/K blow-up.
+  * So Q20 has a precise, local implementation that DT almost supplies: the
+    equations of the cancelling field come from Q4 and the exact matching from
+    Q16. The one missing ingredient is the statistics of the opposite-hand field.
+  * Status: Q20 stays an ANSATZ, but can be stated as "Z = det D_H / det D_O"
+    (the domain-wall reading) instead of "drop the continuum". It would become
+    derived only if DT supplied a reason for the commuting opposite-hand field.
+  * Gravity [F]: the opposite hand is the mirror image of the chosen one along
+    the mass axis, so every coupling that is even under that reflection matches.
+    DT's metric is mass-axis independent (G8) with g44 frozen and g_mu4 = 0, so
+    the stress-tensor, sqrt(g) and vacuum-energy couplings all match exactly; the
+    only odd couplings (to A_4, g_mu4) are absent in DT.
+  * Scope: one loop for [C], [D] and the vacuum energy, completeness approximation
+    in [D].
+
+ALL ASSERTIONS PASSED

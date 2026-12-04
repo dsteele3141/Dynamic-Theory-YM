@@ -1,0 +1,7 @@
+therm 0 plaq 0.690041
+therm 100 plaq 0.593727
+therm done 0.6s
+bin 1/4 plaq 0.593666  1.6s
+bin 2/4 plaq 0.594534  2.2s
+bin 3/4 plaq 0.594672  2.7s
+bin 4/4 plaq 0.593716  3.2s

@@ -1,0 +1,65 @@
+01_code/sage/alphas_running_bound.py:114: IntegrationWarning: The integral is probably divergent, or slowly convergent.
+  tail = quad(lambda kk: D(Q*Q, M*M + kk*kk) - D(MZ*MZ, M*M + kk*kk), a, math.inf,
+== 1. data
+  ok: ATLAS TEEC: 10 points, Q = 650.85 ... 2094.3 GeV
+  ok: covariance positive definite
+== 2. SM running
+    alpha_s(1 TeV) = 0.08848 from alpha_s(M_Z) = 0.118 (two loops)
+  ok: two-loop alpha_s(1 TeV) within 0.0880-0.0890 (three-loop value 0.0885)
+  ok: d(1/alpha)/d lnQ = 7/(2 pi) above m_t, up to two-loop terms
+== 3. partner term
+  ok: tower = continuum + endpoint term, Q=1500, M=500, l=50
+  ok: tower = continuum + endpoint term, Q=800, M=2000, l=100
+  ok: Q >> M: S grows linearly, slope 3/512 (eq:5drun)
+    so above M: d(1/alpha) ~ -(9/32) l Q/M, i.e. -0.28 per unit Q/M per unit l
+== 4. Standard Model fit
+    SM: chi2 = 10.76 for 10 points + prior, alpha_s(M_Z) = 0.1182
+  ok: SM describes the TEEC running (chi2 < 23.2, p > 1% for 10 dof)
+  ok: fitted alpha_s(M_Z) within 2 sigma of the world average
+== 5. sensitivity: injected partner signal is found
+    pseudo-data with M = 800 GeV, l = 10: chi2(SM) = 502.7, chi2(true) = 2.1e-15
+  ok: the true (M, l) fits the injected pseudo-data exactly
+  ok: the SM is rejected on the injected pseudo-data
+  ok: a scan in M recovers the injected M = 800 GeV
+== 6. 95% CL lower bounds on M (ATLAS TEEC)
+  ok: l = 1: M = 10 GeV excluded
+    l = L M =        1: M >    887.4 GeV   [linear (robust)]
+  ok: l = 3: M = 10 GeV excluded
+    l = L M =        3: M >     2263 GeV   [dimension-6 (counterterm-sensitive)]
+  ok: l = 10: M = 10 GeV excluded
+    l = L M =       10: M >     4821 GeV   [dimension-6 (counterterm-sensitive)]
+  ok: l = 30: M = 10 GeV excluded
+    l = L M =       30: M >     8681 GeV   [dimension-6 (counterterm-sensitive)]
+  ok: l = 100: M = 10 GeV excluded
+    l = L M =      100: M > 1.606e+04 GeV   [dimension-6 (counterterm-sensitive)]
+  ok: l = 1000: M = 10 GeV excluded
+    l = L M =     1000: M > 5.103e+04 GeV   [dimension-6 (counterterm-sensitive)]
+  ok: l = 10000: M = 10 GeV excluded
+    l = L M =    10000: M > 1.614e+05 GeV   [dimension-6 (counterterm-sensitive)]
+  ok: l = 1e+06: M = 10 GeV excluded
+    l = L M =    1e+06: M > 1.615e+06 GeV   [dimension-6 (counterterm-sensitive)]
+  ok: the bound on M grows with the length l
+  ok: for l = 1 the bound lies inside the data range (linear regime)
+  ok: for large l the bound scales as sqrt(l) (dimension-6 term l Q^2/M^2)
+  ok: l = 1: M = 10 GeV excluded
+  ok: l = 10000: M = 10 GeV excluded
+  ok: l = 1.07168: M = 10 GeV excluded
+  ok: l = 4.02321: M = 10 GeV excluded
+  ok: l = 2.45369: M = 10 GeV excluded
+  ok: l = 2.68306: M = 10 GeV excluded
+  ok: l = 2.70442: M = 10 GeV excluded
+  ok: l = 2.70131: M = 10 GeV excluded
+    the bound reaches the top data point Q = 2094 GeV at l = 2.7
+== 7. DT's lengths: l = L M with L at physical densities
+    water: L = 1.39e+11 /GeV -> M > 3.6e+17 GeV (dimension-6 regime)
+  ok: water: data push M far above the TeV scale (> 1e9 GeV)
+    nuclear: L = 3.19e+25 /GeV -> M > 8.3e+31 GeV (dimension-6 regime)
+  ok: nuclear: data push M far above the TeV scale (> 1e9 GeV)
+== 8. cross-check with the ATEEC extraction
+  ok: l = 1: M = 10 GeV excluded
+    l = 1: TEEC M > 887.4 GeV, ATEEC M > 509.3 GeV
+  ok: l = 1: TEEC and ATEEC bounds agree within a factor 2.5
+  ok: l = 100: M = 10 GeV excluded
+    l = 100: TEEC M > 1.606e+04 GeV, ATEEC M > 9381 GeV
+  ok: l = 100: TEEC and ATEEC bounds agree within a factor 2.5
+ALL 37 CHECKS PASSED

@@ -1,0 +1,12 @@
+YangMillsBridge (Dynamic Theory - Yang-Mills bridge)
+Copyright 2026 Douglas Steele
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+YangMillsBridge/SU3.lean and YangMillsBridge/ConcreteSU3.lean follow the structure of
+YM/Next/FOUNDATIONS/SU2.lean, YM/Examples/SU2.lean and ConcreteSU2.lean from
+https://github.com/yang-mills-group/OpenAI-YM-20261028 (commit
+3456e5e75cf8d4cd558955a5c7638fba2d68f464), Apache License 2.0. That project is a Lake
+dependency and is not redistributed here. Its own NOTICE and third-party licences
+apply to it.
+
+This sub-project is separate from the Dynamic Theory repository's MIT licence.

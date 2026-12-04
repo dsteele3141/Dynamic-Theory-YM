@@ -1,0 +1,42 @@
+==========================================================================
+u4_constraint_closure.sage -- can u4 = 0 remove the partners consistently?
+==========================================================================
+
+[A] Single-partner vertices (one partner leg, the others zero modes)
+  [PASS] gauge vertex zero mode -> partner (same field, same M): 0
+    weak (left-only) overlap, zero mode of A with partner of B: -(M1 - M2)*k/((M1^2 + k^2)*sqrt(M2^2 + k^2))
+  [PASS] chiral weak vertex: 0 for a common M in the doublet, nonzero for different M
+  [PASS] Yukawa vertex zero(A) -> partner(B): 0 for M_A = M_B, nonzero otherwise
+  [PASS] zero(A) x zero(B) Yukawa overlap 1/(M_A+M_B) != 0: fermion masses survive
+    => with ONE universal M, no vertex turns zero modes into a SINGLE partner.
+
+[B] Pair vertices: gauge field -> partner + antipartner
+    On an interval the partner modes are orthonormal (partner_running.sage [A]):
+    the gauge vertex <n|n> = 1 for EVERY partner n, so a gluon (or W, Z, photon)
+    couples to each partner pair with full strength.
+  [PASS] diagonal pair vertex <n|n> > 0 (here 20.000 before normalisation): pair creation allowed
+
+[C] Consequence for a u4 = 0 constraint
+    A physical-state constraint must commute with the Hamiltonian (as Gauss's
+    law does). 'No partners' does not: [B] gauge vertices change the partner
+    number by 2. What IS conserved, by [A] with universal M, is partner
+    number mod 2 (partner parity) - the pair rule of partner_stability.sage.
+    So u4 = 0 cannot be imposed on states. It can only be imposed on the FIELD
+    CONTENT: keep the zero mode, drop the continuum (a truncation ansatz,
+    or a cancellation of the bulk modes as in lattice domain-wall fermions).
+  [PASS] closure test done: single-partner vertices close (universal M), pair vertices do not
+
+NET.
+  * With one universal native mass M, every DT interaction (gauge, chiral weak,
+    Yukawa) has vanishing single-partner vertices: zero modes never turn into ONE
+    partner. Block-dependent M breaks this.
+  * But gauge bosons couple to partner PAIRS with full strength, so the
+    partner-free sector is not closed: 'no partners' is not conserved, only
+    partner parity is. u4 = 0 cannot be a constraint on physical states.
+  * The fix of partner_running.sage must therefore act on the field content:
+    either take as an ansatz that only the zero mode of DT's 5D field is dynamical
+    (the 5D field as the mechanism for chirality and charge, not a source of
+    particles), or supply a cancellation of the bulk modes (new structure).
+  * ADOPTED: the truncation ansatz (ASSUMPTIONS.md Q20).
+
+ALL ASSERTIONS PASSED

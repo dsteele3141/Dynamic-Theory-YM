@@ -1,0 +1,58 @@
+1. Group-theory engine
+  ok: 3 x 3bar has one singlet
+  ok: 3 x 3 x 3 has one singlet (epsilon)
+  ok: 8 x 8 has one singlet
+  ok: 8 x 8 x 8 has two singlets (f and d)
+  ok: dimensions 8, 6, 10
+  ok: Sym^2(2) has no singlet, Lambda^2(2) has one
+  ok: Lorentz: (1/2,0)x(1/2,0) contains a scalar, (1/2,0)x(0,1/2) does not
+
+2. DT's content
+  ok: 15 Weyl fields x 2 components x 3 generations
+  ok: gravitational and cubic hypercharge anomalies vanish
+  ok: charges as in Electroweak.lean (anomaly_free_three)
+  ok: psi psi~ is not a Lorentz scalar without D
+
+3. Every Lorentz-scalar gauge invariant of dimension <= 4
+  2456 monomials of dimension <= 4 enumerated
+    1                        1
+    D L L~                   9
+    D Q Q~                   9
+    D d d~                   9
+    D e e~                   9
+    D u u~                   9
+    D^2 H H~                 1
+    F^2                      6
+    H H~                     1
+    H L~ e~                  9
+    H Q u                    9
+    H Q~ d~                  9
+    H^2 H~^2                 1
+    H~ L e                   9
+    H~ Q d                   9
+    H~ Q~ u~                 9
+  ok: the invariants are exactly the Standard-Model terms (and nothing else)
+  ok: no fermion mass term psi psi (Dirac or Majorana): DT's content is chiral
+  ok: 54 complex Yukawa structures = 27 + h.c.: three 3x3 matrices Y_u, Y_d, Y_e
+  ok: no odd or hypercharged scalar potential term: V = mu^2|H|^2 + lambda|H|^4
+  ok: no F|H|^2 or dimension-4 dipole: gauge fields enter only through F^2 and D
+  ok: kinetic: one structure psi~_j sigma.D psi_i per (i,j)
+
+4. Beyond dimension 4 (contrast): what renormalisability forbids
+  ok: dimension 5: the Weinberg operator LLHH, a symmetric 3x3 matrix (6 complex) -- excluded
+  ok: a gauge-singlet fermion (absent in DT) would allow a Majorana mass: content matters
+
+5. Physical parameters
+  ok: baryon number leaves every Yukawa invariant (accidental)
+  ok: lepton number leaves every Yukawa invariant (accidental; per family in the mass basis)
+  ok: U(3)^5 (45 generators) acts on the Yukawas with rank 41: unbroken B, L_e, L_mu, L_tau
+  ok: ranks are generic (five random coupling points)
+  ok: with the anomalous theta shifts the rank is 42: B+L rotates theta_2 away
+  ok: B and L shift theta_2 equally (3/2), theta_3 not at all: B-L is exact, B+L removes theta_2
+  ok: 13 Yukawa parameters: 6 quark masses, 3 lepton masses, 3 CKM angles + 1 phase
+  ok: 14 = 13 + theta-bar (theta_3 - arg det Y_u Y_d)
+  ok: 19 physical parameters: the Standard Model's
+  + 1 vacuum energy (the constant term), which couples only through gravity: DT's Lambda
+  ok: bookkeeping of the enumerated invariants
+
+ALL 29 CHECKS PASSED
