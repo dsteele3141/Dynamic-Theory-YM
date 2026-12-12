@@ -36,16 +36,23 @@ figure{margin:1.5rem 0}figure img{max-width:100%;height:auto}
 figcaption{font-size:.9em;color:var(--mute)}
 mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}
 #refs{font-size:.9em}
+.down{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font:13px/1.5 system-ui,sans-serif;background:var(--pale);border:1px solid var(--rule);border-radius:6px;padding:.45rem .7rem;margin:.2rem 0 1rem}
+.down b{color:var(--acc);font-weight:600;margin-right:.25rem}
+a.tag.ex{background:#e3efe0;border-radius:3px;padding:0 .2em}
+.todo{color:var(--mute);font-style:italic}
+a.exl{font:600 12px system-ui,sans-serif;text-decoration:none;white-space:nowrap;margin-left:.3em}
+.abstract{background:var(--pale);padding:.6rem 1rem;border-radius:6px;margin:1rem 0}
+.cov{font:14px/1.5 system-ui,sans-serif}
 footer{color:var(--mute);font-size:.85em;border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem}
 </style>
 <script>window.MathJax={tex:{tags:"none"},svg:{fontCache:"global"},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();})}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
-<nav class="bridge" aria-label="Paper, supplement, explainer and code"><a href="https://www.preprints.org/manuscript/202612.0774/v1"><b>Paper ↑</b>Preprints.org v1 (manuscript)</a><a href="explainer.html"><b>Explainer</b>§8 as checked chunks, paper to code</a><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129"><b>Code ↓</b>GitHub, commit 1ec8129</a></nav>
+<nav class="bridge" style="grid-template-columns:repeat(3,minmax(0,1fr))" aria-label="Paper, supplement, explainer and code"><a href="manuscript.html"><b>Paper</b>Preprints.org v2, as a web page</a><a href="explainer.html"><b>Explainer</b>§8 as checked chunks, paper to code</a><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129"><b>Code</b>GitHub, commit 1ec8129</a></nav>
 <main>
 <h1 class="title">The Standard Model sector of Dynamic Theory beyond tree level</h1>
-<p class="sub">Supplementary Materials · Douglas Steele · web version with anchors; section, table and equation numbers are those of the <a href="https://doi.org/10.20944/preprints202612.0774.v1">PDF</a></p><nav aria-label="Contents"><ol style="list-style:none;padding:0"><li><a href="#sec:purpose">S1</a> Purpose and reproduction</li><li><a href="#sec:conv">S2</a> Conventions</li><li><a href="#sec:bridge">S3</a> The identifications in Lean</li><li><a href="#sec:partners">S4</a> The mass axis</li><li><a href="#sec:trunc">S5</a> The truncation ansatz</li><li><a href="#sec:gap">S6</a> Lattice clustering at strong coupling</li><li><a href="#sec:quarks">S7</a> Quarks</li><li><a href="#sec:ew">S8</a> The electroweak sector</li><li><a href="#sec:tools">S9</a> Verification tooling</li><li><a href="#sec:index">S10</a> Code index</li></ol></nav>
+<p class="sub">Supplementary Materials · Douglas Steele · web version with anchors; section, table and equation numbers are those of the <a href="https://doi.org/10.20944/preprints202612.0774.v2">PDF</a> (Preprints.org v2)</p><nav aria-label="Contents"><ol style="list-style:none;padding:0"><li><a href="#sec:purpose">S1</a> Purpose and reproduction</li><li><a href="#sec:conv">S2</a> Conventions</li><li><a href="#sec:bridge">S3</a> The identifications in Lean</li><li><a href="#sec:partners">S4</a> The mass axis</li><li><a href="#sec:trunc">S5</a> The truncation ansatz</li><li><a href="#sec:gap">S6</a> Lattice clustering at strong coupling</li><li><a href="#sec:quarks">S7</a> Quarks</li><li><a href="#sec:ew">S8</a> The electroweak sector</li><li><a href="#sec:tools">S9</a> Verification tooling</li><li><a href="#sec:index">S10</a> Code index</li></ol></nav>
 
 <section id="sec:purpose" class="level1">
 <h1><a class="hn" href="#sec:purpose">S1</a> Purpose and reproduction</h1>
@@ -574,6 +581,7 @@ x,y\rangle\)</span> (<code>quark_index</code>), so <span class="math inline">\(T
 <th style="text-align: left;">Tag</th>
 <th style="text-align: left;">File</th>
 <th style="text-align: left;">Content</th>
+<th>Explained in</th>
 </tr>
 </thead>
 <tbody>
@@ -581,196 +589,235 @@ x,y\rangle\)</span> (<code>quark_index</code>), so <span class="math inline">\(T
 <td><a class="hn" href="#tag-L1">L1</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/SU3.lean"><code>SU3</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/ConcreteSU3.lean"><code>ConcreteSU3</code></a></td>
 <td style="text-align: left;">SU(3) in the construction</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-L2">
 <td><a class="hn" href="#tag-L2">L2</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q14_ColourCommutant.lean"><code>T_Q14_ColourCommutant</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/ColourLink.lean"><code>ColourLink</code></a></td>
 <td style="text-align: left;">colour group</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-L3">
 <td><a class="hn" href="#tag-L3">L3</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q15_ColourNormalisation.lean"><code>T_Q15_ColourNormalisation</code></a></td>
 <td style="text-align: left;">normalisation, action density</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-L4">
 <td><a class="hn" href="#tag-L4">L4</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q16_GaugeRestriction.lean"><code>T_Q16_GaugeRestriction</code></a></td>
 <td style="text-align: left;">gauge field at the edge</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-L5">
 <td><a class="hn" href="#tag-L5">L5</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Spacetime.lean"><code>Spacetime</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Lorentz.lean"><code>Lorentz</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer2/Lean/T2_1_Minkowski5D.lean"><code>Layer2/Lean/T2_1_Minkowski5D</code></a></td>
 <td style="text-align: left;">metric, Lorentz group</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-L6">
 <td><a class="hn" href="#tag-L6">L6</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/WilsonPrescription.lean"><code>WilsonPrescription</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Observables.lean"><code>Observables</code></a></td>
 <td style="text-align: left;"><span class="math inline">\(\beta=6/g^2\)</span>, admissible density</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-L7">
 <td><a class="hn" href="#tag-L7">L7</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Existence.lean"><code>Existence</code></a></td>
 <td style="text-align: left;">endpoint</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-L8">
 <td><a class="hn" href="#tag-L8">L8</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/OneLoop.lean"><code>OneLoop</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/TraceField.lean"><code>TraceField</code></a></td>
 <td style="text-align: left;">running, trace anomaly</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-L9">
 <td><a class="hn" href="#tag-L9">L9</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/FreePhoton.lean"><code>FreePhoton</code></a></td>
 <td style="text-align: left;">Euclidean free photon</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-L10">
 <td><a class="hn" href="#tag-L10">L10</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/AxiomAudit.lean"><code>AxiomAudit</code></a></td>
 <td style="text-align: left;">audit, 397 declarations</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-S1">
 <td><a class="hn" href="#tag-S1">S1</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/scripts/wilson_expansion_check.sage"><code>wilson_expansion_check.sage</code></a></td>
 <td style="text-align: left;">plaquette expansion</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-S2">
 <td><a class="hn" href="#tag-S2">S2</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/scripts/free_F2_normalisation.sage"><code>free_F2_normalisation.sage</code></a></td>
 <td style="text-align: left;">free <span class="math inline">\(F^2\)</span> correlator</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-S3">
 <td><a class="hn" href="#tag-S3">S3</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/scripts/plaquette_continuum_check.py"><code>plaquette_continuum_check.py</code></a></td>
 <td style="text-align: left;">classical continuum step (numerical)</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-M1">
 <td><a class="hn" href="#tag-M1">M1</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/heavy_massaxis_partners.sage"><code>heavy_massaxis_partners.sage</code></a> (11)</td>
 <td style="text-align: left;">spectrum, zero mode, partners, size of <span class="math inline">\(M\)</span></td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-M2">
 <td><a class="hn" href="#tag-M2">M2</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_running.sage"><code>partner_running.sage</code></a> (7)</td>
 <td style="text-align: left;">earlier sharp-threshold count</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-M4">
 <td><a class="hn" href="#tag-M4">M4</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_5d_running.py"><code>partner_5d_running.py</code></a> (37)</td>
 <td style="text-align: left;">one-loop tower formula and its asymptotics, cut tower, weight rescaling, scales, one-loop bound</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-M5">
 <td><a class="hn" href="#tag-M5">M5</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/alphas_running_bound.py"><code>alphas_running_bound.py</code></a> (37)</td>
 <td style="text-align: left;">fit of the partner running to ATLAS <span class="math inline">\(\alpha_s(Q)\)</span>; 95% bounds on <span class="math inline">\(M\)</span>; injection test</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-M3">
 <td><a class="hn" href="#tag-M3">M3</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/u4_constraint_closure.sage"><code>u4_constraint_closure.sage</code></a> (6)</td>
 <td style="text-align: left;">closure; pair creation</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-T1">
 <td><a class="hn" href="#tag-T1">T1</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/bulk_mode_cancellation.sage"><code>bulk_mode_cancellation.sage</code></a> (20)</td>
 <td style="text-align: left;">mirror field, cancellation, gravity</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-T2">
 <td><a class="hn" href="#tag-T2">T2</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/charge_conjugation_route.sage"><code>charge_conjugation_route.sage</code></a> (11)</td>
 <td style="text-align: left;"><span class="math inline">\(C\)</span>, <span class="math inline">\(S\)</span>, CP<span class="math inline">\(_4\)</span></td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-T3">
 <td><a class="hn" href="#tag-T3">T3</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/fermionic_constraint_route.sage"><code>fermionic_constraint_route.sage</code></a> (17)</td>
 <td style="text-align: left;">kernel-projection constraint</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-G1">
 <td><a class="hn" href="#tag-G1">G1</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/StrongCoupling.lean"><code>LGT/MassGap/StrongCoupling</code></a></td>
 <td style="text-align: left;">clustering from any influence bound</td>
+<td><a href="explainer.html#idea-2">§8 Weak local influence makes correlations decay</a></td>
 </tr>
 <tr id="tag-G2">
 <td><a class="hn" href="#tag-G2">G2</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/GaugeField/SU3Haar.lean"><code>LGT/GaugeField/SU3Haar</code></a></td>
 <td style="text-align: left;">SU(3) Haar moments, <span class="math inline">\(\|M&#39;-M\|^2\le9\)</span></td>
+<td><a href="explainer.html#idea-1">§8 Each link feels its neighbours only weakly, on average over SU(3)</a></td>
 </tr>
 <tr id="tag-G3">
 <td><a class="hn" href="#tag-G3">G3</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/TiltBound.lean"><code>LGT/MassGap/TiltBound</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/SU3Averaged.lean"><code>SU3Averaged</code></a></td>
 <td style="text-align: left;">tilt bound; averaged influence</td>
+<td><a href="explainer.html#idea-1">§8 Each link feels its neighbours only weakly, on average over SU(3)</a></td>
 </tr>
 <tr id="tag-G4">
 <td><a class="hn" href="#tag-G4">G4</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/SU3Averaged.lean"><code>SU3Averaged</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/AxiomCheckSU.lean"><code>AxiomCheckSU.lean</code></a></td>
 <td style="text-align: left;">SU(3), <span class="math inline">\(d=4\)</span>, <span class="math inline">\(\beta&lt;3/19\)</span>; audit</td>
+<td><a href="explainer.html#step-a">§8 Clustering on the lattice at strong coupling</a></td>
 </tr>
 <tr id="tag-G5">
 <td><a class="hn" href="#tag-G5">G5</a></td>
 <td style="text-align: left;"><code>ym-gap</code>: <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/ym-gap/ConditionalGap.lean"><code>ConditionalGap.lean</code></a> (commit 2be9c60)</td>
 <td style="text-align: left;">H <span class="math inline">\(\Rightarrow\)</span> continuum mass gap, every simple group</td>
+<td><a href="explainer.html#step-b">§8 From the lattice to the continuum</a></td>
 </tr>
 <tr id="tag-G6">
 <td><a class="hn" href="#tag-G6">G6</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/GenGibbs.lean"><code>LGT/General/GenGibbs</code></a></td>
 <td style="text-align: left;">Gibbs specification of a general local action</td>
+<td><a href="explainer.html#step-c">§8 Towards the continuum: numerics</a></td>
 </tr>
 <tr id="tag-G7">
 <td><a class="hn" href="#tag-G7">G7</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/GenStrongCoupling.lean"><code>LGT/General/GenStrongCoupling</code></a></td>
 <td style="text-align: left;">influence <span class="math inline">\(\le\tanh(K_{xy}/2)\)</span>; decay for <span class="math inline">\(\alpha&lt;1\)</span></td>
+<td><a href="explainer.html#step-c">§8 Towards the continuum: numerics</a></td>
 </tr>
 <tr id="tag-G8">
 <td><a class="hn" href="#tag-G8">G8</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/BlockedDecay.lean"><code>LGT/General/BlockedDecay</code></a> (commit 53c91fb)</td>
 <td style="text-align: left;">decay in physical units on a blocked lattice</td>
+<td><a href="explainer.html#step-c">§8 Towards the continuum: numerics</a></td>
 </tr>
 <tr id="tag-N1">
 <td><a class="hn" href="#tag-N1">N1</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lattice/su3_glueball.c"><code>lattice/su3_glueball.c</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lattice/analyse_glueball.py"><code>analyse_glueball.py</code></a></td>
 <td style="text-align: left;">glueball mass, string tension</td>
+<td><a href="explainer.html#step-c">§8 Towards the continuum: numerics</a></td>
 </tr>
 <tr id="tag-N2">
 <td><a class="hn" href="#tag-N2">N2</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lattice/su3_mcrg.c"><code>lattice/su3_mcrg.c</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lattice/analyse_mcrg.py"><code>analyse_mcrg.py</code></a></td>
 <td style="text-align: left;">blocked couplings, Dobrushin <span class="math inline">\(\alpha\)</span></td>
+<td><a href="explainer.html#step-c">§8 Towards the continuum: numerics</a></td>
 </tr>
 <tr id="tag-Q1">
 <td><a class="hn" href="#tag-Q1">Q1</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean"><code>Quarks</code></a></td>
 <td style="text-align: left;">quark index, <span class="math inline">\(\beta_0(n_f)\)</span>, <span class="math inline">\(\beta_0=7\)</span>, partner levels</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-Q2">
 <td><a class="hn" href="#tag-Q2">Q2</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lattice/hopping_shift.py"><code>lattice/hopping_shift.py</code></a></td>
 <td style="text-align: left;">spin trace <span class="math inline">\(-8\)</span>; <span class="math inline">\(\Delta\beta=48n_f\kappa^4\)</span></td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-Q3">
 <td><a class="hn" href="#tag-Q3">Q3</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/HoppingShift.lean"><code>LGT/General/HoppingShift</code></a> (commit 296561f)</td>
 <td style="text-align: left;">spin trace, shift and gap in Lean</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-E1">
 <td><a class="hn" href="#tag-E1">E1</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean"><code>Electroweak</code></a></td>
 <td style="text-align: left;">SU(2) Casimir 8, weak <span class="math inline">\(\beta_0=19/6\)</span>, <span class="math inline">\(b_Y=41/6\)</span>, anomalies</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-E2">
 <td><a class="hn" href="#tag-E2">E2</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/SiteTerms.lean"><code>LGT/General/SiteTerms</code></a> (commit 5d9b2b0)</td>
 <td style="text-align: left;">single-link terms keep the window</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-E3">
 <td><a class="hn" href="#tag-E3">E3</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/UnitaryGauge.lean"><code>LGT/General/UnitaryGauge</code></a> (commit da9e78c)</td>
 <td style="text-align: left;">unitary gauge; Higgs integral drops out</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-E4">
 <td><a class="hn" href="#tag-E4">E4</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/yukawa_higgs_partners.py"><code>yukawa_higgs_partners.py</code></a> (37)</td>
 <td style="text-align: left;">level-diagonal Yukawa; <span class="math inline">\(\det\)</span> of a level; Higgs self-energy of the tower; truncated SM running of <span class="math inline">\(y_t\)</span>, <span class="math inline">\(\lambda\)</span>; breakdown above <span class="math inline">\(M\)</span>; <span class="math inline">\(T\)</span> parameter</td>
+<td class="todo">to come</td>
 </tr>
 <tr id="tag-E5">
 <td><a class="hn" href="#tag-E5">E5</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Renormalisable.lean"><code>Renormalisable</code></a>; <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/renormalisable_uniqueness.py"><code>renormalisable_uniqueness.py</code></a> (29)</td>
 <td style="text-align: left;">selection rules, <code>sm_unique</code>; invariant count, 19 parameters, Weinberg at dimension 5</td>
+<td class="todo">to come</td>
 </tr>
 </tbody>
 </table>
@@ -862,7 +909,7 @@ Yang–Mills Group. 2026a. <span>“<span>OpenAI-YM-20261028</span>: <span>Wilso
 
 <footer>© 2026 Douglas Steele. Text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
 Generated from the LaTeX source of the Supplementary Materials by <code>build_webpages.py</code>;
-the PDF in the preprint (<a href="https://doi.org/10.20944/preprints202612.0774.v1">doi:10.20944/preprints202612.0774.v1</a>) is the version of record.</footer>
+the PDF of the preprint (Preprints.org v2, <a href="https://doi.org/10.20944/preprints202612.0774.v2">doi:10.20944/preprints202612.0774.v2</a>) is the version of record.</footer>
 </main>
 </body>
 </html>

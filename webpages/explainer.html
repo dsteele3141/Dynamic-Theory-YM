@@ -147,7 +147,7 @@ body[data-lv=ph] .ph.ln,body[data-lv=ln] .ph.ln{display:block}
 <section class="band"><div class="wrap">
 <h1>How far is Yang–Mills theory from a mass gap? Three steps, from the paper to its code</h1>
 <nav class="bridge" aria-label="Paper, this page and the code">
-<a href="https://www.preprints.org/manuscript/202612.0774/v1#The_Mass_Gap"><span class="bl">Paper ↑</span><b>Steele (2026), The Standard Model sector of Dynamic Theory beyond tree level</b><span class="bs">§8 The mass gap (opens the section) · Supplementary Materials S6 (web page) · Preprints.org v1</span></a>
+<a href="manuscript.html#sec:gap"><span class="bl">Paper ↑</span><b>Steele (2026), The Standard Model sector of Dynamic Theory beyond tree level</b><span class="bs">§8 The mass gap · Supplementary Materials S6 · Preprints.org v2, web version</span></a>
 <div class="bmid"><span class="bl">This page</span><b>§8 as a hierarchy of checked chunks</b><span class="bs">Every step links up to the paper and down to the code</span></div>
 <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129"><span class="bl">Code ↓</span><b>github.com/dsteele3141/Dynamic-Theory-YM</b><span class="bs">Commit 1ec8129 · lean/lgt-su3, lean/ym-gap, 01_code/lattice, 02_results</span></a>
 </nav>
@@ -276,7 +276,7 @@ instance : HasGaugeTrace (SU n) n where rep := specialUnitaryGroupIncl n</pre>
 <p class="ph ln">§8 of the paper approaches the gap in three steps. Each card gives the step in one sentence, its status, and links up to the paper and down to the code.</p>
 <div class="steps">
 
-<article class="step" id="step-a"><div class="sh"><span class="tag">A</span><span class="st p">Proved</span></div>
+<article class="step" id="step-a" data-tags="G4"><div class="sh"><span class="tag">A</span><span class="st p">Proved</span></div>
 <h3 class="ev">On a coarse grid, the fading is proved</h3><h3 class="ph ln">Clustering on the lattice at strong coupling</h3>
 <p class="ev">Take the kind of dial used for the strong force (SU(3)) on a four-dimensional grid of any size. If the rule is weak enough, the link between two squares fades at a fixed rate with distance, however big the grid.</p>
 <p class="ph">For SU(3) on a four-dimensional periodic lattice of any size, if 0 &lt; β &lt; 3/19 (g² &gt; 38), the connected correlation of two plaquettes decays exponentially in their distance. The rate and constant do not depend on the size of the lattice.</p>
@@ -288,11 +288,11 @@ instance : HasGaugeTrace (SU n) n where rep := specialUnitaryGroupIncl n</pre>
       ≤ C * exp (-m * dist p q)
 -- Lean β = paper β/3</pre>
 <a class="ok ph" href="#checked">Round trip passed ↓</a>
-<div class="lks"><a class="lk" href="https://www.preprints.org/manuscript/202612.0774/v1#The_Mass_Gap">↑ Paper §8 “On the lattice”, p. 9</a><a class="lk" href="supplement.html#s6-statement">↑ Supplement S6 “Statement”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/SU3Averaged.lean#L592">↓ the theorem in Lean, with every assumption: SU3Averaged.lean:592</a></div>
+<div class="lks"><a class="lk" href="manuscript.html#sec:gap:lattice">↑ Paper §8 “On the lattice”</a><a class="lk" href="supplement.html#s6-statement">↑ Supplement S6 “Statement”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/SU3Averaged.lean#L592">↓ the theorem in Lean, with every assumption: SU3Averaged.lean:592</a></div>
 <p class="mute ph ln">The proof is below: “Step A, in one sentence” and the three ideas that carry it.</p>
 </article>
 
-<article class="step" id="step-b"><div class="sh"><span class="tag">B</span><span class="st h">Proved, if H holds</span></div>
+<article class="step" id="step-b" data-tags="G5"><div class="sh"><span class="tag">B</span><span class="st h">Proved, if H holds</span></div>
 <h3 class="ev">For the real, smooth theory: proved, if one estimate holds</h3><h3 class="ph ln">From the lattice to the continuum</h3>
 <p class="ev">The real theory has no grid: the squares shrink to nothing. The paper proves, by computer, that <i>if</i> the fading keeps the same rate in real units however fine the grid gets, then the real theory has a mass gap. That “if” is the open problem. Step A gives the fading only for one coarse grid.</p>
 <p class="ph">For every simple gauge group, take the constructed theory. Suppose that, in physical units, the connected correlation of two smeared clusters of observables a time R apart is at most K e<sup>−mR</sup>, uniformly in the lattice spacing and the volume (hypothesis H). Then the reconstructed theory has a mass gap: nothing but the vacuum below mass m.</p>
@@ -304,7 +304,7 @@ instance : HasGaugeTrace (SU n) n where rep := specialUnitaryGroupIncl n</pre>
     ∀ m &gt; 0, ClusterHypothesis (wilsonFamily C) m →
       MassGap (hierarchy F Q).theory m</pre>
 <a class="ok ph" href="#checked">H and the mass gap round-tripped ↓</a>
-<div class="lks"><a class="lk" href="https://www.preprints.org/manuscript/202612.0774/v1#The_Mass_Gap">↑ Paper §8 “From the lattice to the continuum”, p. 9</a><a class="lk" href="supplement.html#s6-conditional-continuum-gap">↑ Supplement S6 “Conditional continuum gap”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/ym-gap/ConditionalGap.lean#L1497">↓ the theorem in Lean: ConditionalGap.lean:1497</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/ym-gap/ConditionalGap.lean#L671">↓ H exactly as stated in Lean: ClusterHypothesis, :671</a></div>
+<div class="lks"><a class="lk" href="manuscript.html#sec:gap:conditional">↑ Paper §8 “From the lattice to the continuum”</a><a class="lk" href="supplement.html#s6-conditional-continuum-gap">↑ Supplement S6 “Conditional continuum gap”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/ym-gap/ConditionalGap.lean#L1497">↓ the theorem in Lean: ConditionalGap.lean:1497</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/ym-gap/ConditionalGap.lean#L671">↓ H exactly as stated in Lean: ClusterHypothesis, :671</a></div>
 <p class="ph mute">H uniform as the spacing goes to zero is open. It carries close to the whole non-perturbative content of the problem, and the paper has no evidence that it is easier than the gap itself.</p>
 <details class="ph ln"><summary>Level 2: how H gives the gap</summary><ul>
 <li><b>H survives the continuum limit and becomes pointwise clustering.</b> The smeared lattice bound passes through the Wilson limit unchanged. Smoothing with bump functions then gives the same bound for the theory’s point correlations. <code>continuum_cluster</code>, <code>average_of_cluster</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/ym-gap/ConditionalGap.lean#L686">↓ :686</a></li>
@@ -313,13 +313,13 @@ instance : HasGaugeTrace (SU n) n where rep := specialUnitaryGroupIncl n</pre>
 </ul></details>
 </article>
 
-<article class="step" id="step-c"><div class="sh"><span class="tag">C</span><span class="st x">Exploratory</span></div>
+<article class="step" id="step-c" data-tags="N1 N2 G6 G7 G8"><div class="sh"><span class="tag">C</span><span class="st x">Exploratory</span></div>
 <h3 class="ev">Simulations point the right way, but prove nothing</h3><h3 class="ph ln">Towards the continuum: numerics</h3>
 <p class="ev">Computer simulations on finer and finer grids show the lightest glueball keeping a steady mass in real units, about 1.5–1.7 GeV, as the missing estimate needs. Averaging a fine grid into a coarse one gives a description that seems to sit inside the proved window. That fit is approximate, so it is not a proof.</p>
 <p class="ph">Simulations cannot test H, but the decay rate behaves as H requires. The ratio m<sub>G</sub>/√σ levels off as the spacing shrinks and agrees with published values. Blocking the fine lattice to a coarse one at ℓ√σ ≈ 1.6 gives a fitted action inside the window (α = 0.70 ± 0.11 &lt; 1). The fit is a truncation, so this does not certify the window.</p>
 <div class="rtab ph ln"><table><tr><th style="text-align:left">β</th><th>m<sub>G</sub>/√σ</th></tr><tr><td style="text-align:left">5.70</td><td>2.49(6)</td></tr><tr><td style="text-align:left">5.85</td><td>3.02(19)</td></tr><tr><td style="text-align:left">6.00</td><td>3.18(18)</td></tr><tr><td style="text-align:left">6.20</td><td>3.53(25)</td></tr><tr><th style="text-align:left">continuum</th><th>3.405(21)</th></tr></table><p class="mute">This work, heat bath on lattices up to 24³ × 32. Continuum value: Athenodorou and Teper (2020). 3.53(25) means 3.53 ± 0.25, one standard deviation, in the last digits.</p></div>
 <p class="ln mute">Anchor (code rule): result files plus the scripts that make them. A script checks every number in this card against the files: all match.</p>
-<div class="lks"><a class="lk" href="https://www.preprints.org/manuscript/202612.0774/v1#preprints-248317-f002">↑ Paper §8 “Towards the continuum”, Fig. 2, p. 9</a><a class="lk" href="supplement.html#s6-blocked-actions">↑ Supplement S6 “Blocked actions”, “Glueball”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/glueball_results.csv">↓ the numbers in the table: glueball_results.csv</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/mcrg_results.csv">↓ blocked couplings and α: mcrg_results.csv</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129/01_code/lattice">↓ simulation code: 01_code/lattice</a></div>
+<div class="lks"><a class="lk" href="manuscript.html#sec:gap:numerics">↑ Paper §8 “Towards the continuum”, Fig. 2</a><a class="lk" href="supplement.html#s6-blocked-actions">↑ Supplement S6 “Blocked actions”, “Glueball”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/glueball_results.csv">↓ the numbers in the table: glueball_results.csv</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/mcrg_results.csv">↓ blocked couplings and α: mcrg_results.csv</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129/01_code/lattice">↓ simulation code: 01_code/lattice</a></div>
 <details class="ph ln"><summary>Level 2: the three pieces</summary><ul>
 <li><b>Glueball over string tension.</b> m<sub>G</sub>/√σ at four couplings, each within one standard deviation of published values at nearby couplings. Errors are statistical only. <code>su3_glueball.c</code>, <code>analyse_glueball.py</code></li>
 <li><b>One mass at two spacings (worked).</b> The glueball correlation C(t) of a plaquette-type operator falls like e<sup>−(am<sub>G</sub>) t</sup>, so am<sub>G</sub> = ln C(t)/C(t+1), the rate per lattice step. The string tension σ is the slope of the energy of a static quark–antiquark pair at large separation (a flux tube’s energy per length); a√σ is its square root per lattice step, and √σ ≈ 440 MeV in physical units. At β = 5.70, am<sub>G</sub> = 0.969 and a√σ = 0.389; at β = 6.20, 0.569 and 0.161. The spacing a shrank 2.4-fold (ratio of a√σ), the rate per step only 1.7-fold, so the physical ratio m<sub>G</sub>/√σ rose from 2.49 to 3.53. Each value agrees with published lattice results at nearby couplings; the rise is the coarse lattice’s distortion fading as the spacing shrinks, and the finest value agrees with the continuum value 3.405(21) within its error. A physical mass that settles to a fixed positive value is what H would require.</li>
@@ -393,7 +393,7 @@ instance : HasGaugeTrace (SU n) n where rep := specialUnitaryGroupIncl n</pre>
 <p class="ph ln">Read the three sentences and you have the argument. Open any one for the next level down. Below that, Lean has checked every step. Ideas 2 and 3 are Douglas’s original argument, unchanged. Idea 1 is where the paper’s SU(3) work comes in: it bounds a link’s influence by averaging over SU(3) instead of taking the worst case.</p>
 <div class="ideas">
 
-<article class="idea"><span class="num">1</span>
+<article class="idea" id="idea-1" data-tags="G2 G3"><span class="num">1</span>
 <h3 class="ev">Each dial feels only its own squares, and only gently</h3><h3 class="ph ln">Each link feels its neighbours only weakly, on average over SU(3)</h3>
 <div class="ev"><p>Your dial is the blue one with the “?”: we don’t fix it, we ask how likely each direction is. It belongs to two squares (shaded). The six other dials on those squares are its <b>neighbours</b> (red rings); every other dial is <b>far away</b> (grey). <b>Click any dial</b> to turn it a quarter-turn, holding all the others still, and watch the ring of chances for your dial on the right.</p>
 <div class="nb"><div><svg id="nbg" viewBox="0 0 420 300" role="img" aria-label="Patch of grid: your dial, its six neighbours and the far dials; click a dial to turn it"></svg><div class="cap">Click a dial to turn it</div></div>
@@ -431,7 +431,7 @@ instance : HasGaugeTrace (SU n) n where rep := specialUnitaryGroupIncl n</pre>
 </div>
 </article>
 
-<article class="idea"><span class="num">2</span>
+<article class="idea" id="idea-2" data-tags="G1"><span class="num">2</span>
 <h3 class="ev">Rumours die out</h3><h3 class="ph ln">Weak local influence makes correlations decay</h3>
 <div class="ev"><p>Think of a whispered rumour. Each person passes on only part of what they heard. Add up all the pulls on one person from all their neighbours: if the total is less than one whole (α below 1), the rumour must fade. With α = ½, at most half is left after one step, a quarter after two and an eighth after three, even adding up every route.</p><p class="ev"><b>Why α × α after two steps?</b> At each step only a fraction α gets through. The second step does not start from the full amount: it starts from what the first step left, and keeps α of <i>that</i>. A fraction of a fraction is a product: α of α is α × α = α². With α = ½: half of a half is a quarter. (The α slider is under the next picture and changes all three.)</p>
 <div class="ev nb"><div><svg id="frb" viewBox="-40 0 460 300" role="img" aria-label="Bars: each step keeps alpha of the bar above"></svg><div class="cap">Each step keeps α of what arrived</div></div>
@@ -476,7 +476,7 @@ instance : HasGaugeTrace (SU n) n where rep := specialUnitaryGroupIncl n</pre>
 </div>
 </article>
 
-<article class="idea"><span class="num">3</span>
+<article class="idea" id="idea-3" data-tags="G1"><span class="num">3</span>
 <h3 class="ev">Counting the passes</h3><h3 class="ph ln">Converting link steps into lattice distance</h3>
 <div class="ev"><p>Picture a game on a grass field with a grid of squares painted on it. One player stands on each painted line between two crossing points: that is one dial (you are in blue). A <b>pass</b> means throwing the ball straight across a square to a player on the same square’s edge. You can only pass across a square your own line touches. Your line borders two squares, with 3 other players round each, so you have <b>6 possible passes</b>: the 6 neighbours from idea 1. To get the ball further, it has to be passed on again, one pass at a time. How far does one pass carry it? That depends on the ruler.</p>
 <div class="nb"><div><svg id="hopA" viewBox="-140 -10 420 330" role="img" aria-label="Measured from the middle of each stretch, all six passes carry the ball exactly one square"></svg><div class="cap"><b>Ruler 1: where each player stands, in the middle of their line.</b> Every one of the 6 passes carries the ball exactly 1 square.</div></div>
@@ -513,7 +513,7 @@ instance : HasGaugeTrace (SU n) n where rep := specialUnitaryGroupIncl n</pre>
 <p>The numbers of step C were checked by a script against the result files in the repository: every number on this page matches.</p>
 <p>The everyday versions were checked the same way, but in words: from the analogy alone, the second model had to rewrite the Physics sentence. It managed all four. Its notes also caught one analogy that was wrong (dials lining up, instead of squares closing up), which has been fixed.</p></div>
 <div><h2>Where it comes from</h2>
-<p><b>Paper:</b> D. Steele (2026), “The Standard Model sector of Dynamic Theory beyond tree level”, Preprints.org, <a href="https://doi.org/10.20944/preprints202612.0774.v1">doi:10.20944/preprints202612.0774.v1</a>, §8 and Supplementary Materials S6. Page numbers on this page are those of that combined PDF.</p>
+<p><b>Paper:</b> D. Steele (2026), “The Standard Model sector of Dynamic Theory beyond tree level”, Preprints.org, <a href="https://doi.org/10.20944/preprints202612.0774.v2">doi:10.20944/preprints202612.0774.v2</a>, §8 and Supplementary Materials S6. The paper and supplement links open web versions built from the same LaTeX source; the PDF is the version of record.</p>
 <p><b>Step A:</b> the paper’s SU(3) port of the lattice gauge theory formalisation <code>lgt</code> by Michael R. Douglas (Apache-2.0), branch su3-port at commit 296561f, built on Mathlib and the MarkovSemigroups library. The method follows Dobrushin (1968), Osterwalder and Seiler (1978) and Chatterjee’s gauge theory lecture notes. <b>Step B:</b> <code>lean/ym-gap</code>, proved against the public interface of the constructed theory (OpenAI-YM, commit 3456e5e). <b>Step C:</b> the simulations and fits in <code>01_code/lattice</code>, compared with Athenodorou and Teper (2020). All in <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129">the paper’s repository at commit 1ec8129</a>.</p>
 <p class="mute">The hierarchy keeps to at most three ideas per level, because working memory holds about three to five chunks. Everything below the level you stop at is guaranteed by Lean, for the formal statements; the English was checked by the round trip, and the pictures are illustrations.</p></div>
 </div></section>
