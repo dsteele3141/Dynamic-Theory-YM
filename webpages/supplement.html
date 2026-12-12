@@ -551,6 +551,7 @@ Z=\frac{\det D_H}{\det D_O},\]</span> which cancels the continuum mode by mode i
 </section>
 <section id="sec:quarks" class="level1">
 <h1><a class="hn" href="#sec:quarks">S7</a> Quarks</h1>
+<p class="note">This section is explained step by step, with every result tied to its Lean or script, in the <a href="quarks.html">Explainer for §6</a>.</p>
 <p id="s7-quark-loop-in-the-running" class="rh"><a class="pl" href="#s7-quark-loop-in-the-running" aria-label="Link to this paragraph">¶</a><strong>Quark loop in the running</strong>  <a class="tag" href="#tag-Q1">[Q1]</a>. <a class="cl" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean"><code>Quarks.lean</code></a> proves, in the construction’s colour normalisation (<span class="math inline">\(-\operatorname{tr}XY=N\langle x,y\rangle\)</span> on the defining representation): the quark trace form <span class="math inline">\(-\operatorname{tr}XY=3\langle
 x,y\rangle\)</span> (<a class="cl" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L36"><code>quark_index</code></a>), so <span class="math inline">\(T_F/C_A=3/18=1/6\)</span>; the coefficient <span class="math inline">\(b_0(n_f)=(11\cdot18-12n_f)/(48\pi^2)=(33-2n_f)/(8\pi^2)\)</span>, equal to the construction’s <span class="math inline">\(b_0\)</span> at <span class="math inline">\(n_f=0\)</span> (<a class="cl" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L53"><code>b0q_zero</code></a>) and to <span class="math inline">\(3\beta_0/(8\pi^2)\)</span> with <span class="math inline">\(\beta_0=11-\tfrac23n_f\)</span> (<a class="cl" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L63"><code>b0q_eq_beta0</code></a>); <span class="math inline">\(b_0(n_f)&gt;0\iff n_f\le16\)</span> (<a class="cl" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L68"><code>b0q_pos_iff</code></a>); for DT’s content, twelve colour-triplet fields with one chiral zero mode each, <span class="math inline">\(n_f=6\)</span> and <span class="math inline">\(\beta_0=7\)</span> (<a class="cl" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L104"><code>dt_beta0</code></a>); with <span class="math inline">\(\ell\)</span> partner levels open, <span class="math inline">\(n_f=6+12\ell\)</span> and asymptotic freedom holds iff <span class="math inline">\(\ell=0\)</span> (<a class="cl" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L110"><code>af_iff_no_partner_level</code></a>); and, for any Wilson family whose <span class="math inline">\(\beta/\ln(1/a)\)</span> tends to <span class="math inline">\(2b_0(6)\)</span>, <span class="math inline">\(g^2\ln(1/a)\to8\pi^2/7\)</span> in DT’s normalisation (<a class="cl" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L125"><code>dt_quark_running</code></a>). The last hypothesis is not supplied by the construction. Standard axioms only; the bridge audit covers the file.</p>
 <p id="s7-domain-wall-correspondence" class="rh"><a class="pl" href="#s7-domain-wall-correspondence" aria-label="Link to this paragraph">¶</a><strong>Domain-wall correspondence.</strong> The correspondence of main-text section 6 is structural: in lattice QCD the fifth dimension and the Pauli–Villars field are parts of a regulator, whereas DT’s mass axis is physical. We have not shown that DT’s half-line theory has the same measure, and the continuum limit of the resulting lattice theory is not constructed.</p>
@@ -780,19 +781,19 @@ x,y\rangle\)</span> (<a class="cl" href="https://github.com/dsteele3141/Dynamic-
 <td><a class="hn" href="#tag-Q1">Q1</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean"><code>Quarks</code></a></td>
 <td style="text-align: left;">quark index, <span class="math inline">\(\beta_0(n_f)\)</span>, <span class="math inline">\(\beta_0=7\)</span>, partner levels</td>
-<td class="todo">to come</td>
+<td><a href="quarks.html#quarks-summary">§6 With the ansatz, DT’s quarks run as in QCD; heavy quarks keep clustering</a></td>
 </tr>
 <tr id="tag-Q2">
 <td><a class="hn" href="#tag-Q2">Q2</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lattice/hopping_shift.py"><code>lattice/hopping_shift.py</code></a></td>
 <td style="text-align: left;">spin trace <span class="math inline">\(-8\)</span>; <span class="math inline">\(\Delta\beta=48n_f\kappa^4\)</span> (<a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/main/02_results/hopping_shift.out.txt">output</a>)</td>
-<td class="todo">to come</td>
+<td><a href="quarks.html#heavy">§6 Heavy quarks at strong coupling: β → β + 48 nfκ⁴</a></td>
 </tr>
 <tr id="tag-Q3">
 <td><a class="hn" href="#tag-Q3">Q3</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/HoppingShift.lean"><code>LGT/General/HoppingShift</code></a> (commit 296561f)</td>
 <td style="text-align: left;">spin trace, shift and gap in Lean</td>
-<td class="todo">to come</td>
+<td><a href="quarks.html#quarks-summary">§6 With the ansatz, DT’s quarks run as in QCD; heavy quarks keep clustering</a></td>
 </tr>
 <tr id="tag-E1">
 <td><a class="hn" href="#tag-E1">E1</a></td>

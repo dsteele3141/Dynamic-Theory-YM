@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarks explainer</title>
+<meta name="claude:search" content="A three-level explainer (everyday, physics, Lean) of section 6 of a physics preprint: Dynamic Theory's quarks in the one-loop running (beta0 = 7), the domain-wall lattice correspondence, and heavy quarks at strong coupling (beta shift 48 nf kappa^4), each tied to Lean.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference explainer for physicists, calm and exact
+   IDEA a scientific plate: one large figure of the lattice with callouts, numbered ideas beneath
+   PICTURE the lattice itself, links shaded by how much a change at plaquette p can reach them
+   COLOUR white ground, ink #10131a, carmine for p and influence, prussian for q and anchors
+   TYPE Literata display + Literata text, monospace only for Lean
+   LAYOUT title and statement across the top, figure full width with live readout at right; three ideas as columns, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--mute:light-dark(#4a5160,#a3aab8);--car:light-dark(#c1121f,#ff5a66);--pru:light-dark(#0b4f8a,#6fb3f2);--pale:light-dark(#f3f5f9,#171b23);--rule:light-dark(#d9dde5,#2a303c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0 0 8px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18.5px;color:var(--ink);max-width:72ch}
+.mute{color:var(--mute);font-size:14.5px}
+code,pre{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--pale);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin:8px 0 12px;overflow-x:auto;white-space:pre}
+.plate{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:stretch;margin-top:22px}
+.fig{position:relative;min-height:360px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Literata,Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.side{border-top:2px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:14px}
+.big{font-size:clamp(34px,4vw,46px);line-height:1;font-weight:600;color:var(--car);white-space:nowrap}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:4px 0;font-variant-numeric:tabular-nums}
+.row b{font-weight:600;white-space:nowrap}
+label{display:block;font-size:14.5px;color:var(--mute);margin-bottom:4px}
+select,input[type=range]{width:100%;font:16px Literata,Georgia,serif;min-height:44px}
+select{padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=range]{accent-color:var(--car)}
+select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.idea{border-top:2px solid var(--ink);padding-top:12px}
+body[data-lv=ev] .ideas{grid-template-columns:minmax(0,1fr)}
+.nb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin:10px 0}
+.nb svg{width:100%;height:auto}
+.nb .cap{font-size:14.5px;color:var(--mute);text-align:center;margin-top:2px}
+.nbctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:6px 0 4px}
+.nbctl input[type=range]{width:min(320px,100%);accent-color:var(--car)}
+.nbread{font-size:clamp(18px,2vw,22px);font-weight:600;margin:6px 0}
+@media(max-width:700px){.nb{grid-template-columns:1fr}}
+.num{font-size:40px;line-height:1;font-weight:600;color:var(--pru);display:block;margin-bottom:6px}
+.rm{font-size:13px;color:var(--pru);border:1px solid var(--pru);border-radius:99px;padding:0 7px;text-decoration:none;white-space:nowrap}
+.refr{border:1px solid var(--rule);border-radius:8px;padding:10px 16px;margin:14px 0;max-width:80ch}
+.refr summary{font-size:17px}
+.refr h3{font-size:17px;margin:18px 0 4px}
+.rtab table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin:6px 0}
+.rtab td,.rtab th{padding:3px 10px;border-bottom:1px solid var(--rule);text-align:right}
+.rtab th{color:var(--mute);font-weight:600}
+.r{font-size:11px;font-weight:700;vertical-align:super;line-height:0;color:var(--pru);text-decoration:none;border:1px solid var(--pru);border-radius:99px;padding:0 4px;margin-left:2px}
+.r:focus-visible{outline:2px solid var(--pru);outline-offset:1px}
+.rpop{position:absolute;z-index:20;max-width:340px;background:var(--bg);color:var(--ink);border:1.5px solid var(--pru);border-radius:8px;padding:10px 12px 8px;font-size:15px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.rpop a{font-size:14px}
+body[data-rm=off] a.r,body[data-rm=key] a.r.x{display:none}
+.rsw{margin-top:-8px}
+.rsw button{min-height:36px;padding:3px 13px;font-size:14px}
+.lmap{margin:18px 0 8px}
+.lmap svg{width:100%;height:auto}
+.lbox{cursor:pointer}
+.lbox:focus{outline:none}
+.lbox:focus-visible rect{stroke-width:3.5}
+.lpanel{border:1.5px solid var(--ink);border-radius:8px;padding:12px 16px;margin:10px 0;min-height:120px}
+.lpanel h3{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;margin:0 0 4px;word-break:break-all}
+.lpanel .loc{font-size:13.5px;color:var(--mute);margin-bottom:6px;word-break:break-all}
+.orient{border-left:3px solid var(--pru);padding:2px 0 2px 16px;margin:18px 0 8px;max-width:72ch}
+.orient h2{margin-top:0}
+.ok{text-decoration:none;display:inline-block;font-size:13.5px;color:var(--pru);border:1px solid var(--pru);border-radius:99px;padding:1px 10px;margin:0 0 10px}
+details{border-top:1px solid var(--rule);padding:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px;padding:4px 0}
+details li{margin:0 0 10px}
+ul{padding-left:20px;margin:8px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.pale{background:var(--pale)}
+a{color:var(--pru)}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px}
+.sw span{color:var(--mute);font-size:15px;margin-right:4px}
+.sw button{font:600 15.5px Literata,Georgia,serif;min-height:44px;padding:6px 16px;border-radius:99px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sw button:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.brk{border-left:3px solid var(--car);padding:4px 0 4px 12px;margin:10px 0 12px;font-size:15.5px}
+.brk b{color:var(--car)}
+body[data-lv=ev] .ph,body[data-lv=ev] .ln,body[data-lv=ph] .ev,body[data-lv=ph] .ln,body[data-lv=ln] .ev,body[data-lv=ln] .ph{display:none}
+body[data-lv=ph] .ph.ln,body[data-lv=ln] .ph.ln{display:block}
+.walk{margin-top:26px;border-top:2px solid var(--ink);padding-top:12px}
+.strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.frame{flex:1 0 140px;scroll-snap-align:start;border:1px solid var(--rule);border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.frame svg{width:100px;height:100px}
+.frame .lab{font-size:14px;color:var(--mute);min-height:2.6em}
+.frame .t{font-weight:600;font-size:15px;min-height:2.6em}
+.frame svg.mini{width:46px;height:46px}
+.frame .bt{display:flex;gap:8px}
+.frame .bt button,.presets button{font:600 15px Literata,Georgia,serif;min-width:44px;min-height:44px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.presets button{padding:4px 14px}
+.frame.end{background:var(--pale)}
+.psq{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:24px;align-items:center;margin:8px 0 18px}
+.psq svg{width:100%;height:auto}
+.psq .sum{font-size:clamp(18px,2vw,22px);line-height:1.7}
+.psq .sum .tot{font-weight:600;color:var(--car)}
+@media(max-width:700px){.psq{grid-template-columns:1fr}}
+.verdict{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin:12px 0 4px}
+.arrow{color:var(--pru)}
+.bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.bridge>*{padding:10px 14px;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink)}
+.bridge>*+*{border-left:1px solid var(--rule)}
+.bridge .bl{font-size:13.5px;color:var(--pru);font-weight:600}
+.bridge b{font-weight:600;font-size:15.5px;line-height:1.3}
+.bridge .bs{font-size:14px;color:var(--mute)}
+.bridge a:hover b,.bridge a:focus-visible b{text-decoration:underline}
+.bridge a:focus-visible{outline:2px solid var(--pru);outline-offset:-2px}
+.bmid{background:var(--pale)}
+.lks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.lk{font-size:13.5px;text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:2px 10px;color:var(--pru);line-height:1.5}
+.lk:hover{border-color:var(--pru)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:16px}
+.step{border-top:2px solid var(--ink);padding-top:10px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tag{font-size:40px;line-height:1;font-weight:600;color:var(--pru)}
+.st{font-size:13.5px;font-weight:600;border-radius:99px;padding:1px 10px;border:1.5px solid currentColor}
+.st.p{color:light-dark(#2f7d32,#7cc47f)}.st.h{color:var(--pru)}.st.x{color:var(--car)}
+.lad{margin:22px 0 6px;max-width:980px}
+.lr{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 13em;gap:12px;align-items:center;padding:4px 0;font-size:14.5px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.lbar{height:16px;background:var(--car);opacity:.3;border-radius:2px}
+.lr.me{font-weight:600}.lr>span:last-child{white-space:nowrap}.lr.me .lbar{opacity:1}
+.okm{font-size:12.5px;color:light-dark(#2f7d32,#7cc47f);font-weight:600;white-space:nowrap}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bridge{grid-template-columns:minmax(0,1fr)}.bridge>*+*{border-left:0;border-top:1px solid var(--rule)}.lr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lr>span:last-child{white-space:normal}.lr .lbar{grid-column:1/-1;grid-row:2}}
+@media(max-width:900px){.plate{grid-template-columns:minmax(0,1fr)}.ideas{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:250px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.steps.one{grid-template-columns:minmax(0,1fr);max-width:980px}
+.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.steps.four{grid-template-columns:minmax(0,1fr)}}
+.rtab td{text-align:left;vertical-align:top}
+.st.c{color:light-dark(#0b4f8a,#8fc0ee)}
+</style>
+</head>
+<body data-lv="ph" data-rm="key">
+<section class="band"><div class="wrap">
+<h1>How far DT’s quarks can be taken: running, lattice, heavy quarks</h1>
+<nav class="bridge" aria-label="Paper, this page and the code">
+<a href="manuscript.html#sec:quarks"><span class="bl">Paper ↑</span><b>Steele (2026), The Standard Model sector of Dynamic Theory beyond tree level</b><span class="bs">§6 Quarks · Supplementary Materials S7 · Preprints.org v2, web version</span></a>
+<div class="bmid"><span class="bl">This page</span><b>§6 as a hierarchy of checked chunks</b><span class="bs">Every chunk links up to the paper and down to the code · <a href="truncation.html">← §5, the truncation</a> · <a href="explainer.html">§8, the mass gap →</a></span></div>
+<a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean"><span class="bl">Code ↓</span><b>github.com/dsteele3141/Dynamic-Theory-YM</b><span class="bs">Commit 1ec8129 · Quarks.lean (bridge) · HoppingShift.lean (lgt fork) · hopping_shift.py</span></a>
+</nav>
+<div class="sw" role="group" aria-label="Explanation level"><span>Explain it for:</span><button type="button" data-v="ev" aria-pressed="false">Everyday</button><button type="button" data-v="ph" aria-pressed="true">Physics</button><button type="button" data-v="ln" aria-pressed="false">Lean</button></div>
+<div class="sw rsw ph" role="group" aria-label="Term reminders"><span>Reminders <a href="#" class="r" style="pointer-events:none" tabindex="-1" aria-hidden="true">r</a>:</span><button type="button" data-m="off" aria-pressed="false">Off</button><button type="button" data-m="key" aria-pressed="true">Key terms</button><button type="button" data-m="all" aria-pressed="false">All</button></div>
+
+<p class="lead ev">The proved recipe for the strong force contains only the force carriers, the gluons, and no quarks. So how much can be said about Dynamic Theory’s quarks? Three things. How quarks change the force’s strength with energy is proved: with the heavy copies removed (§5), Dynamic Theory has the Standard Model’s six kinds of quark and its force weakens at short distances, as it should. There is a standard way to put such quarks on a computer grid, and Dynamic Theory’s fifth direction fits it naturally. And very heavy quarks barely change the force at all.</p>
+<p class="lead ph">The construction<a href="#" class="r" data-t="construction" aria-label="Reminder: the construction">r</a> contains no quarks, so §6 takes DT’s quarks as far as the available results allow. In the one-loop running, which is proved in Lean: DT’s quarks give T<sub>F</sub>/C<sub>A</sub> = 1/6 in the construction’s normalisation, β₀ = 11 − ⅔ n<sub>f</sub>, and after the truncation ansatz six flavours with β₀ = 7. On the lattice: DT’s five-dimensional quark with a chiral edge condition is the continuum form of a domain-wall fermion<a href="#" class="r" data-t="dwf" aria-label="Reminder: domain-wall fermions">r</a>, a structural correspondence. At strong coupling with heavy Wilson quarks: the leading quark effect shifts β → β + 48 n<sub>f</sub>κ⁴, proved in Lean, so §8’s clustering window survives for the action truncated at that order.</p>
+<p class="lead ln">Two Lean files and one script. <code>YangMillsBridge/Quarks.lean</code> (bridge, against the construction’s normalisation) proves the running; <code>LGT/General/HoppingShift.lean</code> (the lgt fork, separate from the construction) proves the heavy-quark shift and clustering; <code>01_code/lattice/hopping_shift.py</code> checks the same numbers in floating point. Standard axioms only.</p>
+</div></section>
+
+<section class="band pale" id="summary"><div class="wrap">
+<h2 class="ev">The whole section in one sentence</h2><h2 class="ph ln">Level 0: what is proved about DT’s quarks</h2>
+<div class="steps one">
+<article class="step" id="quarks-summary" data-tags="Q1 Q3"><div class="sh"><span class="tag">0</span><span class="st p">Proved (running; heavy quarks)</span></div>
+<h3 class="ev">With the copies removed, DT’s quarks behave like the Standard Model’s</h3><h3 class="ph ln">With the ansatz, DT’s quarks run as in QCD; heavy quarks keep clustering</h3>
+<p class="ev">Counting Dynamic Theory’s quarks the way the proved recipe counts its gluons gives exactly the Standard Model’s answer: the force weakens at short distances. Every heavy copy that was not removed would undo this. And when the quarks are very heavy, their only effect is to make the force slightly stronger at each point of the grid, which leaves the proved result in place.</p>
+<p class="ph">At one loop the quark loop enters with the standard weight: b₀(n<sub>f</sub>) = (11·18 − 4·3 n<sub>f</sub>)/48π² = 3β₀/8π², asymptotically free if and only if n<sub>f</sub> ≤ 16. DT’s three generations of four colour-triplet fields, each with one chiral zero mode, pair into six Dirac flavours: β₀ = 7. Each open partner level would add twelve flavours, and asymptotic freedom holds if and only if no level is open: the formal core of §4. At strong coupling, heavy Wilson quarks with hopping parameter κ shift the plaquette coupling by 48 n<sub>f</sub>κ⁴, so the truncated theory clusters when β + 48 n<sub>f</sub>κ⁴ &lt; 3/19.</p>
+<pre class="ln">theorem dt_beta0 : b0q zeroModeFlavours = 3 * 7 / (8 * π ^ 2) ∧ 0 &lt; b0q zeroModeFlavours
+theorem af_iff_no_partner_level (levels : ℕ) :
+    0 &lt; b0q (flavoursWithPartners levels) ↔ levels = 0
+theorem su3_mass_gap_heavy_quarks (β nf κ : ℝ) (hβ : 0 &lt; β) (hnf : 0 ≤ nf)
+    (hwin : β + 16 * nf * κ ^ 4 &lt; 1 / 19) :         -- library β = β_W / 3
+    ∃ m &gt; 0, ∃ C, ∀ N &gt; 2, ∀ plaq p q,
+      |connected2pt (SU 3) 3 4 N (β + 16 * nf * κ ^ 4) plaq (plaqObs p) (plaqObs q)|
+        ≤ C * exp (−m * dist p q)</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:quarks">↑ Paper §6</a><a class="lk" href="supplement.html#sec:quarks">↑ Supplement S7</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L104">↓ Quarks.lean:104</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/HoppingShift.lean#L93">↓ HoppingShift.lean:93</a></div>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="steps"><div class="wrap">
+<h2 class="ev">Three steps</h2><h2 class="ph ln">Level 1: three results</h2>
+<p class="ev">How quarks change the force with energy (card 1), how they could be put on a computer grid (card 2), and what very heavy quarks do (card 3).</p>
+<p class="ph ln">The running (card 1, proved), a lattice definition (card 2, a correspondence), and heavy quarks at strong coupling (card 3, proved for the truncated action).</p>
+<div class="steps one">
+
+<article class="step" id="running" data-tags="Q1"><div class="sh"><span class="tag">1</span><span class="st p">Proved in Lean</span></div>
+<h3 class="ev">Six kinds of quark, and the force still weakens at short distances</h3><h3 class="ph ln">In the running: T<sub>F</sub>/C<sub>A</sub> = 1/6, β₀ = 7, and the partner levels</h3>
+<p class="ev">Gluons make the strong force weaker at short distances; quarks push the other way. The balance tips if there are more than sixteen kinds of quark. Dynamic Theory, with the heavy copies removed, has six, like the Standard Model, so the gluons win. With even one level of heavy copies there would be eighteen, and they would lose.</p>
+<p class="ph">DT’s colour acts on each quark field through its three-dimensional colour blocks, whose trace form in the construction’s normalisation (−tr XY = N⟨x, y⟩ on the defining representation) is −tr XY = 3⟨x, y⟩: index 3 against the adjoint Casimir<a href="#" class="r x" data-t="casimir" aria-label="Reminder: Casimir and index">r</a> 18, so T<sub>F</sub>/C<sub>A</sub> = 1/6. The quark loop then enters with b₀(n<sub>f</sub>) = (11·18 − 12 n<sub>f</sub>)/48π² = (33 − 2n<sub>f</sub>)/8π², which is the construction’s own b₀ at n<sub>f</sub> = 0 and 3β₀/8π² with β₀ = 11 − ⅔ n<sub>f</sub>; it is positive if and only if n<sub>f</sub> ≤ 16. DT’s content, twelve colour-triplet fields with one chiral zero mode each, gives n<sub>f</sub> = 6 and β₀ = 7; with ℓ partner levels open, n<sub>f</sub> = 6 + 12ℓ, and asymptotic freedom holds if and only if ℓ = 0. If a constructed family ran with this quark-corrected slope, then g² ln(1/a) → 8π²/7 in DT’s normalisation; the construction, which has no quarks, does not supply such a family.</p>
+<pre class="ln">theorem quark_index (x y : G.Color) :
+    −(G.colorMat x * G.colorMat y).trace.re = 3 * ⟪x, y⟫_ℝ
+def b0q (nf : ℕ) : ℝ := (11 * SUthree.casimir − 4 * 3 * nf) / (48 * π ^ 2)
+theorem b0q_zero : b0q 0 = Pert.Asymptotics.b0 SUthree
+theorem b0q_eq_beta0 (nf : ℕ) : b0q nf = 3 * (11 − 2/3 * nf) / (8 * π ^ 2)
+theorem b0q_pos_iff (nf : ℕ) : 0 &lt; b0q nf ↔ nf ≤ 16
+def flavoursWithPartners (levels : ℕ) : ℕ := zeroModeFlavours + levels * tripletFields
+theorem af_iff_no_partner_level (levels : ℕ) :
+    0 &lt; b0q (flavoursWithPartners levels) ↔ levels = 0
+theorem dt_quark_running (W : WilsonFamily Gg)
+    (hrun : β/ln(1/a) → 2 * b0q 6 uniformly in p) (p : ℕ) :
+    6/β · ln(1/a) → 8π²/7  ∧  6/β → 0</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:quarks:running">↑ Paper §6 “In the running”</a><a class="lk" href="supplement.html#s7-quark-loop-in-the-running">↑ Supplement S7 “Quark loop in the running”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L36">↓ Quarks.lean:36</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>The index.</b> In the construction’s normalisation the defining-representation trace form is −tr XY = N⟨x, y⟩; for DT’s three-dimensional colour blocks N = 3, against the adjoint Casimir 18, so T<sub>F</sub>/C<sub>A</sub> = 3/18 = 1/6, the standard ½ / 3. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L36">↓ Quarks.lean:36</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L46">↓ :46</a></li>
+<li><b>The coefficient.</b> b0q n<sub>f</sub> = (11·18 − 12 n<sub>f</sub>)/48π² = (33 − 2n<sub>f</sub>)/8π²; at n<sub>f</sub> = 0 it is the construction’s b0. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L50">↓ Quarks.lean:50</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L53">↓ :53</a></li>
+<li><b>Asymptotic freedom iff n<sub>f</sub> ≤ 16.</b> 33 − 2n<sub>f</sub> &gt; 0 for natural n<sub>f</sub> exactly when n<sub>f</sub> ≤ 16. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L68">↓ Quarks.lean:68</a></li>
+<li><b>DT’s content.</b> Three generations × four colour-triplet fields (u<sub>L</sub>, d<sub>L</sub>, u<sub>R</sub>, d<sub>R</sub>) = 12; each keeps one chiral zero mode, two chiral modes make one Dirac flavour: 6, β₀ = 7. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L84">↓ Quarks.lean:84</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L104">↓ :104</a></li>
+<li><b>Partner levels.</b> Each open level adds one Dirac partner per field, 12 flavours; the first level already gives n<sub>f</sub> = 18 and b0q &lt; 0. This is §4’s threshold count in its simplest form. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L110">↓ Quarks.lean:110</a> <a class="lk" href="mass-axis.html#running">← §4 card 2</a></li>
+<li><b>Conditional running.</b> If β/ln(1/a) → 2·b0q(6) uniformly, then g² ln(1/a) = (6/β) ln(1/a) → 8π²/7 (α<sub>s</sub> ln(1/a) → 2π/7) and g² → 0. The hypothesis is not supplied by the construction. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L125">↓ Quarks.lean:125</a></li>
+</ul></details>
+</article>
+
+<article class="step" id="lattice"><div class="sh"><span class="tag">2</span><span class="st x">Correspondence, not proved</span></div>
+<h3 class="ev">A ready-made way to put the quarks on a computer grid</h3><h3 class="ph ln">On the lattice: DT’s quark is a continuum domain-wall fermion</h3>
+<p class="ev">Physicists who simulate quarks on a grid often add a fake fifth direction, because it keeps an important symmetry of the quarks intact. The real quark is stuck to one edge of it, and unwanted copies are cancelled by a mirror field. That is exactly Dynamic Theory’s picture from §4 and §5, except that in Dynamic Theory the fifth direction is meant to be real. So the standard method gives a ready-made candidate for putting Dynamic Theory’s quarks on a grid.</p>
+<p class="ph">A five-dimensional Dirac field with a mass M and a chiral edge condition, whose bound mode is the four-dimensional quark, is the continuum form of Kaplan’s domain-wall fermion, and §5’s mirror field is the Pauli–Villars field with which the lattice version subtracts the bulk modes (Shamir; Furman and Shamir). For an infinite fifth dimension this gives Neuberger’s overlap operator, with exact lattice chiral symmetry. The correspondence is structural: in lattice QCD the fifth dimension and the Pauli–Villars field are parts of a regulator, whereas DT’s mass axis is physical. It gives a concrete candidate lattice definition of DT’s truncated colour sector with quarks: domain-wall lattice QCD with six flavours, with DT’s mass axis as the fifth dimension.</p>
+<div class="lks"><a class="lk" href="manuscript.html#sec:quarks:lattice">↑ Paper §6 “On the lattice”</a><a class="lk" href="supplement.html#s7-domain-wall-correspondence">↑ Supplement S7 “Domain-wall correspondence”</a><a class="lk" href="truncation.html#mirror">← §5 card 3, the mirror field</a></div>
+<details class="ph ln"><summary>Level 2: what is not shown</summary><ul>
+<li>That DT’s half-line theory has the same measure as the domain-wall regulator.</li>
+<li>The continuum limit of the resulting lattice theory: it is not constructed.</li>
+<li>No Lean or script backs this card; it is a correspondence of equations and of the cancellation bookkeeping checked in §5.</li>
+</ul></details>
+</article>
+
+<article class="step" id="heavy" data-tags="Q2 Q3"><div class="sh"><span class="tag">3</span><span class="st p">Proved, truncated action</span></div>
+<h3 class="ev">Very heavy quarks only nudge the force</h3><h3 class="ph ln">Heavy quarks at strong coupling: β → β + 48 n<sub>f</sub>κ⁴</h3>
+<p class="ev">A very heavy quark can hardly move on the grid. The simplest thing it can do is hop once round the smallest square and back, and that just adds a little to the strength the gluons already give each square. So heavy quarks leave the proved result of §8 in place: for two kinds of heavy quark the change is under one per cent.</p>
+<p class="ph">For Wilson quarks, D = 1 − κH, the weight of n<sub>f</sub> degenerate flavours is det D<sup>n<sub>f</sub></sup> = exp(−n<sub>f</sub> Σ κ<sup>n</sup> Tr H<sup>n</sup>/n), convergent for |κ| &lt; 1/16. Backtracking steps vanish, (1 − γ<sub>μ</sub>)(1 + γ<sub>μ</sub>) = 0, so on a lattice of period more than four the leading closed path runs once round a plaquette. Its spin trace is −8 in all twelve oriented planes, and each oriented plaquette has four starting points, so the order-κ⁴ term is 16 n<sub>f</sub>κ⁴ Σ<sub>P</sub> Re tr U<sub>P</sub>. Against the Wilson weight exp((β/3) Σ<sub>P</sub> Re tr U<sub>P</sub>) this is β → β + 48 n<sub>f</sub>κ⁴. §8’s theorem then gives exponential clustering when β + 48 n<sub>f</sub>κ⁴ &lt; 3/19, for the action truncated at this order; for n<sub>f</sub> = 2 and κ ≤ 1/16 the shift is under one per cent of the window.</p>
+<pre class="ln">-- HoppingShift.lean (lgt fork; explicit Euclidean gammas over ℤ[i]; all by decide)
+theorem backtrack_zero : ∀ μ, (1 − gam μ) * (1 + gam μ) = 0
+theorem plaquette_spin_trace : ∀ μ ν, μ ≠ ν →
+    trace ((1 − gam μ) * (1 − gam ν) * (1 + gam μ) * (1 + gam ν)) = −8
+theorem kappa4_coeff : −(1/4 : ℚ) * 4 * (−8) * 2 = 16
+theorem boltzmannWeight_mul_hopping (β c) (U) (plaq) :
+    boltzmannWeight β U plaq * exp (c * Σ_{p ∈ plaq} Re tr U_p)
+      = exp (c * n * |plaq|) * boltzmannWeight (β + c) U plaq
+theorem hopping_shift_small (κ) (h0 : 0 ≤ κ) (h : κ ≤ 1/16) :
+    16 * 2 * κ ^ 4 &lt; (1/100) * (1/19)</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:quarks:gap">↑ Paper §6 “Heavy quarks at strong coupling”</a><a class="lk" href="supplement.html#s7-heavy-quarks-at-strong-coupling">↑ Supplement S7 “Heavy quarks”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/HoppingShift.lean#L60">↓ HoppingShift.lean:60</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lattice/hopping_shift.py">↓ hopping_shift.py</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/main/02_results/hopping_shift.out.txt">↓ output</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>Gamma matrices.</b> Explicit Euclidean γ<sub>1…4</sub> (chiral basis) over the Gaussian integers satisfy γ<sub>a</sub>γ<sub>b</sub> + γ<sub>b</sub>γ<sub>a</sub> = 2δ<sub>ab</sub> and are Hermitian; checked by computation in Lean. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/HoppingShift.lean#L40">↓ HoppingShift.lean:40</a></li>
+<li><b>No backtracking; spin trace −8.</b> (1 − γ<sub>μ</sub>)(1 + γ<sub>μ</sub>) = 1 − γ<sub>μ</sub>² = 0. Round a plaquette in the μν plane, tr[(1 − γ<sub>μ</sub>)(1 − γ<sub>ν</sub>)(1 + γ<sub>μ</sub>)(1 + γ<sub>ν</sub>)] = −8 for all twelve ordered pairs. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/HoppingShift.lean#L56">↓ HoppingShift.lean:56</a></li>
+<li><b>The coefficient 16.</b> −¼ from −Tr H⁴/4, four starting points, spin trace −8, and tr U<sub>P</sub> + tr U<sub>P</sub><sup>†</sup> = 2 Re tr U<sub>P</sub>: −¼·4·(−8)·2 = 16; in the Wilson normalisation 3·16 = 48. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/HoppingShift.lean#L68">↓ HoppingShift.lean:68</a></li>
+<li><b>The shift is exact for the truncated weight.</b> The Wilson weight times exp(c Σ Re tr U<sub>P</sub>) is a constant times the Wilson weight at β + c (library normalisation, β = β<sub>W</sub>/3, c = 16 n<sub>f</sub>κ⁴); the constant cancels in every normalised expectation. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/HoppingShift.lean#L78">↓ HoppingShift.lean:78</a></li>
+<li><b>Clustering.</b> For 0 &lt; β and β + 16 n<sub>f</sub>κ⁴ &lt; 1/19 (that is, β<sub>W</sub> + 48 n<sub>f</sub>κ⁴ &lt; 3/19), §8’s <code>su3_mass_gap_4d_of_lt_19</code> applies at the shifted coupling. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/HoppingShift.lean#L93">↓ HoppingShift.lean:93</a> <a class="lk" href="explainer.html">← §8</a></li>
+<li><b>Small.</b> n<sub>f</sub> = 2, κ ≤ 1/16: 32κ⁴ ≤ 0.00049 in library units (0.00146 in β<sub>W</sub>), under one per cent of the window. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/HoppingShift.lean#L105">↓ HoppingShift.lean:105</a></li>
+</ul></details>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="scope"><div class="wrap">
+<h2 class="ev">What this section does not show</h2><h2 class="ph ln">What §6 shows, and what it does not</h2>
+<ul class="ev" style="max-width:72ch">
+<li>It does not build a complete theory of the strong force with quarks; nobody has.</li>
+<li>Light quarks, like the real up and down quarks, change the picture: the lightest particle is then the pion, and how heavy it is depends on the quark masses.</li>
+</ul>
+<ul class="ph ln" style="max-width:72ch">
+<li><b>No construction of QCD.</b> The construction has no quarks; the running result is one loop, and its conditional limit needs a family the construction does not supply.</li>
+<li><b>Truncated heavy-quark action.</b> Terms of order κ⁶ and higher are neither included nor bounded; the full series is covered by the Osterwalder–Seiler theorem, which is not formalised. The determinant identity and the enumeration of length-four loops are not formalised either.</li>
+<li><b>Degenerate flavours.</b> Positivity uses an even number of degenerate flavours. DT’s six flavours are not degenerate, so card 3 describes the heavy-quark regime of a model, not DT’s physical quarks.</li>
+<li><b>Small periodic lattices.</b> On a periodic lattice of period 3 or 4 a straight path winding round the lattice also closes, at order κ³ or κ⁴, so “the leading closed path is a plaquette” needs period above 4 (or infinite volume). The Lean theorem is unaffected: it concerns the Wilson action plus the plaquette term, for every N &gt; 2.</li>
+<li><b>Light quarks.</b> The lightest state is then the pion, not a glueball; the gap is set by the quark masses from the Yukawa sector and would close for massless quarks; quarks also screen colour, so Wilson loops lose the area law at large distances. The pure-gauge result of §8 concerns the gluon sector.</li>
+<li><b>Lattice correspondence.</b> Structural only; DT’s half-line measure and the continuum limit are not established.</li>
+</ul>
+</div></section>
+
+<section class="band pale" id="checked"><div class="wrap">
+<h2>How each sentence was checked</h2>
+<p class="ph ln" style="max-width:72ch"><b>Lean and script.</b> Both Lean files build with standard axioms only (the bridge audit covers <code>Quarks.lean</code>); <code>hopping_shift.py</code> reproduces the spin trace −8 and the shift; its output was rerun on 12 December 2026.</p>
+<p class="ph ln" style="max-width:72ch"><b>Round trip.</b> An independent model (Codex) was given only the Physics sentences of cards 1 and 3 and a vocabulary of definitions (no theorems), and wrote its own Lean statements. Lean glue then proved its statements from the originals: the index and the Casimir ratio, its b₀(n<sub>f</sub>) (equal to <code>b0q</code>), the three forms of the coefficient, the pure-gauge limit, asymptotic freedom iff n<sub>f</sub> ≤ 16, DT’s content with β₀ = 7, the partner-level equivalence, no backtracking (both orders), the spin trace, the Wilson conversion, the one per cent bound, the shifted Boltzmann weight and the clustering at the shifted coupling (compiled 12 December 2026, standard axioms only). Differences: Codex’s conditional running assumes convergence along one sequence of periods rather than uniformly, and is proved directly (it is real analysis); its trace form is stated for the complex trace, of which the original proves the real part; its clustering allowed β = 0, which the original excludes. Codex also wrote statements for the determinant series and the enumeration of short loops, which are not formalised (as the page says), and found the small-lattice caveat above, now on the page and noted for the paper’s next version.</p>
+</div></section>
+<script>
+const RT={"construction": "<b>The construction</b>: a Lean 4 proof (Yang–Mills Group 2026) that four-dimensional lattice Yang–Mills theory (gluons only) has a continuum limit that reconstructs a non-free Wightman theory. §3 shows DT’s colour inputs match its hypotheses; <a href=\"https://dsteele3141.github.io/Dynamic-Theory-YM/webpages/construction.html\">what it proves</a>.", "dwf": "<b>Domain-wall fermions</b> (Kaplan 1992): a lattice method that puts a five-dimensional fermion in an extra, unphysical dimension, so that a chiral mode is bound to each wall. The unwanted bulk modes are removed by Pauli–Villars fields with the opposite statistics; the limit is the overlap operator, with exact lattice chiral symmetry.", "casimir": "<b>Casimir and index</b>: for a representation R of the colour group, tr(T<sup>a</sup>T<sup>b</sup>) = T<sub>R</sub>δ<sup>ab</sup> defines its index; the adjoint’s is the Casimir C<sub>A</sub>. In the usual normalisation T<sub>F</sub> = ½ and C<sub>A</sub> = 3 for SU(3); only the ratio 1/6 matters for β₀ = (11 C<sub>A</sub> − 4 T<sub>F</sub> n<sub>f</sub>)/3."};
+let rpop=null;
+function rClose(){if(rpop){rpop.remove();rpop=null;}}
+document.addEventListener('click',e=>{const a=e.target.closest('a.r');
+  if(!a){if(rpop&&!e.target.closest('.rpop'))rClose();return;}
+  e.preventDefault();const d=RT[a.dataset.t];if(!d)return;rClose();
+  rpop=document.createElement('div');rpop.className='rpop';rpop.setAttribute('role','note');rpop.innerHTML=d;
+  document.body.appendChild(rpop);const b=a.getBoundingClientRect(),w=Math.min(340,window.innerWidth-24);
+  rpop.style.left=Math.max(12,Math.min(b.left+window.scrollX-20,window.scrollX+window.innerWidth-w-12))+'px';rpop.style.top=(b.bottom+window.scrollY+8)+'px';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')rClose();});
+const mbtns=[...document.querySelectorAll('.rsw button')];
+function setRm(v){document.body.dataset.rm=v;mbtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v));try{localStorage.setItem('mg-rm',v)}catch(e){};rClose();}
+mbtns.forEach(b=>b.addEventListener('click',()=>setRm(b.dataset.m)));
+const btns=[...document.querySelectorAll('.sw:not(.rsw) button')];
+function setLv(v){document.body.dataset.lv=v;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('mg-lv',v)}catch(e){}}
+btns.forEach(b=>b.addEventListener('click',()=>setLv(b.dataset.v)));
+try{const v=localStorage.getItem('mg-rm');if(v&&['off','key','all'].includes(v))setRm(v);const l=localStorage.getItem('mg-lv');if(l&&['ev','ph','ln'].includes(l))setLv(l)}catch(e){}
+</script>
+</body>
+</html>
