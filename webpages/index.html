@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamic Theory YM: paper, supplement, explainer, code</title>
+<style>
+:root{--ink:#1d1d1b;--mute:#5d5a53;--rule:#d9d4c7;--pale:#f6f3ec;--acc:#8a3b12;--link:#1f4e8c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fffdf8;font:17px/1.6 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
+main{max-width:46rem;margin:0 auto;padding:1rem 1.2rem 4rem}
+a{color:var(--link)}
+.bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid var(--rule);background:var(--pale);font:14px/1.4 system-ui,sans-serif}
+.bridge a{display:block;padding:.6rem .9rem;text-decoration:none;color:var(--ink);border-right:1px solid var(--rule)}
+.bridge a:last-child{border-right:0}
+.bridge a.here{background:#fff}
+.bridge b{display:block;color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+@media (max-width:640px){.bridge{grid-template-columns:1fr}.bridge a{border-right:0;border-bottom:1px solid var(--rule)}}
+h1.title{font-size:1.9rem;line-height:1.2;margin:1.5rem 0 .3rem}
+.sub{color:var(--mute);margin:0 0 1.5rem}
+section.level1>h1{font-size:1.45rem;margin:2.4rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1rem}
+section.level2>h2{font-size:1.15rem;margin:1.6rem 0 .4rem}
+a.hn{color:var(--acc);text-decoration:none;font-weight:700}
+p.rh{position:relative}
+a.pl{position:absolute;left:-1.1em;color:var(--rule);text-decoration:none;opacity:0}
+p.rh:hover a.pl,p.rh:target a.pl{opacity:1}
+:target{scroll-margin-top:1rem}
+p:target,tr:target{background:#fff3c4;outline:4px solid #fff3c4}
+a.tag{font:600 .8em system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.note{background:var(--pale);border-left:3px solid var(--acc);padding:.5rem .8rem;font-size:.95em}
+code{font-size:.86em;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.86em;margin:1rem 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--rule);padding:.3rem .5rem;vertical-align:top;text-align:left}
+caption{caption-side:top;text-align:left;font-size:.95em;padding-bottom:.4rem;color:var(--mute)}
+figure{margin:1.5rem 0}figure img{max-width:100%;height:auto}
+figcaption{font-size:.9em;color:var(--mute)}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}
+#refs{font-size:.9em}
+footer{color:var(--mute);font-size:.85em;border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem}
+</style>
+
+</head>
+<body>
+<nav class="bridge" aria-label="Paper, supplement, explainer and code"><a href="https://www.preprints.org/manuscript/202612.0774/v1#The_Mass_Gap"><b>Paper ↑</b>Preprints.org v1, §8 The mass gap</a><a href="supplement.html"><b>Supplementary Materials</b>This repo, as a web page</a><a href="explainer.html"><b>Explainer</b>§8 as checked chunks, paper to code</a></nav>
+<main>
+<h1 class="title">The Standard Model sector of Dynamic Theory beyond tree level</h1>
+<p class="sub">Web pages that go with the preprint and this repository</p>
+<ul>
+<li><a href="https://www.preprints.org/manuscript/202612.0774/v1"><b>The paper</b></a> (Preprints.org v1, <a href="https://doi.org/10.20944/preprints202612.0774.v1">doi:10.20944/preprints202612.0774.v1</a>): the argument, without code.</li>
+<li><a href="supplement.html"><b>Supplementary Materials</b></a>: what each result rests on, with a code index (tags L, S, M, T, G, N, Q, E) linking every tag to its file.</li>
+<li><a href="explainer.html"><b>Explainer</b></a> of §8, the mass gap: the three steps (lattice clustering, the conditional continuum gap, numerics) as a hierarchy of short statements, each tied to a paragraph of the paper and to the Lean theorem it stands for, at three reading levels (Everyday, Physics, Lean).</li>
+<li><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129"><b>The code</b></a>: Lean, SageMath, Python and C, at commit 1ec8129.</li>
+</ul>
+
+<footer>© 2026 Douglas Steele. Text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+Generated from the LaTeX source of the Supplementary Materials by <code>build_webpages.py</code>;
+the PDF in the preprint (<a href="https://doi.org/10.20944/preprints202612.0774.v1">doi:10.20944/preprints202612.0774.v1</a>) is the version of record.</footer>
+</main>
+</body>
+</html>

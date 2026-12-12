@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lattice mass gap explainer</title>
+<meta name="claude:search" content="A three-level explainer (everyday analogies, physics, Lean code) of the mass-gap section of a physics preprint: machine-checked clustering of SU(3) lattice gauge theory at strong coupling, a conditional continuum mass gap, and lattice simulations. An interactive lattice shows influence fading from one plaquette, with a choice of influence estimate, dimension and coupling, and a bar chart shows how the proved window grew. Each step links up to the paper and down to its code on GitHub; a scientific-plate style proof map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference explainer for physicists, calm and exact
+   IDEA a scientific plate: one large figure of the lattice with callouts, numbered ideas beneath
+   PICTURE the lattice itself, links shaded by how much a change at plaquette p can reach them
+   COLOUR white ground, ink #10131a, carmine for p and influence, prussian for q and anchors
+   TYPE Literata display + Literata text, monospace only for Lean
+   LAYOUT title and statement across the top, figure full width with live readout at right; three ideas as columns, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--mute:light-dark(#4a5160,#a3aab8);--car:light-dark(#c1121f,#ff5a66);--pru:light-dark(#0b4f8a,#6fb3f2);--pale:light-dark(#f3f5f9,#171b23);--rule:light-dark(#d9dde5,#2a303c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0 0 8px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18.5px;color:var(--ink);max-width:72ch}
+.mute{color:var(--mute);font-size:14.5px}
+code,pre{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--pale);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin:8px 0 12px;overflow-x:auto;white-space:pre}
+.plate{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:stretch;margin-top:22px}
+.fig{position:relative;min-height:360px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Literata,Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.side{border-top:2px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:14px}
+.big{font-size:clamp(34px,4vw,46px);line-height:1;font-weight:600;color:var(--car);white-space:nowrap}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:4px 0;font-variant-numeric:tabular-nums}
+.row b{font-weight:600;white-space:nowrap}
+label{display:block;font-size:14.5px;color:var(--mute);margin-bottom:4px}
+select,input[type=range]{width:100%;font:16px Literata,Georgia,serif;min-height:44px}
+select{padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=range]{accent-color:var(--car)}
+select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.idea{border-top:2px solid var(--ink);padding-top:12px}
+body[data-lv=ev] .ideas{grid-template-columns:minmax(0,1fr)}
+.nb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin:10px 0}
+.nb svg{width:100%;height:auto}
+.nb .cap{font-size:14.5px;color:var(--mute);text-align:center;margin-top:2px}
+.nbctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:6px 0 4px}
+.nbctl input[type=range]{width:min(320px,100%);accent-color:var(--car)}
+.nbread{font-size:clamp(18px,2vw,22px);font-weight:600;margin:6px 0}
+@media(max-width:700px){.nb{grid-template-columns:1fr}}
+.num{font-size:40px;line-height:1;font-weight:600;color:var(--pru);display:block;margin-bottom:6px}
+.rm{font-size:13px;color:var(--pru);border:1px solid var(--pru);border-radius:99px;padding:0 7px;text-decoration:none;white-space:nowrap}
+.refr{border:1px solid var(--rule);border-radius:8px;padding:10px 16px;margin:14px 0;max-width:80ch}
+.refr summary{font-size:17px}
+.refr h3{font-size:17px;margin:18px 0 4px}
+.rtab table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin:6px 0}
+.rtab td,.rtab th{padding:3px 10px;border-bottom:1px solid var(--rule);text-align:right}
+.rtab th{color:var(--mute);font-weight:600}
+.r{font-size:11px;font-weight:700;vertical-align:super;line-height:0;color:var(--pru);text-decoration:none;border:1px solid var(--pru);border-radius:99px;padding:0 4px;margin-left:2px}
+.r:focus-visible{outline:2px solid var(--pru);outline-offset:1px}
+.rpop{position:absolute;z-index:20;max-width:340px;background:var(--bg);color:var(--ink);border:1.5px solid var(--pru);border-radius:8px;padding:10px 12px 8px;font-size:15px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.rpop a{font-size:14px}
+body[data-rm=off] a.r,body[data-rm=key] a.r.x{display:none}
+.rsw{margin-top:-8px}
+.rsw button{min-height:36px;padding:3px 13px;font-size:14px}
+.lmap{margin:18px 0 8px}
+.lmap svg{width:100%;height:auto}
+.lbox{cursor:pointer}
+.lbox:focus{outline:none}
+.lbox:focus-visible rect{stroke-width:3.5}
+.lpanel{border:1.5px solid var(--ink);border-radius:8px;padding:12px 16px;margin:10px 0;min-height:120px}
+.lpanel h3{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;margin:0 0 4px;word-break:break-all}
+.lpanel .loc{font-size:13.5px;color:var(--mute);margin-bottom:6px;word-break:break-all}
+.orient{border-left:3px solid var(--pru);padding:2px 0 2px 16px;margin:18px 0 8px;max-width:72ch}
+.orient h2{margin-top:0}
+.ok{text-decoration:none;display:inline-block;font-size:13.5px;color:var(--pru);border:1px solid var(--pru);border-radius:99px;padding:1px 10px;margin:0 0 10px}
+details{border-top:1px solid var(--rule);padding:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px;padding:4px 0}
+details li{margin:0 0 10px}
+ul{padding-left:20px;margin:8px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.pale{background:var(--pale)}
+a{color:var(--pru)}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px}
+.sw span{color:var(--mute);font-size:15px;margin-right:4px}
+.sw button{font:600 15.5px Literata,Georgia,serif;min-height:44px;padding:6px 16px;border-radius:99px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sw button:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.brk{border-left:3px solid var(--car);padding:4px 0 4px 12px;margin:10px 0 12px;font-size:15.5px}
+.brk b{color:var(--car)}
+body[data-lv=ev] .ph,body[data-lv=ev] .ln,body[data-lv=ph] .ev,body[data-lv=ph] .ln,body[data-lv=ln] .ev,body[data-lv=ln] .ph{display:none}
+body[data-lv=ph] .ph.ln,body[data-lv=ln] .ph.ln{display:block}
+.walk{margin-top:26px;border-top:2px solid var(--ink);padding-top:12px}
+.strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.frame{flex:1 0 140px;scroll-snap-align:start;border:1px solid var(--rule);border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.frame svg{width:100px;height:100px}
+.frame .lab{font-size:14px;color:var(--mute);min-height:2.6em}
+.frame .t{font-weight:600;font-size:15px;min-height:2.6em}
+.frame svg.mini{width:46px;height:46px}
+.frame .bt{display:flex;gap:8px}
+.frame .bt button,.presets button{font:600 15px Literata,Georgia,serif;min-width:44px;min-height:44px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.presets button{padding:4px 14px}
+.frame.end{background:var(--pale)}
+.psq{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:24px;align-items:center;margin:8px 0 18px}
+.psq svg{width:100%;height:auto}
+.psq .sum{font-size:clamp(18px,2vw,22px);line-height:1.7}
+.psq .sum .tot{font-weight:600;color:var(--car)}
+@media(max-width:700px){.psq{grid-template-columns:1fr}}
+.verdict{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin:12px 0 4px}
+.arrow{color:var(--pru)}
+.bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.bridge>*{padding:10px 14px;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink)}
+.bridge>*+*{border-left:1px solid var(--rule)}
+.bridge .bl{font-size:13.5px;color:var(--pru);font-weight:600}
+.bridge b{font-weight:600;font-size:15.5px;line-height:1.3}
+.bridge .bs{font-size:14px;color:var(--mute)}
+.bridge a:hover b,.bridge a:focus-visible b{text-decoration:underline}
+.bridge a:focus-visible{outline:2px solid var(--pru);outline-offset:-2px}
+.bmid{background:var(--pale)}
+.lks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.lk{font-size:13.5px;text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:2px 10px;color:var(--pru);line-height:1.5}
+.lk:hover{border-color:var(--pru)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:16px}
+.step{border-top:2px solid var(--ink);padding-top:10px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tag{font-size:40px;line-height:1;font-weight:600;color:var(--pru)}
+.st{font-size:13.5px;font-weight:600;border-radius:99px;padding:1px 10px;border:1.5px solid currentColor}
+.st.p{color:light-dark(#2f7d32,#7cc47f)}.st.h{color:var(--pru)}.st.x{color:var(--car)}
+.lad{margin:22px 0 6px;max-width:980px}
+.lr{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 13em;gap:12px;align-items:center;padding:4px 0;font-size:14.5px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.lbar{height:16px;background:var(--car);opacity:.3;border-radius:2px}
+.lr.me{font-weight:600}.lr>span:last-child{white-space:nowrap}.lr.me .lbar{opacity:1}
+.okm{font-size:12.5px;color:light-dark(#2f7d32,#7cc47f);font-weight:600;white-space:nowrap}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bridge{grid-template-columns:minmax(0,1fr)}.bridge>*+*{border-left:0;border-top:1px solid var(--rule)}.lr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lr>span:last-child{white-space:normal}.lr .lbar{grid-column:1/-1;grid-row:2}}
+@media(max-width:900px){.plate{grid-template-columns:minmax(0,1fr)}.ideas{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:250px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-lv="ph" data-rm="key">
+<section class="band"><div class="wrap">
+<h1>How far is Yang–Mills theory from a mass gap? Three steps, from the paper to its code</h1>
+<nav class="bridge" aria-label="Paper, this page and the code">
+<a href="https://www.preprints.org/manuscript/202612.0774/v1#The_Mass_Gap"><span class="bl">Paper ↑</span><b>Steele (2026), The Standard Model sector of Dynamic Theory beyond tree level</b><span class="bs">§8 The mass gap (opens the section) · Supplementary Materials S6 (web page) · Preprints.org v1</span></a>
+<div class="bmid"><span class="bl">This page</span><b>§8 as a hierarchy of checked chunks</b><span class="bs">Every step links up to the paper and down to the code</span></div>
+<a href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129"><span class="bl">Code ↓</span><b>github.com/dsteele3141/Dynamic-Theory-YM</b><span class="bs">Commit 1ec8129 · lean/lgt-su3, lean/ym-gap, 01_code/lattice, 02_results</span></a>
+</nav>
+<div class="sw" role="group" aria-label="Explanation level"><span>Explain it for:</span><button type="button" data-v="ev" aria-pressed="false">Everyday</button><button type="button" data-v="ph" aria-pressed="true">Physics</button><button type="button" data-v="ln" aria-pressed="false">Lean</button></div>
+<div class="sw rsw ph" role="group" aria-label="Term reminders"><span>Reminders <a href="#" class="r" style="pointer-events:none" tabindex="-1" aria-hidden="true">r</a>:</span><button type="button" data-m="off" aria-pressed="false">Off</button><button type="button" data-m="key" aria-pressed="true">Key terms</button><button type="button" data-m="all" aria-pressed="false">All</button></div>
+<p class="lead ev">Picture a huge grid, like squared paper that wraps round at the edges: go off the right-hand side and you come back on the left, and the top joins the bottom. On every edge of the grid sits a dial, and each dial is an instruction: “turn by this much”. There is one soft rule. Walk round any little square of the grid, following its four dials in turn (walking an edge backwards undoes its turn), and you should end up facing roughly the way you started: the square should “close up”. Every pattern of dials is allowed, but the further a square is from closing up, the less likely the whole pattern becomes. When that rule is weak, the link between what happens at one square and at a square far away is guaranteed to shrink at least as fast as a fraction multiplied over and over with distance. Physicists connect this kind of fading to a <b>mass gap</b>, and the paper is careful about how far it gets. On a coarse grid it proves the fading. For the real, smooth theory it proves that one more estimate would give a mass gap, and that estimate is still open. A computer has checked every proved step.</p>
+<p class="lead ln">§8 of the paper rests on Lean theorems in its public repository. Step A is <code>su3_mass_gap_4d_of_lt_19</code> (in <code>lean/lgt-su3</code>, the paper’s SU(3) port of Douglas’s <code>lgt</code>), which rests on three statements: <code>su3_influence_le</code>, <code>ym_mass_gap_strong_coupling_of_influence</code> and <code>boundary_sum_bound</code>. Step B is <code>constructed_conditional_gap</code> (in <code>lean/ym-gap</code>). Step C is numerics, checked against its result files.</p>
+<div class="ln orient lintro">
+<h2>What Lean is, for mathematicians who have not used it</h2>
+<p><b>Mathematics written precisely enough for a computer to check every step.</b> In Lean you write definitions, theorem statements and proofs in a formal language. A small program at its core, the <i>kernel</i>, accepts a theorem only if every step of the proof follows from the definitions and a few standard axioms. Nothing is taken on trust: no “clearly”, no “it is easy to see”, no skipped case.</p>
+<p><b>Think of it as a referee who checks every line and never tires.</b> A human referee reads a 50-page proof and judges whether it is convincing. Lean checks that each step actually follows, down to the axioms. Once a theorem compiles, the only remaining question is whether its <i>statement</i> and <i>definitions</i> say what you meant.</p>
+<p><b>What it guarantees, and what it does not.</b> It guarantees: if the hypotheses hold, the conclusion holds, with no gaps. It does not guarantee that the definitions capture the intended mathematics, or that the theorem is the one you care about. That is why this page shows the statements, not the proofs: the statements are the part a human must still read. It is also why each plain-English sentence here was checked separately (see “How each sentence was checked”).</p>
+<p><b>Mathlib and this project.</b> Mathlib is Lean’s shared library of formalised mathematics (analysis, measure theory, linear algebra and much more, about two million lines), built by hundreds of mathematicians. This proof builds on it: Douglas’s original U(n) theorem, which step A sharpens, depends on 1,570 definitions and lemmas, 278 in the project and 1,292 from Mathlib and other libraries. The checks used only Lean’s three standard axioms (propositional extensionality, the axiom of choice and quotient soundness), with no unproved steps (Lean’s <code>sorry</code>).</p>
+<details><summary>How to read a Lean statement</summary>
+<pre>theorem two_le_sum (a b : ℕ) (ha : 1 ≤ a) (hb : 1 ≤ b) :
+    2 ≤ a + b := by
+  omega</pre>
+<ul>
+<li><b>Before the colon:</b> the ingredients and hypotheses. <code>(a b : ℕ)</code> means “let a and b be natural numbers”; <code>(ha : 1 ≤ a)</code> is a hypothesis named <code>ha</code>.</li>
+<li><b>After the colon:</b> the conclusion, here 2 ≤ a + b. So the statement reads: “for natural numbers a, b with 1 ≤ a and 1 ≤ b, we have 2 ≤ a + b.”</li>
+<li><b>After <code>:= by</code>:</b> the proof, here a single automatic tactic (<code>omega</code> decides linear arithmetic). On this page proofs are hidden; you only need the statement.</li>
+<li><b>Other notation:</b> <code>∀ x, P x</code> “for all x”; <code>P → Q</code> “P implies Q”; <code>P ∧ Q</code> “P and Q”; <code>{x}</code> and <code>[ … ]</code> are arguments Lean fills in automatically (shown as … here); <code>|x|</code> absolute value; <code>∑ x ∈ s, f x</code> a finite sum; <code>(r - 1) / 2</code> on natural numbers rounds down.</li>
+<li><b>Names:</b> things like <code>ym_mass_gap_exponential_decay</code> are just labels for theorems; <code>connected2pt</code> and <code>dobrushinAlpha</code> are defined terms, each explained in the box that uses it.</li>
+</ul></details>
+<details><summary>Lean vocabulary, with examples from this proof</summary>
+<p class="mute">All examples are copied from the project’s source (lightly trimmed).</p>
+<p><b><code>def</code>: a definition.</b> Gives a name to a mathematical object. The influence bound and the Dobrushin constant α are plain definitions:</p>
+<pre>def influenceBound (β : ℝ) : ℝ := 1 - exp (-4 * n * β)
+def maxNeighbors (d : ℕ) : ℕ := 3 * maxPlaquettesPerLink d + 1
+def dobrushinAlpha (d : ℕ) (β : ℝ) : ℝ := maxNeighbors d * influenceBound n β</pre>
+<p>Read <code>(β : ℝ) : ℝ := …</code> as “a function of a real number β, returning a real number, equal to …”.</p>
+<p><b>A definition can be a physical quantity.</b> The connected correlation and the plaquette observable:</p>
+<pre>def connected2pt (β) (plaq) (f g : GaugeConnection G d N → ℝ) : ℝ :=
+  ymExpect … (fun U => f U * g U) - ymExpect … f * ymExpect … g     -- ⟨fg⟩ − ⟨f⟩⟨g⟩
+def plaqObs (p : LatticePlaquette d N) : GaugeConnection G d N → ℝ :=
+  fun U => gaugeReTr G n (plaquetteHolonomy U p)                  -- Re Tr U_p</pre>
+<p><code>fun U => …</code> is a function of the configuration U (λ-notation); <code>GaugeConnection G d N → ℝ</code> is the type of real-valued functions of a configuration, i.e. an observable.</p>
+<p><b>A definition can be a property (a <code>Prop</code>).</b> “x and y share a plaquette” is a statement, true or false:</p>
+<pre>def sharesPlaquette (plaq) (x y : LatticeLink d N) : Prop :=
+  ∃ p ∈ plaq, ∃ i j : Fin 4, p.boundaryLinks i = x ∧ p.boundaryLinks j = y</pre>
+<p><b><code>structure</code>: a record of data.</b> A link is a site plus a direction; a plaquette is a site plus two directions, together with a <i>proof</i> that they are in order, so a malformed plaquette cannot even be written down:</p>
+<pre>structure LatticeLink (d N : ℕ) where
+  site : FinLatticeSites d N
+  dir  : Fin d
+structure LatticePlaquette (d N : ℕ) where
+  site : FinLatticeSites d N
+  dir1 : Fin d
+  dir2 : Fin d
+  h_lt : dir1 &lt; dir2</pre>
+<p><b><code>theorem</code> and <code>lemma</code>: a proved statement.</b> To Lean they are identical; “lemma” is just a label for a smaller step. A typical one, with its hypothesis named <code>hTrace</code>:</p>
+<pre>theorem plaqObs_bounded (p) (U) (hTrace : ∀ g : G, |gaugeReTr G n g| ≤ ↑n) :
+    |plaqObs G n d N p U| ≤ ↑n</pre>
+<p><b><code>class</code> and <code>instance</code>: structure that Lean fills in for you.</b> A class names a property or extra structure a type can have; an instance says a particular type has it. Here “a gauge group with an n-dimensional matrix representation, so it has a trace”:</p>
+<pre>class HasGaugeTrace (G : Type*) (n : ℕ) [Group G] where
+  rep : G →* Matrix (Fin n) (Fin n) ℂ          -- a group homomorphism into n×n matrices
+instance : HasGaugeTrace (SU n) n where rep := specialUnitaryGroupIncl n</pre>
+<p>Arguments in square brackets, like <code>[Group G]</code>, are instances: Lean finds them automatically, which is why the statements on this page show them as “…”.</p>
+<ul>
+<li><b>Type:</b> what kind of object something is. <code>ℕ</code> natural numbers, <code>ℝ</code> reals, <code>ℂ</code> complex numbers, <code>Fin 4</code> the numbers 0–3 (used to label the 4 edges of a plaquette), <code>Finset X</code> a finite set of X’s, <code>LatticeLink d N</code> a link of the d-dimensional lattice of side N.</li>
+<li><b>Hypothesis:</b> an assumption passed to a theorem, written <code>(h : statement)</code>; names starting with <code>h</code> are hypotheses by convention.</li>
+<li><b>Tactic:</b> a proof command after <code>by</code>, such as <code>simp</code> (simplify), <code>linarith</code> (linear arithmetic) or <code>omega</code> (integer arithmetic). Tactics build the proof; the kernel then checks it.</li>
+<li><b><code>sorry</code>:</b> a placeholder for a missing proof. Lean flags any theorem that uses it. None is used here.</li>
+<li><b>Axiom:</b> something assumed without proof. This theorem uses only Lean’s three standard ones.</li>
+<li><b><code>noncomputable</code>:</b> marks a definition Lean cannot run as a program (real numbers, integrals, measures). It does not affect truth.</li>
+<li><b>Dot notation:</b> <code>p.boundaryLinks</code> means “the boundaryLinks of p”; <code>p.site</code> is the site field of the structure p.</li>
+<li><b><code>↑n</code>:</b> the natural number n viewed as a real number (a coercion).</li>
+</ul></details>
+
+</div>
+<div class="ln lmap">
+<h2>Map of step A</h2>
+<p>Each box is one Lean statement. Click a box to see its exact statement, where it lives (with a link to that line on GitHub), and how much Lean has checked beneath it. The top three boxes under the theorem are the three ideas; below each are the lemmas it rests on. Statements are abridged (type-class arguments and routine hypotheses shown as …). In <code>SU3Averaged.lean</code> the Lean <code>β</code> is the paper’s β/3.</p>
+<svg id="lmapsvg" viewBox="0 0 1000 500" role="img" aria-label="Proof map: the theorem, three ideas, and the lemmas beneath each; click a box for its statement"></svg>
+<div class="lpanel" id="lpanel" aria-live="polite"></div>
+<p class="mute">“Declarations checked beneath it” counts every definition and lemma the statement depends on, down to Mathlib, taken from Lean’s own dependency graph. The counts were made for Douglas’s U(n) theorem (1,570 in total), so they are shown only for the lemmas the SU(3) proof shares with it. Links go to commit 1ec8129 of the paper’s repository.</p>
+</div>
+<p class="lead ph">At strong coupling<a href="#" class="r x" data-t="strong" aria-label="Reminder: At strong coupling">r</a>, SU(3) lattice gauge theory<a href="#" class="r" data-t="gauge" aria-label="Reminder: SU(3) lattice gauge theory">r</a> clusters: the correlation<a href="#" class="r x" data-t="corr" aria-label="Reminder: The correlation between">r</a> between two plaquette observables<a href="#" class="r x" data-t="obs" aria-label="Reminder: plaquette observables">r</a> Re Tr U<sub>p</sub><a href="#" class="r" data-t="retr" aria-label="Reminder: Re Tr Up">r</a> and Re Tr U<sub>q</sub> falls off exponentially<a href="#" class="r x" data-t="expo" aria-label="Reminder: falls off exponentially">r</a> with their distance (step A). The paper keeps the words “mass gap<a href="#" class="r x" data-t="massgap" aria-label="Reminder: mass gap">r</a>” for the continuum. There it proves that one lattice estimate, H, would give a mass gap (step B), and simulations show the decay rate behaving as H requires (step C). Each step below is tied to its place in the paper and to the exact Lean statement it stands for.</p>
+<div class="ph orient">
+<h2>If you know statistical mechanics but not gauge theory</h2>
+<p><b>The model is a spin model with the spins on links.</b> Take a periodic square lattice<a href="#" class="r x" data-t="periodic" aria-label="Reminder: periodic square lattice">r</a>. On each link put a variable: in the simplest case, U(1), an angle θ<a href="#" class="r x" data-t="u1" aria-label="Reminder: U(1), an angle θ">r</a>; for SU(3), the case of the strong force, a 3 × 3 unitary matrix<a href="#" class="r" data-t="unitary" aria-label="Reminder: unitary matrix">r</a> with determinant 1. The energy lives on the squares (<i>plaquettes<a href="#" class="r" data-t="plaquette" aria-label="Reminder: plaquettes">r</a></i>). Going round a square and combining its four link variables gives the square's <i>holonomy</i><a href="#" class="r" data-t="holonomy" aria-label="Reminder: holonomy">r</a>: for U(1), θ<sub>p</sub> = θ<sub>1</sub> + θ<sub>2</sub> − θ<sub>3</sub> − θ<sub>4</sub><a href="#" class="r x" data-t="thp" aria-label="Reminder: θp = θ1 + θ2 − θ3 − θ4">r</a>, and for U(n) the ordered matrix product<a href="#" class="r x" data-t="ordered" aria-label="Reminder: ordered matrix product">r</a> U<sub>p</sub>. Each configuration gets the Boltzmann weight<a href="#" class="r" data-t="boltz" aria-label="Reminder: Boltzmann weight">r</a> ∏<sub>p</sub><a href="#" class="r x" data-t="prod" aria-label="Reminder: ∏p">r</a> e<sup>(β/3) Re Tr U<sub>p</sub></sup> for SU(3), in the paper’s convention β = 6/g² (for U(1), e<sup>β cos θ<sub>p</sub></sup>), and ⟨·⟩<a href="#" class="r x" data-t="avg" aria-label="Reminder: ⟨·⟩">r</a> is the average over all configurations with that weight, exactly as for the Ising model<a href="#" class="r" data-t="ising" aria-label="Reminder: Ising model">r</a>.</p>
+<p><b>Small β is “strong coupling”.</b> β plays the role of an inverse temperature<a href="#" class="r" data-t="invT" aria-label="Reminder: inverse temperature">r</a>, and β ∝ 1/g², where g is the gauge coupling<a href="#" class="r" data-t="coupling" aria-label="Reminder: gauge coupling">r</a>. So strong coupling (large g) means small β, which is the high-temperature, disordered phase: correlations are short-ranged, as in the Ising model above its critical temperature<a href="#" class="r" data-t="critical" aria-label="Reminder: critical temperature">r</a>.</p>
+<p><b>Why exponential decay is called a “mass gap”.</b> If one lattice direction is read as Euclidean time<a href="#" class="r" data-t="eucl" aria-label="Reminder: Euclidean time">r</a>, a transfer matrix<a href="#" class="r" data-t="transfer" aria-label="Reminder: transfer matrix">r</a> turns the lattice into a quantum system with a Hamiltonian<a href="#" class="r x" data-t="ham" aria-label="Reminder: quantum system with a Hamiltonian">r</a>. A connected correlation between observables a time t apart then behaves like Σ<sub>k</sub> c<sub>k</sub> e<sup>−(E<sub>k</sub> − E<sub>0</sub>) t</sup><a href="#" class="r x" data-t="sumk" aria-label="Reminder: Σk ck e">r</a>, so decay at rate m<a href="#" class="r x" data-t="rate" aria-label="Reminder: decay at rate m">r</a> means that no state these observables can create lies between the vacuum E<sub>0</sub><a href="#" class="r x" data-t="vac" aria-label="Reminder: vacuum E0">r</a> and E<sub>0</sub> + m. That is a mass gap in the channel these observables probe<a href="#" class="r x" data-t="chan" aria-label="Reminder: channel these observables probe">r</a>; a field theorist reads the gap as the mass of the lightest particle. (A state the plaquette observables cannot create at all would not show up in this correlation.) The paper does not take this last step on the lattice. It has not checked that the classical passage from clustering to a spectral gap of the transfer matrix applies to this model, so for step A it says <i>clustering</i>, and it proves a mass gap only in the continuum, conditionally (step B). It is the same reason a Yukawa potential<a href="#" class="r" data-t="yukawa" aria-label="Reminder: Yukawa potential">r</a> e<sup>−mr</sup>/r means a massive exchanged particle. A particle of fixed physical mass M gives a rate of M × (spacing) per lattice step, so halving the spacing halves the rate per step; the continuum question (step B) is whether M stays positive as the spacing goes to zero. Here m is in units of 1/(lattice spacing)<a href="#" class="r x" data-t="spacing" aria-label="Reminder: 1/(lattice spacing)">r</a>; the readout's “decay rate” is this m, as guaranteed by the bound<a href="#" class="r x" data-t="bound" aria-label="Reminder: guaranteed by the bound">r</a>.</p>
+<p><b>What is new, and why this is not the Millennium Prize problem<a href="#" class="r" data-t="clay" aria-label="Reminder: Millennium Prize problem">r</a>.</b> Clustering at strong coupling has been known since the 1970s (Osterwalder and Seiler, 1978). The continuum Yang–Mills theory of the Clay problem lives at the opposite end, weak coupling (β → ∞, g → 0), where step A says nothing. What is new in step A is a window about fifteen times wider for SU(3) (β &lt; 3/19, i.e. g² &gt; 38, instead of β &lt; 1/96), obtained by averaging over SU(3) instead of taking the worst case, with every step checked by machine. What is new in step B is that, for the constructed theory the paper uses, the whole mass-gap question reduces to one lattice estimate, H, with the passage to the continuum checked in Lean. That estimate carries close to the whole non-perturbative content of the problem.</p>
+<p class="mute">Rusty on the statistical mechanics? Open the <a href="#refresher" class="rm" data-r="refresher">refresher</a>: seven reminders on one 3-spin toy.</p>
+<details><summary>Glossary of the remaining terms</summary><ul>
+<li><b>Connected correlation</b><a href="#" class="r" data-t="conn" aria-label="Reminder: Connected correlation">r</a>: ⟨AB⟩ − ⟨A⟩⟨B⟩, the covariance of A and B. Zero when they are independent.</li>
+<li><b>Conditional distribution of a link</b><a href="#" class="r" data-t="cond" aria-label="Reminder: Conditional distribution of a link">r</a>: freeze every other link and ask how the remaining one is distributed. Only the plaquettes containing that link matter, because the other factors of the weight cancel on renormalising<a href="#" class="r x" data-t="renorm" aria-label="Reminder: renormalising">r</a>.</li>
+<li><b>Gibbs measure</b><a href="#" class="r" data-t="gibbs" aria-label="Reminder: Gibbs">r</a>: a measure whose conditional distributions are those single-link ones (the “DLR<a href="#" class="r x" data-t="dlr" aria-label="Reminder: DLR">r</a>” consistency condition).</li>
+<li><b>Influence coefficient C(x, y)</b><a href="#" class="r x" data-t="infl" aria-label="Reminder: Influence coefficient C(x, y)">r</a>: the largest change in the conditional distribution of link x (measured as total-variation distance<a href="#" class="r" data-t="tv" aria-label="Reminder: total-variation distance">r</a>, i.e. the largest change in the probability of any event) when only link y is changed.</li>
+<li><b>Dobrushin<a href="#" class="r x" data-t="dob" aria-label="Reminder: Dobrushin">r</a>'s condition</b>: α = max<sub>x</sub> Σ<sub>y</sub> C(x, y) &lt; 1. Then covariances are bounded by the matrix (I − C)<sup>−1</sup> = I + C + C² + …<a href="#" class="r" data-t="neumann" aria-label="Reminder: (I − C)−1 = I + C + C² + …">r</a> , whose entries fall like α<sup>(graph distance)</sup><a href="#" class="r x" data-t="gdist" aria-label="Reminder: graph distance">r</a>/(1 − α).</li>
+<li><b>Lean</b><a href="#" class="r" data-t="lean" aria-label="Reminder: Lean">r</a>: a proof assistant. Each theorem statement is code, and the checker accepts it only if every step of the proof follows from the definitions and axioms. It vouches for the formal statements; the English sentences on this page were checked separately (see “How each sentence was checked”), and the diagrams are illustrations.</li>
+</ul></details>
+</div>
+<details class="ph refr" id="refresher"><summary>Refresher: the statistical mechanics this page uses, on one toy (3 spins in a row)</summary>
+<p class="mute">Seven reminders, in building order, all on the same toy: three Ising spins s<sub>1</sub>, s<sub>2</sub>, s<sub>3</sub> = ±1 in a row. It is small enough to list every configuration, so every number below is computed exactly. Move β and watch them change.</p>
+<div class="nbctl"><label for="rb">β (inverse temperature):</label><input type="range" id="rb" min="0" max="200" value="50"><span id="rbv" style="font-weight:600"></span></div>
+<div class="rtab" id="rtab"></div>
+
+<h3 id="r-ising">1. Ising model: configurations and energy</h3>
+<p>A configuration is a choice of every spin, here one of 2³ = 8 rows of the table. Neighbouring spins interact, and the energy adds up one term per neighbouring pair: E = −(s<sub>1</sub>s<sub>2</sub> + s<sub>2</sub>s<sub>3</sub>). Aligned neighbours lower the energy. <i>On this page:</i> the “spins” are the link variables, and the energy terms sit on squares instead of on pairs.</p>
+
+<h3 id="r-boltz">2. Boltzmann factor and partition function</h3>
+<p>Each configuration gets the weight e<sup>−βE</sup>; the partition function Z is the sum of all the weights; the probability of a configuration is its weight divided by Z; and an average ⟨A⟩ is Σ A × weight / Z. Because e<sup>a+b</sup> = e<sup>a</sup>e<sup>b</sup>, a sum of energy terms becomes a <b>product</b> of weights, one factor per pair (on this page, one per square). Adding a constant to every energy multiplies every weight by the same number, which cancels in weight / Z: that is why e<sup>−β(1−cos θ)</sup> and e<sup>β cos θ</sup> give the same physics. Small β (high temperature) makes all weights close to 1, so every configuration is nearly equally likely.</p>
+
+<h3 id="r-cond">3. Conditional probability: freeze, then renormalise</h3>
+<p>Freeze s<sub>1</sub> and s<sub>3</sub> and ask about s<sub>2</sub> alone. Only the terms containing s<sub>2</sub> differ between its two values; every other factor is common and cancels on dividing by the new total. So P(s<sub>2</sub> | s<sub>1</sub>, s<sub>3</sub>) ∝ e<sup>β s<sub>2</sub>(s<sub>1</sub>+s<sub>3</sub>)</sup>: s<sub>2</sub> feels only its neighbours. <span id="rcond"></span> <i>On this page:</i> this is why a link only feels the links on its own squares (idea 1).</p>
+
+<h3 id="r-corr">4. Connected correlation and correlation length</h3>
+<p>⟨AB⟩ − ⟨A⟩⟨B⟩ (the covariance) removes the part of ⟨AB⟩ that would be there even if A and B were independent, since then ⟨AB⟩ = ⟨A⟩⟨B⟩. What is left is how much they really move together. For the end spins of the toy, ⟨s<sub>1</sub>⟩ = ⟨s<sub>3</sub>⟩ = 0 by symmetry, and the exact answer is ⟨s<sub>1</sub>s<sub>3</sub>⟩ = tanh²β: one factor of tanh β for each step between them. <span id="rcorr"></span> In a long chain, spins r apart are correlated by tanh<sup>r</sup> β = e<sup>−r/ξ</sup>, with correlation length ξ = −1/ln tanh β. Exponential decay with a finite ξ is the pattern the theorem proves for plaquettes.</p>
+<p><b>Exact decay versus a bound.</b> The toy gives the exact correlation. The theorem gives only an upper bound: |correlation| ≤ K e<sup>−m r</sup> for every distance r. That tells you the true correlation dies <i>at least</i> as fast, so the true ξ is at most 1/m. It does not tell you the true ξ; a better proof could only push the guaranteed m up.</p>
+
+<h3 id="r-phase">5. Phase transition (nice to have)</h3>
+<p>In two or more dimensions the Ising model has a critical temperature. Below it (large β) spins line up over the whole system and ξ is infinite; above it (small β) the system is disordered and ξ is finite. The one-dimensional toy never orders. <i>On this page:</i> strong coupling is the small-β, disordered side, where correlations die out.</p>
+
+<h3 id="r-matrix">6. Matrix powers and the geometric series</h3>
+<p>For a matrix C, the entry (C²)<sub>xz</sub> = Σ<sub>y</sub> C<sub>xy</sub>C<sub>yz</sub> adds up every two-step route x → y → z; C<sup>k</sup> adds up every k-step route. If every row of C sums to at most α, every row of C<sup>k</sup> sums to at most α<sup>k</sup>, so I + C + C² + … converges like 1 + α + α² + … = 1/(1 − α) when α &lt; 1. If C only connects neighbours, a site d steps away cannot be reached in fewer than d multiplications: the entries of C, C², …, C<sup>d−1</sup> for that pair are zero, and the sum starts at C<sup>d</sup>. What is left is at most α<sup>d</sup> + α<sup>d+1</sup> + … = α<sup>d</sup>/(1 − α). <i>On this page:</i> C is the matrix of influences between links (idea 2).</p>
+
+<h3 id="r-transfer">7. Transfer matrix and energy gap</h3>
+<p>For a chain, build the 2 × 2 matrix T with entries e<sup>β s s′</sup> for neighbouring spin values s, s′. Stepping along the chain is multiplying by T, so Z of a ring of N spins is Tr T<sup>N</sup><a href="#" class="r x" data-t="trace" aria-label="Reminder: Tr T">r</a>. Its two eigenvalues<a href="#" class="r x" data-t="eig" aria-label="Reminder: two eigenvalues">r</a> are λ<sub>0</sub> = 2 cosh β and λ<sub>1</sub> = 2 sinh β. Write λ<sub>k</sub> = e<sup>−E<sub>k</sub></sup>: then T is like e<sup>−H</sup><a href="#" class="r x" data-t="eH" aria-label="Reminder: e−H">r</a>, one step of time with a Hamiltonian H, and correlations r steps apart fall as (λ<sub>1</sub>/λ<sub>0</sub>)<sup>r</sup> = e<sup>−(E<sub>1</sub> − E<sub>0</sub>) r</sup>. The energy gap E<sub>1</sub> − E<sub>0</sub> = 1/ξ <i>is</i> the decay rate. With more than two levels, inserting the eigenstates of H<a href="#" class="r x" data-t="estate" aria-label="Reminder: eigenstates of H">r</a> gives ⟨A(0) B(t)⟩ − ⟨A⟩⟨B⟩ = Σ<sub>k≠0</sub> ⟨0|A|k⟩⟨k|B|0⟩ e<sup>−(E<sub>k</sub> − E<sub>0</sub>) t</sup>: the vacuum term k = 0 is exactly what subtracting ⟨A⟩⟨B⟩ removes, each other state contributes with weight set by how strongly A and B connect it to the vacuum, and at long t the smallest gap with a non-zero coefficient wins. <span id="rtm"></span> <i>On this page:</i> this is the reason exponential decay is called a mass gap.</p>
+</details>
+</div></section>
+
+<section class="band pale" id="steps"><div class="wrap">
+<h2>Three steps from the lattice to a mass gap</h2>
+<p class="ev">The paper asks how far the theory is from a mass gap and answers in three steps. The first is proved. The second is proved too, but it needs one more fact that nobody has proved yet. The third is evidence, not proof.</p>
+<p class="ph ln">§8 of the paper approaches the gap in three steps. Each card gives the step in one sentence, its status, and links up to the paper and down to the code.</p>
+<div class="steps">
+
+<article class="step" id="step-a"><div class="sh"><span class="tag">A</span><span class="st p">Proved</span></div>
+<h3 class="ev">On a coarse grid, the fading is proved</h3><h3 class="ph ln">Clustering on the lattice at strong coupling</h3>
+<p class="ev">Take the kind of dial used for the strong force (SU(3)) on a four-dimensional grid of any size. If the rule is weak enough, the link between two squares fades at a fixed rate with distance, however big the grid.</p>
+<p class="ph">For SU(3) on a four-dimensional periodic lattice of any size, if 0 &lt; β &lt; 3/19 (g² &gt; 38), the connected correlation of two plaquettes decays exponentially in their distance. The rate and constant do not depend on the size of the lattice.</p>
+<pre class="ln">theorem su3_mass_gap_4d_of_lt_19 (β : ℝ)
+    (hβ_pos : 0 &lt; β) (hβ_small : β &lt; 1 / 19) :
+  ∃ m &gt; 0, ∃ C, ∀ N &gt; 2, ∀ plaq p q,
+    |connected2pt (SU 3) 3 4 N β plaq
+        (plaqObs p) (plaqObs q)|
+      ≤ C * exp (-m * dist p q)
+-- Lean β = paper β/3</pre>
+<a class="ok ph" href="#checked">Round trip passed ↓</a>
+<div class="lks"><a class="lk" href="https://www.preprints.org/manuscript/202612.0774/v1#The_Mass_Gap">↑ Paper §8 “On the lattice”, p. 9</a><a class="lk" href="supplement.html#s6-statement">↑ Supplement S6 “Statement”, p. 23</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/SU3Averaged.lean#L592">↓ the theorem in Lean, with every assumption: SU3Averaged.lean:592</a></div>
+<p class="mute ph ln">The proof is below: “Step A, in one sentence” and the three ideas that carry it.</p>
+</article>
+
+<article class="step" id="step-b"><div class="sh"><span class="tag">B</span><span class="st h">Proved, if H holds</span></div>
+<h3 class="ev">For the real, smooth theory: proved, if one estimate holds</h3><h3 class="ph ln">From the lattice to the continuum</h3>
+<p class="ev">The real theory has no grid: the squares shrink to nothing. The paper proves, by computer, that <i>if</i> the fading keeps the same rate in real units however fine the grid gets, then the real theory has a mass gap. That “if” is the open problem. Step A gives the fading only for one coarse grid.</p>
+<p class="ph">For every simple gauge group, take the constructed theory. Suppose that, in physical units, the connected correlation of two smeared clusters of observables a time R apart is at most K e<sup>−mR</sup>, uniformly in the lattice spacing and the volume (hypothesis H). Then the reconstructed theory has a mass gap: nothing but the vacuum below mass m.</p>
+<p class="ph mute"><b>H for one pair.</b> Take one field, say the plaquette density, averaged with a smooth weight t<sub>1</sub> over a small region before time s, and the same field averaged with t<sub>2</sub> after time s + R. H asks that their connected correlation is at most K e<sup>−mR</sup> × (∫|t<sub>1</sub>|)(∫|t<sub>2</sub>|). K may depend on which fields are in each cluster and how close their points may come; it may not depend on the smearing weights, on the spacing once it is fine enough, on the volume, or on s and R. One m serves for every pair. Step A gives such a bound for each fixed coarse spacing; H needs it as the spacing goes to zero.</p>
+<pre class="ln">theorem constructed_conditional_gap (g : GaugeGroup)
+    (hg : g.IsSimple) (b) (hb : 0 &lt; b) :
+  ∃ C : YM.Family g.core, C.Makes ∧ ∀ p, ∃ q S F Q,
+    (hierarchy F Q).Properties … ∧
+    ∀ m &gt; 0, ClusterHypothesis (wilsonFamily C) m →
+      MassGap (hierarchy F Q).theory m</pre>
+<a class="ok ph" href="#checked">H and the mass gap round-tripped ↓</a>
+<div class="lks"><a class="lk" href="https://www.preprints.org/manuscript/202612.0774/v1#The_Mass_Gap">↑ Paper §8 “From the lattice to the continuum”, p. 9</a><a class="lk" href="supplement.html#s6-conditional-continuum-gap">↑ Supplement S6 “Conditional continuum gap”, p. 24</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/ym-gap/ConditionalGap.lean#L1497">↓ the theorem in Lean: ConditionalGap.lean:1497</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/ym-gap/ConditionalGap.lean#L671">↓ H exactly as stated in Lean: ClusterHypothesis, :671</a></div>
+<p class="ph mute">H uniform as the spacing goes to zero is open. It carries close to the whole non-perturbative content of the problem, and the paper has no evidence that it is easier than the gap itself.</p>
+<details class="ph ln"><summary>Level 2: how H gives the gap</summary><ul>
+<li><b>H survives the continuum limit and becomes pointwise clustering.</b> The smeared lattice bound passes through the Wilson limit unchanged. Smoothing with bump functions then gives the same bound for the theory’s point correlations. <code>continuum_cluster</code>, <code>average_of_cluster</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/ym-gap/ConditionalGap.lean#L686">↓ :686</a></li>
+<li><b>One phase.</b> The construction may produce several phases (vacuum sectors). Each has a unique vacuum, so averaged clustering forces the phases’ correlations to have zero variance: they all coincide. <code>singlePhase_of_average</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/ym-gap/ConditionalGap.lean#L1325">↓ :1325</a></li>
+<li><b>Clustering in Euclidean time is a spectral gap.</b> Decay as e<sup>−mR</sup> means the transfer semigroup has nothing between the vacuum and energy m (log-convexity). Lorentz covariance then turns the energy gap into a mass gap. The classical Osterwalder–Schrader route, here checked against the construction’s interface. <code>conditional_energy_gap</code>, <code>massGap_of_energyGap</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/ym-gap/ConditionalGap.lean#L612">↓ :612</a></li>
+</ul></details>
+</article>
+
+<article class="step" id="step-c"><div class="sh"><span class="tag">C</span><span class="st x">Exploratory</span></div>
+<h3 class="ev">Simulations point the right way, but prove nothing</h3><h3 class="ph ln">Towards the continuum: numerics</h3>
+<p class="ev">Computer simulations on finer and finer grids show the lightest glueball keeping a steady mass in real units, about 1.5–1.7 GeV, as the missing estimate needs. Averaging a fine grid into a coarse one gives a description that seems to sit inside the proved window. That fit is approximate, so it is not a proof.</p>
+<p class="ph">Simulations cannot test H, but the decay rate behaves as H requires. The ratio m<sub>G</sub>/√σ levels off as the spacing shrinks and agrees with published values. Blocking the fine lattice to a coarse one at ℓ√σ ≈ 1.6 gives a fitted action inside the window (α = 0.70 ± 0.11 &lt; 1). The fit is a truncation, so this does not certify the window.</p>
+<div class="rtab ph ln"><table><tr><th style="text-align:left">β</th><th>m<sub>G</sub>/√σ</th></tr><tr><td style="text-align:left">5.70</td><td>2.49(6)</td></tr><tr><td style="text-align:left">5.85</td><td>3.02(19)</td></tr><tr><td style="text-align:left">6.00</td><td>3.18(18)</td></tr><tr><td style="text-align:left">6.20</td><td>3.53(25)</td></tr><tr><th style="text-align:left">continuum</th><th>3.405(21)</th></tr></table><p class="mute">This work, heat bath on lattices up to 24³ × 32. Continuum value: Athenodorou and Teper (2020). 3.53(25) means 3.53 ± 0.25, one standard deviation, in the last digits.</p></div>
+<p class="ln mute">Anchor (code rule): result files plus the scripts that make them. A script checks every number in this card against the files: all match.</p>
+<div class="lks"><a class="lk" href="https://www.preprints.org/manuscript/202612.0774/v1#preprints-248317-f002">↑ Paper §8 “Towards the continuum”, Fig. 2, p. 9</a><a class="lk" href="supplement.html#s6-blocked-actions">↑ Supplement S6 “Blocked actions”, “Glueball”, pp. 24–25</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/glueball_results.csv">↓ the numbers in the table: glueball_results.csv</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/mcrg_results.csv">↓ blocked couplings and α: mcrg_results.csv</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129/01_code/lattice">↓ simulation code: 01_code/lattice</a></div>
+<details class="ph ln"><summary>Level 2: the three pieces</summary><ul>
+<li><b>Glueball over string tension.</b> m<sub>G</sub>/√σ at four couplings, each within one standard deviation of published values at nearby couplings. Errors are statistical only. <code>su3_glueball.c</code>, <code>analyse_glueball.py</code></li>
+<li><b>Any local action in the window clusters at physical distances (proved).</b> The Lean argument generalised from the Wilson action to any action of local terms with bounded oscillation: if the influence matrix’s row and column sums are at most α &lt; 1, correlations at physical distance R on a lattice of spacing ℓ decay as K e<sup>−mR</sup>, m = −ln(α)/ℓ. <code>gen_mass_gap_bound</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/BlockedDecay.lean#L58">↓ BlockedDecay.lean:58</a></li>
+<li><b>Blocked actions: inside the window, exploratory.</b> Blocking β = 5.70 twice on 32⁴ gives α = 0.70(11); one more step at β = 5.85 and 6.00 gives 0.8(6) and 0.3(4), on small blocked lattices. Blockings with staples stay far outside. The fitted action omits loops whose oscillation is not bounded, so the fitted α does not certify the window. <code>su3_mcrg.c</code>, <code>analyse_mcrg.py</code></li>
+</ul></details>
+</article>
+</div>
+
+<div class="lad">
+<h3 class="ev">How weak must the rule be? Each better estimate lets a stronger rule through</h3>
+<h3 class="ph ln">How the proved window grew (SU(3), d = 4, paper β)</h3>
+<div id="ladder"></div>
+<p class="mute">Supplementary Materials, table S4 (section S6). The last row averages one link’s influence over SU(3) instead of taking the worst case. Every row is far from the continuum (β → ∞); for comparison, the simulations of step C run at β ≈ 6.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2 class="ev">Step A on the grid: a change at p fades step by step</h2><h2 class="ph ln">Step A on the lattice: influence fading from one plaquette</h2>
+<div class="plate">
+  <div class="fig" id="figbox" aria-label="Lattice with influence fading from plaquette p"><svg id="lat" role="img"></svg></div>
+  <div class="side">
+    <div><span class="mute">Bound on the correlation at the distance of q</span><div class="big" id="bnd">–</div></div>
+    <div class="row"><span>α (total sway on a link)</span><b id="alpha">–</b></div>
+    <div class="row"><span>Decay rate, per lattice spacing</span><b id="rate">–</b></div>
+    <div class="row"><span>Neighbouring links</span><b id="nb">–</b></div>
+    <div class="row"><span>Largest β with α &lt; 1</span><b id="bmax">–</b></div>
+    <div class="ctl">
+      <div><label for="n">SU(3) influence estimate</label><select id="n"><option value="w">Worst case</option><option value="a" selected>Haar average (paper)</option></select></div>
+      <div><label for="d">Dimension d</label><select id="d"><option>2</option><option>3</option><option selected>4</option></select></div>
+    </div>
+    <div><label for="b">Coupling: <span id="bv"></span></label><input id="b" type="range" min="5" max="95" value="50"></div>
+  </div>
+</div>
+<p class="mute ev" style="margin-top:10px">Each small circle is a dial sitting on one edge of the grid, and its needle shows its turn. The needles point almost at random because the rule is weak. The red square on the left is p, the blue one on the right is q. Stronger red marks dials that a change at p could still affect most, according to the guaranteed upper limit, which fades with every step. Move the slider to make the rule weaker or stronger.</p>
+<p class="mute ph ln" style="margin-top:10px">Shading is schematic: a link k steps from p in the "shares a plaquette<a href="#" class="r x" data-t="gshare" aria-label="Reminder: shares a plaquette">r</a>" graph is drawn at strength α<sup>k</sup>. The numbers at right come from the proof’s own formulas, for SU(3) and the paper’s coupling β = 6/g². α = (6(d−1)+1) × C, where C bounds one neighbour’s influence: worst case C = 1 − e<sup>−4β</sup>, or Haar average C = ½√(3/2)·b·e<sup>3b(d−1)</sup> with b = β/3. The bound is 32·3²/(1−α) · α<sup>⌊(r−1)/2⌋</sup><a href="#" class="r x" data-t="floor" aria-label="Reminder: ⌊(r−1)/2⌋">r</a>. Switch the estimate and watch the largest allowed β change. In d = 4 the average gives β ≈ 0.16, where the paper states the simpler β &lt; 3/19 ≈ 0.158.</p>
+<div class="walk">
+<h2 class="ev">Walk round square p</h2>
+<h2 class="ph ln">The holonomy of p, step by step (U(1))</h2>
+<p class="ev">Read each needle as an amount of turn: straight up means no turn, pointing left means a quarter-turn left. Start at the bottom-left corner of p, facing up, and walk round it anticlockwise. At each edge, turn by that edge's dial. On the top and left edges you walk backwards, so their turn is reversed. The turns add up; they are not averaged. These are the four dials of square p in the picture above, rounded to the nearest 15°. Use ◀ ▶ to change a dial; it turns in the picture above too.</p>
+<p class="ph ln">For U(1), the plaquette variable is θ<sub>p</sub> = θ<sub>1</sub> + θ<sub>2</sub> − θ<sub>3</sub> − θ<sub>4</sub> (the top and left links are traversed against their orientation), and p contributes the factor e<sup>−β(1 − cos θ<sub>p</sub>)</sup> to the weight (the same as e<sup>β cos θ<sub>p</sub></sup> up to a constant, which cancels on normalising; this form is 1 when the square closes up). Use ◀ ▶ to change a link angle.</p>
+<div class="presets" role="group" aria-label="Examples"><button type="button" data-p="0">As in the picture above</button><button type="button" data-p="1">3 up, 1 left</button><button type="button" data-p="2">Turns cancel</button><button type="button" data-p="3">Random</button></div>
+<div class="psq"><svg id="psvg" viewBox="-110 0 560 430" role="img" aria-label="Square p with its four dials, their angles, and the heading after each edge"></svg><div class="sum" id="psum"></div></div>
+<p class="mute ev">Step by step:</p>
+<div class="strip" id="strip"></div>
+<p class="verdict" id="verdict"></p>
+<p class="mute" id="like"></p>
+</div>
+</div></section>
+
+
+
+<section class="band pale"><div class="wrap">
+<h2>Step A, in one sentence</h2>
+<p class="ev">If the rule is weak enough, the connection between what happens in square p and in square q shrinks at least as fast as a fixed fraction multiplied over and over, once for every two steps between them.</p>
+<p class="ev">Each dial sits on the edge between squares, so it belongs to 2 squares on a flat grid (6 in four dimensions), and every dial is in the same position as every other. Bigger loops, such as round a 2 × 2 block, are not part of the rule. How well they close up follows from the little squares, and that is something physicists measure (“Wilson loops”).</p>
+<p class="brk ev"><b>Where the analogy breaks.</b> For the simplest theory, U(1), a dial really is a flat dial and “closing up” means the four angles add to zero. For SU(2) and SU(3), the kinds used for the weak and strong forces, each dial is a more complicated kind of turn: rotating a ball gives the feel, though the real thing has even more directions, and the order of turns matters, as with a Rubik’s cube. Nobody chooses or copies anything. The whole pattern is random, and the theorem is about chances: how much knowing one square tells you about another. How strongly the rule is enforced is β. Physicists call a weak rule <i>strong coupling</i>: their coupling number g is large, which makes β small.</p>
+<p class="ph">For SU(3) in four dimensions, if 0 &lt; β &lt; 3/19, then |⟨Re Tr U<sub>p</sub> · Re Tr U<sub>q</sub>⟩ − ⟨Re Tr U<sub>p</sub>⟩⟨Re Tr U<sub>q</sub>⟩| ≤ C e<sup>−m·dist(p,q)</sup>, with m &gt; 0 and C the same for every lattice size. Inside the proof both are explicit. With α = 19 × ½√(3/2)·b·e<sup>9b</sup> and b = β/3, they are m = ½ ln(1/α) and C = 288/(α(1 − α)).</p>
+<pre class="ph ln">theorem su3_mass_gap_4d_of_lt_19 (β : ℝ) (hβ_pos : 0 &lt; β) (hβ_small : β &lt; 1 / 19) :
+    ∃ m : ℝ, 0 &lt; m ∧ ∃ C : ℝ, ∀ (N : ℕ) [NeZero N] (hN : 2 &lt; N) … (plaq) (p q),
+      |connected2pt (SU 3) 3 4 N β plaq (plaqObs (SU 3) 3 4 N p) (plaqObs (SU 3) 3 4 N q)| ≤
+        C * Real.exp (-m * ↑(latticePlaquetteDist 4 N p q))</pre>
+<div class="lks ph ln"><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/SU3Averaged.lean#L592">↓ SU3Averaged.lean:592</a><a class="lk" href="supplement.html#s6-statement">↑ Supplement S6 “Statement”, p. 23</a></div>
+<p class="ph"><b>Reading the Lean aloud:</b> for any β with 0 &lt; β &lt; 1/19 in Lean’s units, which is 0 &lt; β &lt; 3/19 in the paper’s (in this file Lean’s β is the paper’s β/3), there are a rate m &gt; 0 and a constant C such that the following holds. For every periodic lattice of side N &gt; 2, every set of plaquettes in the action<a href="#" class="r x" data-t="action" aria-label="Reminder: plaquettes in the action">r</a> and any two plaquettes p and q, the absolute connected correlation of Re Tr U<sub>p</sub> and Re Tr U<sub>q</sub> is at most C e<sup>−m × distance</sup>. The distance is the taxicab (L1) distance<a href="#" class="r x" data-t="l1" aria-label="Reminder: taxicab (L1) distance">r</a> between the plaquettes’ anchor corners, taken the short way round. Because m and C are chosen before N, they do not depend on the size of the lattice.</p>
+<p class="mute ph ln">This is a lattice result at strong coupling (small β, finite periodic lattice, uniform in its size). On its own it says nothing about the continuum limit<a href="#" class="r" data-t="continuum" aria-label="Reminder: continuum limit">r</a>: that is steps B and C. The library names it a mass gap (<code>…_mass_gap_…</code>). The paper calls it clustering, because the passage from clustering to a spectral gap of the transfer matrix has not been checked for this model.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Three ideas carry step A</h2>
+<p class="ev">Three simple ideas carry the whole proof of step A. Switch to Physics to see the exact version of each.</p>
+<p class="ph ln">Read the three sentences and you have the argument. Open any one for the next level down. Below that, Lean has checked every step. Ideas 2 and 3 are Douglas’s original argument, unchanged. Idea 1 is where the paper’s SU(3) work comes in: it bounds a link’s influence by averaging over SU(3) instead of taking the worst case.</p>
+<div class="ideas">
+
+<article class="idea"><span class="num">1</span>
+<h3 class="ev">Each dial feels only its own squares, and only gently</h3><h3 class="ph ln">Each link feels its neighbours only weakly, on average over SU(3)</h3>
+<div class="ev"><p>Your dial is the blue one with the “?”: we don’t fix it, we ask how likely each direction is. It belongs to two squares (shaded). The six other dials on those squares are its <b>neighbours</b> (red rings); every other dial is <b>far away</b> (grey). <b>Click any dial</b> to turn it a quarter-turn, holding all the others still, and watch the ring of chances for your dial on the right.</p>
+<div class="nb"><div><svg id="nbg" viewBox="0 0 420 300" role="img" aria-label="Patch of grid: your dial, its six neighbours and the far dials; click a dial to turn it"></svg><div class="cap">Click a dial to turn it</div></div>
+<div><svg id="nbc" viewBox="-50 -10 400 320" role="img" aria-label="How likely each direction is for your dial, before and after the change"></svg><div class="cap">How likely each direction is for your dial: the further the red line is from the centre in a direction, the more likely that direction. Dashed circle = all directions equally likely; dark outline = before your click; red = now</div></div></div>
+<p id="nbstat" style="margin:4px 0"></p>
+<p class="nbread" id="nbread">Click a dial on the left.</p>
+<div class="nbctl"><label for="nbb">Strength of the “close up” rule:</label><input type="range" id="nbb" min="0" max="100" value="25"><span id="nbbv"></span></div>
+<p class="mute" id="nbnote"></p>
+<p>So a dial only feels its own squares, and gently: turning a neighbour shifts its chances a little, turning a far dial does nothing at all. The proof needs the weak end of the slider, where even a neighbour moves the chances by only a few per cent.</p>
+<p>The paper’s improvement is in how “gently” is measured. Instead of the single worst way your dial’s chances could be pushed, it takes the push on average over every way the neighbour can point. That lets through a rule about fifteen times stronger.</p>
+<p class="brk"><b>Where the analogy breaks.</b> Nobody sends messages and nothing happens one after another. “Feeling” describes how the chances for one dial depend on the dials around it when all the others are held still.</p></div>
+<div class="ln"><pre>theorem su3_influence_le (hN : 2 &lt; N) (plaq) (β) (hβ : 0 &lt; β)
+    (… positivity, measurability, integrability …)
+    (x y : LatticeLink d N) (hxy : x ≠ y) :
+  influenceCoeff (ymGibbsSpec (SU 3) 3 d N plaq β …) x y
+    ≤ avgBound d β
+-- avgBound 4 β = √(exp (18β) · (3/2)β²) / 2   (Lean β = paper β/3)</pre></div>
+<div class="ph">
+<p>Each link’s matrix, given all the others, has a definite conditional distribution (a Gibbs system<a href="#" class="r" data-t="gibbs" aria-label="Reminder: Gibbs">r</a>). Changing one neighbouring link changes it, on any event, by at most ½·√(3/2)·b·e<sup>9b</sup>, where b = β/3. Links that share no plaquette have no influence at all. The bound averages over SU(3) instead of taking the worst case, which makes the window about 15× wider.</p>
+<a class="ok" href="#checked" title="Steps 3 and 4 below: an independent model rewrote each sentence as Lean without seeing the original, and Lean derived each version from the other">Steps 3 and 4 round-tripped ↓</a>
+<div class="lks"><a class="lk" href="supplement.html#s6-proof-outline">↑ Supplement S6 “Proof outline”, p. 23</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/SU3Averaged.lean#L410">↓ SU3Averaged.lean:410</a></div>
+<details><summary>Level 2: why (the supplement’s four steps)</summary><ul>
+<li><b>The conditional law is a bounded tilt of Haar measure.</b> Given the other links, link x has density e<sup>F</sup> with respect to Haar measure<a href="#" class="r" data-t="haar" aria-label="Reminder: Haar measure">r</a>, and F exceeds its Haar mean by at most 18b: at most six plaquettes pass through x, each contributing at most 3b. <code>Fs_le</code></li>
+<li><b>One neighbour changes F through one plaquette.</b> Changing link y changes F by a constant plus Y(g) = b·Re Tr(g(M′ − M)), from the single plaquette containing both links (this needs N ≥ 3). <code>Fs_shift</code>, <code>shared_plaquettes_le_one</code></li>
+<li><b>SU(3) averages make Y small.</b> ∫ Re Tr(gD) dg = 0 and ∫ (Re Tr(gD))² dg = ‖D‖²/6, and ‖M′ − M‖² ≤ 9 for M, M′ in SU(3). Hence ∫ Y² ≤ (3/2)b². <code>su3_haar_reTr_mean</code>, <code>su3_haar_reTr_sq</code>, <code>su3_frob_sub_le_nine</code>, <code>Yd_sq</code> <span class="okm">round trip ✓</span></li>
+<li><b>A tilted measure moves little.</b> If F and F + Y each exceed their means by at most K, the laws with densities ∝ e<sup>F</sup> and ∝ e<sup>F+Y</sup> differ on every set by at most ½√(e<sup>K</sup> ∫Y²). With K = 18b: C(x, y) ≤ ½√(e<sup>18b</sup>·(3/2)b²) = ½√(3/2)·b·e<sup>9b</sup>. <code>TiltBound.tilt_bound</code> <span class="okm">round trip ✓</span></li>
+</ul>
+<p class="mute">Compare the worst-case bound 1 − e<sup>−4β</sup>: at β = 0.01 it is 0.039, while the average bound is only 0.002.</p></details>
+<details><summary>Lean anchor</summary>
+<pre>theorem su3_influence_le (hN : 2 &lt; N) (plaq) (β) (hβ : 0 &lt; β)
+    (… positivity, measurability, integrability …)
+    (x y : LatticeLink d N) (hxy : x ≠ y) :
+  influenceCoeff (ymGibbsSpec (SU 3) 3 d N plaq β …) x y ≤ avgBound d β</pre>
+<p class="mute">Its hypotheses are the usual side conditions. A clean wrapper that discharges them, like the one written for the U(n) version of this page (<code>ym_weakly_coupled_UN</code>), is still to do, so this sentence has not yet been round-tripped as a whole.</p></details>
+</div>
+</article>
+
+<article class="idea"><span class="num">2</span>
+<h3 class="ev">Rumours die out</h3><h3 class="ph ln">Weak local influence makes correlations decay</h3>
+<div class="ev"><p>Think of a whispered rumour. Each person passes on only part of what they heard. Add up all the pulls on one person from all their neighbours: if the total is less than one whole (α below 1), the rumour must fade. With α = ½, at most half is left after one step, a quarter after two and an eighth after three, even adding up every route.</p><p class="ev"><b>Why α × α after two steps?</b> At each step only a fraction α gets through. The second step does not start from the full amount: it starts from what the first step left, and keeps α of <i>that</i>. A fraction of a fraction is a product: α of α is α × α = α². With α = ½: half of a half is a quarter. (The α slider is under the next picture and changes all three.)</p>
+<div class="ev nb"><div><svg id="frb" viewBox="-40 0 460 300" role="img" aria-label="Bars: each step keeps alpha of the bar above"></svg><div class="cap">Each step keeps α of what arrived</div></div>
+<div><svg id="frs" viewBox="-20 0 340 300" role="img" aria-label="Unit square: alpha of the width, then alpha of the height, leaves an alpha by alpha square"></svg><div class="cap">α of α is an α × α square: “squared”</div></div></div>
+<p class="ev"><b>Adding up a rumour that keeps shrinking.</b> Each block below is what is left after one more step: 1 at the start, then α, then α × α, and so on. However many blocks you add, the row never passes the finish line.</p>
+<div class="ev"><svg id="geo" viewBox="0 0 820 250" role="img" aria-label="Blocks 1, alpha, alpha squared and so on laid end to end, approaching 1 over 1 minus alpha; a second row shows the tail is the whole row shrunk by alpha" style="width:100%;height:auto"></svg>
+<div class="nbctl"><label for="geoa">Fraction passed on each step, α:</label><input type="range" id="geoa" min="10" max="85" value="50"><span id="geoav" style="font-weight:600"></span></div>
+<p id="geotxt"></p></div>
+<p class="brk"><b>Where the analogy breaks.</b> The rumour goes down every route at once, and the routes cross and rejoin. The maths adds all of them up, which is why the total gets multiplied by 1/(1 − α) = 1 + α + α² + …</p></div>
+<div class="ln"><pre>theorem ym_mass_gap_strong_coupling_of_influence
+    (hd : 2 ≤ d) (hn : 1 ≤ n) (hN : 2 &lt; N) (β βe : ℝ)
+    (hα : dobrushinAlpha n d βe &lt; 1)
+    (hOnPlaq : ∀ x y, x ≠ y →
+      influenceCoeff (ymGibbsSpec …) x y ≤ influenceBound n βe) (…) :
+  |connected2pt G n d N β plaq (plaqObs p) (plaqObs q)| ≤
+    2 * n * n * ∑ x ∈ ∂p, ∑ y ∈ ∂q, α ^ dLink y x / (1 - α)</pre></div>
+<div class="ph">
+<p>Dobrushin's theorem: if every link is swayed by its neighbours by a total α &lt; 1, influence spreads like a geometric series. Two observables are correlated by at most a sum of α<sup>steps</sup>/(1 − α) over pairs of their links.</p>
+<p>The paper generalised Douglas’s theorem to accept <i>any</i> bound on a neighbour’s influence (written in Lean as <code>influenceBound n βe</code> for a stand-in coupling βe), so idea 1’s averaged bound plugs straight in. In d = 4 a link has at most 19 neighbours, so α = 19 × idea 1’s bound.</p>
+<a class="ok" href="#checked" title="Round trip done on the U(n) form of this statement; an independent model rewrote the sentence as Lean without seeing the original, and Lean derived each version from the other">Round trip passed (U(n) form) ↓</a>
+<div class="lks"><a class="lk" href="supplement.html#s6-proof-outline">↑ Supplement S6 “Proof outline”, p. 23</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/StrongCoupling.lean#L1912">↓ StrongCoupling.lean:1912</a></div>
+<details><summary>Level 2: why</summary><ul>
+<li><b>The total sway is below 1.</b> A link lies on at most 2(d−1) plaquettes and two links share at most one, so a link has at most 3 × 2(d−1) = 6(d−1) neighbours. The code counts 6(d−1)+1, a deliberate overcount that allows for the link itself and only loosens the bound: 19 in d = 4. α is that count × idea 1’s bound. <code>plaquettes_per_link_le'</code>, <code>shared_plaquettes_le_one</code>, <code>su3_4d_neighbors</code></li>
+<li><b>Influence moves one step at a time.</b> It is zero beyond one step in the "shares a plaquette" graph, so reaching a link k steps away costs α<sup>k</sup>. <code>linkGraphDist_support</code></li>
+<li><b>Geometric series (library).</b> The covariance of local observables is bounded by the Neumann series of the influence matrix. <code>covariance_bound_gibbs_multisite_general_nn_dist</code> (MarkovSemigroups)</li>
+</ul></details>
+<details><summary>Lean anchor</summary>
+<pre>theorem ym_mass_gap_strong_coupling_of_influence
+    (hd : 2 ≤ d) (hn : 1 ≤ n) (hN : 2 &lt; N) (β βe : ℝ)
+    (hα : dobrushinAlpha n d βe &lt; 1)
+    (hOnPlaq : ∀ x y, x ≠ y →
+      influenceCoeff (ymGibbsSpec …) x y ≤ influenceBound n βe) (…) :
+  |connected2pt G n d N β plaq (plaqObs p) (plaqObs q)| ≤
+    2 * n * n * ∑ x ∈ ∂p, ∑ y ∈ ∂q, α ^ dLink y x / (1 - α)</pre>
+<p class="mute">The round trip was done on the U(n) form of this sentence (<code>ym_dobrushin_decay_UN</code>, written for the earlier version of this page). The sentence is the same; only the influence bound is left open here.</p></details>
+</div>
+</article>
+
+<article class="idea"><span class="num">3</span>
+<h3 class="ev">Counting the passes</h3><h3 class="ph ln">Converting link steps into lattice distance</h3>
+<div class="ev"><p>Picture a game on a grass field with a grid of squares painted on it. One player stands on each painted line between two crossing points: that is one dial (you are in blue). A <b>pass</b> means throwing the ball straight across a square to a player on the same square’s edge. You can only pass across a square your own line touches. Your line borders two squares, with 3 other players round each, so you have <b>6 possible passes</b>: the 6 neighbours from idea 1. To get the ball further, it has to be passed on again, one pass at a time. How far does one pass carry it? That depends on the ruler.</p>
+<div class="nb"><div><svg id="hopA" viewBox="-140 -10 420 330" role="img" aria-label="Measured from the middle of each stretch, all six passes carry the ball exactly one square"></svg><div class="cap"><b>Ruler 1: where each player stands, in the middle of their line.</b> Every one of the 6 passes carries the ball exactly 1 square.</div></div>
+<div><svg id="hopB" viewBox="-140 -10 420 330" role="img" aria-label="Measured from the starting corner of each stretch, passes carry the ball 0, 1 or 2 squares; the diagonal one carries it 2"></svg><div class="cap"><b>Ruler 2: the starting corner of each player’s line</b> (the dot; what the proof uses). These are the same two squares and the same 6 players as in ruler 1: nothing new is added. Each player is now just labelled by the lower or left end of their line, so all the dots sit on the corners of these two squares, and nothing points further left. Passes then carry the ball 0, 1 or 2 squares; the diagonal one (red) carries it 2.</div></div></div>
+<p>Distance is counted in squares: squares across plus squares up. With ruler 1 the ball needs about <b>r passes</b> to get r squares away. The proof uses ruler 2, because each line is then just “a corner plus a direction”, which is easier to handle in Lean. Ruler 2 lets one pass look like 2 squares, so the proof can only promise <b>about r/2 passes</b>. That is where the ½ in the theorem comes from. It is a safe underestimate: the real fading is at least as fast as the theorem says.</p>
+<p>Last step: each square has 4 edges, so there are 4 × 4 = <b>16</b> edge-to-edge trips from square p to square q. Each needs at least about (r − 1)/2 passes, so the total is at most 16 times the fading of one trip.</p>
+<p class="brk"><b>Where the picture breaks.</b> The real grid can have 3 or 4 directions, not 2, and it wraps round at the edges like a video-game screen. A line then borders more squares (6 in four dimensions), but the same two rulers and the same “at most 2 squares per pass” still apply. And a pass is not something that travels in time: it is a way of counting how many links a chain of influence needs.</p></div>
+<div class="ln"><pre>lemma boundary_sum_bound (hα : dobrushinAlpha n d β &lt; 1) (p q) :
+  ∑ x ∈ ∂p, ∑ y ∈ ∂q, α ^ linkGraphDist y x / (1 - α)
+    ≤ 16 * (α ^ ((latticePlaquetteDist p q - 1) / 2) / (1 - α))</pre></div>
+<div class="ph">
+<p>Each plaquette has 4 edge links. Links on plaquettes r apart are at least (r − 1)/2 steps apart in the "shares a plaquette" graph. So the 16 link-pair terms add up to at most 16 α<sup>(r−1)/2</sup>/(1 − α).</p>
+<a class="ok" href="#checked" title="An independent model rewrote the sentence as Lean without seeing the original, and Lean derived each version from the other">Round trip passed ↓</a>
+<div class="lks"><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/StrongCoupling.lean#L2332">↓ StrongCoupling.lean:2332</a></div>
+<details><summary>Level 2: why</summary><ul>
+<li><b>Half the distance.</b> One step moves a link by at most 2 lattice units. <code>linkGraphDist_boundary_lower_bound</code></li>
+<li><b>Sixteen terms.</b> 4 boundary links × 4 boundary links, each at most the worst case. Inside <code>boundary_sum_bound</code></li>
+<li>Routine, Lean-checked: the link graph is connected and its distance is a metric.</li>
+</ul></details>
+<details><summary>Lean anchor</summary>
+<pre>lemma boundary_sum_bound (hα : dobrushinAlpha n d β &lt; 1) (p q) :
+  ∑ x ∈ ∂p, ∑ y ∈ ∂q, α ^ linkGraphDist y x / (1 - α)
+    ≤ 16 * (α ^ ((latticePlaquetteDist p q - 1) / 2) / (1 - α))</pre></details>
+</div>
+</article>
+</div>
+<p class="ph ln" style="margin-top:22px">Putting them together: 2n² (idea 2; the library's covariance bound is 2 × B<sub>f</sub> × B<sub>g</sub>, where B<sub>f</sub> and B<sub>g</sub> bound the size of the two observables, and |Re Tr U| ≤ n, so 2 × n × n) × 16 terms (idea 3) gives 32n² = 288 for SU(3). Then α<sup>⌊(r−1)/2⌋</sup> ≤ α<sup>−1</sup>e<sup>−m r</sup> with m = ½ ln(1/α) gives step A’s form C e<sup>−m r</sup>, with C = 288/(α(1 − α)). The window is routine arithmetic: β &lt; 3/19 implies 1083 b² e<sup>18b</sup> &lt; 8, which is exactly α &lt; 1 (<code>su3_window_of_lt_19</code>). The ½ in the exponent comes from measuring link positions by their starting corner, which lets one step cover up to 2 lattice units. It is a property of the proof's ruler, not of the physics: the bound's rate is conservative, and this argument does not tell us the true decay rate.</p>
+</div></section>
+
+<section class="band pale"><div class="wrap two">
+<div><h2 id="checked">How each sentence was checked</h2>
+<p>Each idea is a short sentence plus the briefest Lean statement it stands for. To test that the words really say what the Lean says, a second AI model, given only the sentence and a list of definitions, wrote its own Lean statement without seeing the original. Lean then had to derive each statement from the other with a few lines of routine glue. A gloss that was wrong or vague would fail.</p>
+<p>For the paper’s version, the chunks checked this way were: the step A theorem, the SU(3) Haar facts and the tilt bound (idea 1, steps 3 and 4), the hypothesis H, and the mass gap of step B. Lean compiled every glue proof with only its three standard axioms. The readings were exact, with two findings. One gloss had forgotten to exclude β = 0; it is fixed. The paper’s wording “no spectrum in 0 &lt; p² &lt; m²” (p is the energy-momentum four-vector, p² = E² − |<b>p</b>|² with c = 1, the squared rest mass of a state) is weaker than the Lean mass gap, which also rules out massless states other than the vacuum (p² = 0 with p ≠ 0). Ideas 2 and 3, and the U(n) form of idea 1, passed the same test on the earlier U(n) version of this page.</p>
+<p>The numbers of step C were checked by a script against the result files in the repository: every number on this page matches.</p>
+<p>The everyday versions were checked the same way, but in words: from the analogy alone, the second model had to rewrite the Physics sentence. It managed all four. Its notes also caught one analogy that was wrong (dials lining up, instead of squares closing up), which has been fixed.</p></div>
+<div><h2>Where it comes from</h2>
+<p><b>Paper:</b> D. Steele (2026), “The Standard Model sector of Dynamic Theory beyond tree level”, Preprints.org, <a href="https://doi.org/10.20944/preprints202612.0774.v1">doi:10.20944/preprints202612.0774.v1</a>, §8 and Supplementary Materials S6. Page numbers on this page are those of that combined PDF.</p>
+<p><b>Step A:</b> the paper’s SU(3) port of the lattice gauge theory formalisation <code>lgt</code> by Michael R. Douglas (Apache-2.0), branch su3-port at commit 296561f, built on Mathlib and the MarkovSemigroups library. The method follows Dobrushin (1968), Osterwalder and Seiler (1978) and Chatterjee’s gauge theory lecture notes. <b>Step B:</b> <code>lean/ym-gap</code>, proved against the public interface of the constructed theory (OpenAI-YM, commit 3456e5e). <b>Step C:</b> the simulations and fits in <code>01_code/lattice</code>, compared with Athenodorou and Teper (2020). All in <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129">the paper’s repository at commit 1ec8129</a>.</p>
+<p class="mute">The hierarchy keeps to at most three ideas per level, because working memory holds about three to five chunks. Everything below the level you stop at is guaranteed by Lean, for the formal statements; the English was checked by the round trip, and the pictures are illustrations.</p></div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const s=$('lat'),box=$('figbox');
+const nb=d=>6*(d-1)+1;
+function state(){
+  const est=$('n').value,d=+$('d').value,f=+$('b').value/100,M=nb(d),n=3;
+  const C=est==='w'?be=>1-Math.exp(-4*be):be=>{const b=be/3;return .5*Math.sqrt(1.5)*b*Math.exp(3*b*(d-1))};
+  let bmax;
+  if(est==='w')bmax=-Math.log(1-1/M)/4;
+  else{let lo=0,hi=3;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(M*C(m)<1)lo=m;else hi=m;}bmax=lo;}
+  const beta=f*bmax,a=M*C(beta);
+  return {n,d,M,bmax,beta,a,est};
+}
+const GX=14,GY=7,P={x:2,y:3},Q={x:11,y:3};
+function steps(mx,my){const dx=Math.abs(mx-(P.x+.5)),dy=Math.abs(my-(P.y+.5));return Math.max(0,Math.round(dx+dy-.5))}
+function draw(){
+  const st=state(),W=s.clientWidth,H=s.clientHeight;
+  if(!W||!H)return;
+  const padL=24,padR=24,padT=34,padB=40;
+  const c=Math.min((W-padL-padR)/GX,(H-padT-padB)/GY);
+  const ox=(W-c*GX)/2,oy=padT+((H-padT-padB)-c*GY)/2;
+  const X=x=>ox+x*c,Y=y=>oy+(GY-y)*c;
+  let out='';
+  const sq=(p,col)=>`<rect x="${X(p.x)}" y="${Y(p.y+1)}" width="${c}" height="${c}" fill="${col}" opacity=".18"/>`;
+  out+=sq(P,'var(--car)')+sq(Q,'var(--pru)');
+  const ev=document.body.dataset.lv==='ev';
+  let seed=12345;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const pE=[[P.x,P.y,P.x+1,P.y],[P.x+1,P.y,P.x+1,P.y+1],[P.x,P.y+1,P.x+1,P.y+1],[P.x,P.y,P.x,P.y+1]];
+  window.__pInit=window.__pInit||[0,0,0,0];
+  const edge=(x1,y1,x2,y2,k)=>{
+    const w=Math.max(.06,Math.pow(st.a,k));
+    let t=rnd()*2*Math.PI;
+    const pi=pE.findIndex(e=>e[0]===x1&&e[1]===y1&&e[2]===x2&&e[3]===y2);
+    if(pi>=0){let a=((t*180/Math.PI-90)%360+540)%360-180;a=15*Math.round(a/15);if(a===-180)a=180;window.__pInit[pi]=a;
+      if(window.__dial)a=window.__dial[pi];t=(a+90)*Math.PI/180;}
+    if(!ev)return `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="var(--car)" stroke-opacity="${w.toFixed(3)}" stroke-width="${(1.5+3*w).toFixed(2)}"/>`;
+    const cx=(X(x1)+X(x2))/2,cy=(Y(y1)+Y(y2))/2,r=Math.max(4,c*.27);
+    return `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="var(--rule)" stroke-width="1"/>`+
+      `<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--bg)" stroke="var(--car)" stroke-opacity="${Math.max(.25,w).toFixed(3)}" stroke-width="${(1+2.5*w).toFixed(2)}"/>`+
+      `<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--car)" fill-opacity="${(0.35*w).toFixed(3)}"/>`+
+      `<line x1="${cx}" y1="${cy-r}" x2="${cx}" y2="${cy-r*.72}" stroke="var(--mute)" stroke-width="1.2"/>`+`<line x1="${cx}" y1="${cy}" x2="${cx+r*.8*Math.cos(t)}" y2="${cy-r*.8*Math.sin(t)}" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>`;
+  };
+  for(let y=0;y<=GY;y++)for(let x=0;x<=GX;x++){
+    if(x<GX)out+=edge(x,y,x+1,y,steps(x+.5,y));
+    if(y<GY)out+=edge(x,y,x,y+1,steps(x,y+.5));
+  }
+  const qb=[[Q.x,Q.y,Q.x+1,Q.y],[Q.x+1,Q.y,Q.x+1,Q.y+1],[Q.x,Q.y+1,Q.x+1,Q.y+1],[Q.x,Q.y,Q.x,Q.y+1]];
+  if(!ev)out+=qb.map(([a,b,e,f])=>`<line x1="${X(a)}" y1="${Y(b)}" x2="${X(e)}" y2="${Y(f)}" stroke="var(--pru)" stroke-width="3"/>`).join('');
+  out+=`<text x="${X(P.x+.5)}" y="${Y(P.y+.5)+5}" text-anchor="middle" font-weight="600" fill="var(--car)">p</text>`;
+  out+=`<text x="${X(Q.x+.5)}" y="${Y(Q.y+.5)+5}" text-anchor="middle" font-weight="600" fill="var(--pru)">q</text>`;
+  const r=Math.abs(Q.x-P.x)+Math.abs(Q.y-P.y);
+  out+=`<text x="${X(P.x+.5)}" y="${oy-12}">${W<520?'':(ev?'How much a change at p could still matter: fades with every step':'Influence from p fades as α per step')}</text>`;
+  out+=`<text x="${X(Q.x+1)}" y="${Y(0)+26}" text-anchor="end">distance r = ${r}</text>`;
+  s.innerHTML=out;
+}
+function fmt(x){return x<1e-3?x.toExponential(1):x<10?x.toFixed(3):x.toFixed(1)}
+function update(){
+  const st=state(),r=Math.abs(Q.x-P.x)+Math.abs(Q.y-P.y);
+  const bound=32*st.n*st.n/(1-st.a)*Math.pow(st.a,Math.floor((r-1)/2));
+  $('alpha').textContent=st.a.toFixed(3);
+  $('rate').textContent=(0.5*Math.log(1/st.a)).toFixed(2);
+  $('nb').textContent=st.M;
+  $('bmax').textContent=`${st.bmax.toPrecision(3)} (g² > ${Math.round(6/st.bmax)})`;
+  $('bv').textContent=`${$('b').value}% of the largest allowed, β = ${st.beta.toPrecision(2)} (g² = ${Math.round(6/st.beta)})`;
+  $('bnd').textContent=fmt(bound);
+  draw();
+  if(typeof drawWalk==='function')drawWalk();
+}
+['n','d','b'].forEach(id=>$(id).addEventListener('input',update));
+const ro=new ResizeObserver(draw);ro.observe(box);
+
+const names=['bottom edge, walked forwards','right edge, walked forwards','top edge, walked backwards','left edge, walked backwards'];
+const presets=[null,[90,0,0,0],[30,-10,0,20],'rnd'];
+let dial=null;
+const norm=a=>{a=((a+180)%360+360)%360-180;return a===-180?180:a};
+const turnTxt=a=>a===0?'no turn':`${Math.abs(a)}° ${a>0?'left':'right'}`;
+const headTxt=a=>a===0?'up (as at the start)':`${Math.abs(a)}° ${a>0?'left':'right'} of up`;
+const miniSq=i=>{const E=[[8,38,38,38],[38,38,38,8],[38,8,8,8],[8,8,8,38]];
+  return `<svg class="mini" viewBox="0 0 46 46" aria-hidden="true"><rect x="8" y="8" width="30" height="30" fill="none" stroke="var(--rule)" stroke-width="2"/>${i<0?'<circle cx="8" cy="38" r="4" fill="var(--pru)"/>':`<line x1="${E[i][0]}" y1="${E[i][1]}" x2="${E[i][2]}" y2="${E[i][3]}" stroke="var(--car)" stroke-width="5" stroke-linecap="round"/><circle cx="${E[i][0]}" cy="${E[i][1]}" r="3.5" fill="var(--pru)"/>`}</svg>`};
+const dialSvg=(a,col)=>{const r=40,x=50-r*.85*Math.sin(a*Math.PI/180),y=50-r*.85*Math.cos(a*Math.PI/180);
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}" fill="var(--bg)" stroke="${col}" stroke-width="3"/><line x1="50" y1="10" x2="50" y2="19" stroke="var(--mute)" stroke-width="2"/><line x1="50" y1="50" x2="${x}" y2="${y}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="var(--ink)"/></svg>`};
+const walkerSvg=(h,ghost)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ghost?'<g opacity=".35"><line x1="50" y1="78" x2="50" y2="26" stroke="var(--mute)" stroke-width="5" stroke-dasharray="6 5"/><path d="M50 14 L60 30 L40 30 Z" fill="var(--mute)"/></g>':''}<g transform="rotate(${-h} 50 50)"><line x1="50" y1="78" x2="50" y2="26" stroke="var(--pru)" stroke-width="6" stroke-linecap="round"/><path d="M50 12 L62 31 L38 31 Z" fill="var(--pru)"/></g></svg>`;
+
+function drawSquare(ev){
+  const C=[[90,320],[330,320],[330,80],[90,80]];
+  const lab=ev?['bottom','right','top (backwards)','left (backwards)']:['θ₁','θ₂','−θ₃','−θ₄'];
+  const out=[[0,46],[62,0],[0,-50],[-62,0]];
+  const eff=[dial[0],dial[1],-dial[2],-dial[3]];
+  const arrow=(x,y,h,col,dash,len=40)=>{const a=h*Math.PI/180,dx=-Math.sin(a),dy=-Math.cos(a),ex=x+dx*len,ey=y+dy*len,px=-dy,py=dx;
+    return `<line x1="${x}" y1="${y}" x2="${ex-dx*10}" y2="${ey-dy*10}" stroke="${col}" stroke-width="4" ${dash?'stroke-dasharray="5 4"':''} stroke-linecap="round"/><path d="M${ex} ${ey} L${ex-dx*13+px*7} ${ey-dy*13+py*7} L${ex-dx*13-px*7} ${ey-dy*13-py*7} Z" fill="${col}"/>`};
+  let o=`<rect x="90" y="80" width="240" height="240" fill="var(--pale)" stroke="var(--rule)" stroke-width="2"/>`;
+  o+=`<text x="210" y="210" text-anchor="middle" font-size="40" fill="var(--rule)">p</text>`;
+  // walk direction hints
+  [[150,300,1,0],[310,140,0,-1],[270,100,-1,0],[110,260,0,1]].forEach(([x,y,dx,dy])=>{o+=`<path d="M${x-dx*14} ${y-dy*14} L${x+dx*14} ${y+dy*14}" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#ah)"/>`});
+  o=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--mute)"/></marker></defs>`+o;
+  let h=0;
+  for(let i=0;i<4;i++){
+    const [x1,y1]=C[i],[x2,y2]=C[(i+1)%4],cx=(x1+x2)/2,cy=(y1+y2)/2,r=30,a=dial[i],t=a*Math.PI/180;
+    o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--bg)" stroke="var(--car)" stroke-width="2.5"/><line x1="${cx}" y1="${cy-r}" x2="${cx}" y2="${cy-r+7}" stroke="var(--mute)" stroke-width="2"/>`;
+    if(a!==0){const ex=cx-18*Math.sin(t),ey=cy-18*Math.cos(t);o+=`<path d="M${cx} ${cy-18} A18 18 0 0 ${a>0?0:1} ${ex} ${ey}" fill="none" stroke="var(--pru)" stroke-width="3"/>`;}
+    o+=`<line x1="${cx}" y1="${cy}" x2="${cx-r*.85*Math.sin(t)}" y2="${cy-r*.85*Math.cos(t)}" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>`;
+    const tx=cx+out[i][0],ty=cy+out[i][1];
+    const txt=ev?(a===0?'0°':`${Math.abs(a)}° ${a>0?'left':'right'}`):`${a}°`;
+    o+=`<text x="${tx}" y="${ty}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--pru)">${txt}</text>`;
+    if(i>=2&&a!==0&&ev)o+=`<text x="${tx}" y="${ty+17}" text-anchor="middle" font-size="12.5" fill="var(--mute)">walked backwards: ${eff[i]>0?'+':'−'}${Math.abs(a)}°</text>`;
+    h=norm(h+eff[i]);
+    const [nx,ny]=C[(i+1)%4],ox=nx<200?-26:26,oy=ny<200?-26:26;
+    if(i<3)o+=arrow(nx+ox,ny+oy,h,'var(--pru)',false,34);
+  }
+  o+=arrow(C[0][0]-30,C[0][1]+30,0,'var(--mute)',true,44)+arrow(C[0][0]-30,C[0][1]+30,h,'var(--pru)',false,44);
+  o+=`<text x="${C[0][0]-30}" y="${C[0][1]+62}" text-anchor="middle" font-size="13" fill="var(--mute)">${ev?'start (dashed), finish (solid)':'start / end'}</text>`;
+  $('psvg').innerHTML=o;
+  const sgn=v=>(v<0?'− ':'+ ')+Math.abs(v)+'°';
+  const terms=eff.map((v,i)=>i===0?(v<0?'−':'')+Math.abs(v)+'°':sgn(v)).join(' ');
+  $('psum').innerHTML=ev?`<p>Left turns count as plus, right turns as minus:</p><p>${terms} = <span class="tot">${h}°</span></p><p>${h===0?'The turns cancel, so you finish facing exactly the way you started: the square <b>closes up</b>.':`You finish facing <b>${Math.abs(h)}° ${h>0?'left':'right'}</b> of where you started (the gap between the two arrows at the start corner), so the square <b>does not close up</b>.`}</p>`
+    :`<p>θ<sub>p</sub> = θ₁ + θ₂ − θ₃ − θ₄</p><p>= ${terms} = <span class="tot">${h}°</span> (mod 360°)</p>`;
+}
+function drawWalk(){
+  if(!dial){if(!window.__pInit){const lv=document.body.dataset.lv;document.body.dataset.lv='ev';draw();document.body.dataset.lv=lv;}dial=window.__pInit.slice();}
+  window.__dial=dial;draw();
+  const ev=document.body.dataset.lv==='ev';
+  const eff=[dial[0],dial[1],-dial[2],-dial[3]];
+  let h=0,html=`<div class="frame">${miniSq(-1)}<div class="lab">${ev?'start at the bottom-left corner, facing up':'start'}</div>${walkerSvg(0,false)}<div class="t">heading 0°</div></div>`;
+  eff.forEach((e,i)=>{h+=e;
+    const lab=ev?names[i]:['link 1 (+θ₁)','link 2 (+θ₂)','link 3 (−θ₃)','link 4 (−θ₄)'][i];
+    const t=ev?(i<2?(e===0?'no turn':`turn ${turnTxt(e)}`):(dial[i]===0?'no turn':`dial says ${turnTxt(dial[i])}, so turn ${turnTxt(e)}`)):`θ = ${dial[i]}°, adds ${e>0?'+':''}${e}°`;
+    html+=`<div class="frame">${miniSq(i)}<div class="lab">${lab}</div>${dialSvg(dial[i],'var(--car)')}<div class="t">${t}</div><div class="bt"><button type="button" data-i="${i}" data-d="15" aria-label="Turn dial ${i+1} left">◀</button><button type="button" data-i="${i}" data-d="-15" aria-label="Turn dial ${i+1} right">▶</button></div>${walkerSvg(norm(h),false)}<div class="lab">${ev?'now facing '+headTxt(norm(h)):'running total '+norm(h)+'°'}</div></div>`;});
+  const tot=norm(h);
+  html+=`<div class="frame end">${miniSq(-1)}<div class="lab">${ev?'back at the start: dashed = how you began':'θ_p'}</div>${walkerSvg(tot,true)}<div class="t">${ev?(tot===0?'closes up':`off by ${turnTxt(tot)}`):`θ_p = ${tot}°`}</div></div>`;
+  $('strip').innerHTML=html;
+  drawSquare(ev);
+  const st=state(),f=Math.exp(-st.beta*(1-Math.cos(tot*Math.PI/180))),fs=Math.exp(-2*(1-Math.cos(tot*Math.PI/180)));
+  $('verdict').textContent=ev?(tot===0?'The turns cancel: square p closes up.':`Total turn ${turnTxt(tot)}: square p does not close up.`):`θ_p = ${eff.map((e,i)=>(i&&e>=0?'+':'')+e).join(' ')} = ${tot}° (mod 360°)`;
+  $('like').textContent=ev?`With the rule as weak as the slider above sets it, this square makes the whole pattern ${f.toFixed(3)} times as likely as a perfectly closed one. With a strong rule (β = 2) it would be ${fs.toFixed(2)} times.`:`Weight factor e^(−β(1−cos θ_p)) = ${f.toFixed(4)} at the current β; ${fs.toFixed(3)} at β = 2.`;
+}
+$('strip').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;dial[i]=norm(dial[i]+ +b.dataset.d);drawWalk();});
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{const p=presets[+b.dataset.p];dial=p==='rnd'?dial.map(()=>15*Math.round((Math.random()*360-180)/15)):p?p.slice():window.__pInit.slice();drawWalk();}));
+
+// ---- idea 1: neighbourhood panel (U(1), exact conditional law) ----
+const NB={GX:3,GY:2,h:[],v:[],prev:null,last:null};
+(function(){let sd=777;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+ for(let x=0;x<3;x++){NB.h[x]=[];for(let y=0;y<=2;y++)NB.h[x][y]=Math.round(r()*8)*45-180;}
+ for(let x=0;x<=3;x++){NB.v[x]=[];for(let y=0;y<2;y++)NB.v[x][y]=Math.round(r()*8)*45-180;}})();
+const nbBeta=()=>{const t=+$('nbb').value/100;return 3*t*t};
+function nbLaw(){ // conditional density of h[1][1] on 72 angles
+  const b=nbBeta(),H=NB.h,V=NB.v,R=Math.PI/180,out=[];let Z=0;
+  for(let k=0;k<72;k++){const th=k*5;
+    const up=th+V[2][1]-H[1][2]-V[1][1], dn=H[1][0]+V[2][0]-th-V[1][0];
+    const w=Math.exp(b*(Math.cos(up*R)+Math.cos(dn*R)));out.push(w);Z+=w;}
+  return out.map(w=>w/Z);}
+const nbKind=(t,x,y)=>{if(t==='h'&&x===1&&y===1)return'you';
+  const nbs=[['v',1,1],['v',2,1],['h',1,2],['h',1,0],['v',1,0],['v',2,0]];
+  return nbs.some(n=>n[0]===t&&n[1]===x&&n[2]===y)?'nb':'far'};
+function nbDraw(){
+  const c=110,ox=45,oy=40,X=x=>ox+x*c,Y=y=>oy+(2-y)*c;let o='';
+  o+=`<rect x="${X(1)}" y="${Y(2)}" width="${c}" height="${2*c}" fill="var(--pale)"/>`;
+  for(let y=0;y<=2;y++)o+=`<line x1="${X(0)}" y1="${Y(y)}" x2="${X(3)}" y2="${Y(y)}" stroke="var(--rule)"/>`;
+  for(let x=0;x<=3;x++)o+=`<line x1="${X(x)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(2)}" stroke="var(--rule)"/>`;
+  const dial=(t,x,y,cx,cy,a)=>{const k=nbKind(t,x,y),col=k==='you'?'var(--pru)':k==='nb'?'var(--car)':'var(--mute)',r=22,R=a*Math.PI/180;
+    const hl=NB.last&&NB.last[0]===t&&NB.last[1]===x&&NB.last[2]===y;
+    return `<g class="nbd" data-t="${t}" data-x="${x}" data-y="${y}" style="cursor:${k==='you'?'default':'pointer'}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${hl?'var(--pale)':'var(--bg)'}" stroke="${col}" stroke-width="${k==='far'?1.5:3}" ${k==='far'?'stroke-dasharray="3 3"':''}/><line x1="${cx}" y1="${cy-r}" x2="${cx}" y2="${cy-r+5}" stroke="var(--mute)" stroke-width="1.5"/>${k==='you'?`<text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="28" font-weight="700" fill="var(--pru)">?</text>`:`<line x1="${cx}" y1="${cy}" x2="${cx-r*.8*Math.sin(R)}" y2="${cy-r*.8*Math.cos(R)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`}<circle cx="${cx}" cy="${cy}" r="${r+8}" fill="transparent"/></g>`};
+  for(let x=0;x<3;x++)for(let y=0;y<=2;y++)o+=dial('h',x,y,X(x+.5),Y(y),NB.h[x][y]);
+  for(let x=0;x<=3;x++)for(let y=0;y<2;y++)o+=dial('v',x,y,X(x),Y(y+.5),NB.v[x][y]);
+  o+=`<text x="${X(1.5)}" y="${Y(1)+42}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--pru)">you</text>`;
+  $('nbg').innerHTML=o;
+  const p=nbLaw(),cx=150,cy=150,R0=95,poly=q=>q.map((v,k)=>{const r=R0*Math.sqrt(v*72),a=k*5*Math.PI/180;return `${(cx-r*Math.sin(a)).toFixed(1)},${(cy-r*Math.cos(a)).toFixed(1)}`}).join(' ');
+  let g=`<circle cx="${cx}" cy="${cy}" r="${R0}" fill="none" stroke="var(--mute)" stroke-dasharray="4 4"/><line x1="${cx}" y1="${cy-R0-12}" x2="${cx}" y2="${cy-R0+6}" stroke="var(--mute)" stroke-width="2"/><text x="${cx}" y="${cy-R0-16}" text-anchor="middle" font-size="12" fill="var(--mute)">no turn</text>`;
+  if(NB.prev)g+=`<polygon points="${poly(NB.prev)}" fill="none" stroke="var(--mute)" stroke-width="2.5"/>`;
+  g+=`<polygon points="${poly(p)}" fill="var(--car)" fill-opacity=".12" stroke="var(--car)" stroke-width="2.5"/>`;
+  let km=0,kn=0;p.forEach((v,k)=>{if(v>p[km])km=k;if(v<p[kn])kn=k;});
+  const flat=p[km]/p[kn]<1.002;
+  const arr=(k,col,dash,w)=>{const a=k*5*Math.PI/180,r=R0*Math.sqrt(p[k]*72),ex=cx-r*Math.sin(a),ey=cy-r*Math.cos(a),dx=-Math.sin(a),dy=-Math.cos(a);
+    return `<line x1="${cx}" y1="${cy}" x2="${ex-dx*9}" y2="${ey-dy*9}" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="5 4"':''}/><path d="M${ex} ${ey} L${ex-dx*14-dy*7} ${ey-dy*14+dx*7} L${ex-dx*14+dy*7} ${ey-dy*14-dx*7} Z" fill="${col}"/>`};
+  const lab=(k,txt,col)=>{const a=k*5*Math.PI/180,r=R0*Math.sqrt(p[k]*72)+10,x=cx-r*Math.sin(a),y=cy-r*Math.cos(a),an=Math.abs(x-cx)<25?'middle':(x<cx?'end':'start'),yo=Math.abs(x-cx)<25?(y<cy?-6:16):5;
+    return `<text x="${x}" y="${y+yo}" text-anchor="${an}" font-size="13" font-weight="600" fill="${col}" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${txt}</text>`};
+  if(!flat){g+=arr(kn,'var(--mute)',true,2)+arr(km,'var(--pru)',false,3.5)+lab(km,'most likely','var(--pru)')+lab(kn,'least likely','var(--mute)');}
+  g+=`<circle cx="${cx}" cy="${cy}" r="4" fill="var(--pru)"/>`;
+  NB.stats={max:p[km]*72,min:p[kn]*72,flat};
+  const yd=document.querySelector('#nbg .nbd[data-t="h"][data-x="1"][data-y="1"]');
+  if(yd&&!flat){const c0=yd.querySelector('circle'),ux=+c0.getAttribute('cx'),uy=+c0.getAttribute('cy'),a=km*5*Math.PI/180;yd.insertAdjacentHTML('afterbegin','');yd.innerHTML+=`<line x1="${ux}" y1="${uy}" x2="${ux-17*Math.sin(a)}" y2="${uy-17*Math.cos(a)}" stroke="var(--pru)" stroke-width="3" stroke-opacity=".45" stroke-linecap="round"/>`;}
+  $('nbc').innerHTML=g;
+  const b=nbBeta();$('nbbv').textContent=b<0.05?'very weak':b<0.4?'weak':b<1.2?'medium':'strong';
+  $('nbnote').textContent='The blue arrow points where the red shape reaches furthest: the most likely direction (also shown faintly inside your “?” dial). The dashed grey arrow points the opposite way: the least likely. Slide the rule stronger and the neighbours pull harder.';
+  return p;}
+function nbClick(t,x,y){
+  const k=nbKind(t,x,y);if(k==='you')return;
+  const before=nbLaw();
+  if(t==='h')NB.h[x][y]=norm(NB.h[x][y]+90);else NB.v[x][y]=norm(NB.v[x][y]+90);
+  NB.prev=before;NB.last=[t,x,y];const after=nbDraw();
+  const tv=0.5*before.reduce((s,v,i)=>s+Math.abs(v-after[i]),0);
+  $('nbread').textContent=k==='far'?'You turned a far dial: your dial’s chances did not change at all (0%).':`You turned a neighbour: your dial’s chances shifted by ${(100*tv).toFixed(1)}%.`;
+  $('nbread').style.color=k==='far'?'var(--mute)':'var(--car)';nbStats();}
+function nbStats(){const st=NB.stats;if(!st)return;const pc=v=>Math.round(100*Math.abs(v-1));
+  $('nbstat').textContent=st.flat?'All directions are (almost) equally likely.':`Most likely direction: ${pc(st.max)}% more likely than average. Least likely: ${pc(st.min)}% less likely than average.`;}
+$('nbg').addEventListener('click',e=>{const g=e.target.closest('.nbd');if(g)nbClick(g.dataset.t,+g.dataset.x,+g.dataset.y);});
+$('nbb').addEventListener('input',()=>{NB.prev=null;NB.last=null;$('nbread').textContent='Click a dial on the left.';$('nbread').style.color='';nbDraw();nbStats();});
+nbDraw();nbStats();
+
+// ---- idea 2: geometric series picture ----
+function geoDraw(){
+  const a=+$('geoa').value/100,T=1/(1-a),L=40,u=740/7,W=T*u,y1=60,y2=170,h=46;
+  const sup=['','','²','³','⁴','⁵'];let o='',x=L,v=1,k=0;
+  const blk=(x,y,w,k,lab)=>`<rect x="${x}" y="${y}" width="${Math.max(w-1.5,0.5)}" height="${h}" fill="var(--car)" fill-opacity="${Math.max(.12,.85*Math.pow(.78,k))}" stroke="var(--bg)"/>`+(w>34&&lab?`<text x="${x+w/2}" y="${y+h/2+6}" text-anchor="middle" font-size="17" font-weight="600" fill="${k<2?'var(--bg)':'var(--ink)'}">${lab}</text>`:'');
+  const name=k=>k===0?'1':k===1?'α':'α'+(sup[k]||'^'+k);
+  while(v*u>0.4&&k<80){o+=blk(x,y1,v*u,k,name(k));x+=v*u;v*=a;k++;}
+  // finish line
+  const fx=L+W;o+=`<line x1="${fx}" y1="${y1-22}" x2="${fx}" y2="${y2+h+14}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/><text x="${fx}" y="${y1-28}" text-anchor="${fx>500?'end':'start'}" font-size="16" font-weight="600" fill="var(--ink)">finish line: 1/(1 − α) = ${T.toFixed(2)}</text>`;
+  o+=`<text x="${L}" y="${y1-12}" font-size="14" fill="var(--mute)">1 + α + α² + α³ + …</text>`;
+  // second row: 1, then whole row shrunk by a
+  o+=blk(L,y2,u,0,'1');
+  x=L+u;v=a;k=1;const sx=x;
+  while(v*u>0.4&&k<80){o+=blk(x,y2,v*u,k,'');x+=v*u;v*=a;k++;}
+  o+=`<rect x="${sx}" y="${y2-4}" width="${fx-sx}" height="${h+8}" fill="none" stroke="var(--pru)" stroke-width="3" rx="4"/>`;
+  o+=`<text x="${fx-sx<260?fx+12:sx+(fx-sx)/2}" y="${fx-sx<260?y2+h/2+6:y2-12}" text-anchor="${fx-sx<260?'start':'middle'}" font-size="15" font-weight="600" fill="var(--pru)">the whole top row, shrunk by α</text>`;
+  for(let t=0;t<=7;t++)o+=`<line x1="${L+t*u}" y1="${y1+h+4}" x2="${L+t*u}" y2="${y1+h+12}" stroke="var(--mute)"/><text x="${L+t*u}" y="${y1+h+27}" text-anchor="middle" font-size="13" fill="var(--mute)">${t}</text>`;
+  o+=`<line x1="${L}" y1="${y1+h+4}" x2="${L+7*u}" y2="${y1+h+4}" stroke="var(--mute)"/>`;
+  o+=`<text x="${L}" y="${y2+h+26}" font-size="14" fill="var(--mute)">same blocks, grouped: 1 + α × (1 + α + α² + …)</text>`;
+  $('geo').innerHTML=o;$('geoav').textContent=a.toFixed(2);
+  const t3=1+a+a*a+a*a*a;
+  $('geotxt').innerHTML=`After 1, 2, 3 and 4 blocks the total is ${(1).toFixed(2)}, ${(1+a).toFixed(2)}, ${(1+a+a*a).toFixed(2)}, ${t3.toFixed(2)}: closer and closer to ${T.toFixed(2)}, never past it. <b>Why exactly ${T.toFixed(2)}?</b> In the bottom row, everything after the first block (blue box) is the whole top row shrunk by α. So total = 1 + α × total. Take α × total from both sides: total × (1 − α) = 1, so total = 1/(1 − α). Push α towards 1 and the finish line runs away: that is why the proof needs α below 1.`;}
+
+function frDraw(){
+  const a=+$('geoa').value/100,L=150,W=230,bh=34,gap=30,y0=30,pct=v=>String(+v.toFixed(3));
+  const rows=[['the dial you turned','1'],['its neighbours: 1 step','α'],['their neighbours: 2 steps','α × α = α²'],['3 steps','α × α × α = α³']];
+  let o='',v=1;
+  rows.forEach(([lab,f],k)=>{const y=y0+k*(bh+gap),w=W*v;
+    o+=`<text x="${L-10}" y="${y+bh/2+5}" text-anchor="end" font-size="13.5" fill="var(--ink)">${lab}</text>`;
+    o+=`<rect x="${L}" y="${y}" width="${W}" height="${bh}" fill="none" stroke="var(--rule)" stroke-dasharray="3 3"/>`;
+    o+=`<rect x="${L}" y="${y}" width="${Math.max(w,1)}" height="${bh}" fill="var(--car)" fill-opacity="${.85*Math.pow(.75,k)}"/>`;
+    o+=`<text x="${L+Math.max(w,1)+6}" y="${y+bh/2+5}" font-size="14" font-weight="600" fill="var(--ink)">${f}${k?' = '+pct(v):''}</text>`;
+    if(k<3){const yb=y+bh+4,wn=W*v*a;o+=`<path d="M${L} ${yb} L${L} ${yb+6} L${L+w} ${yb+6} L${L+w} ${yb}" fill="none" stroke="var(--pru)" stroke-width="1.5"/><text x="${L+w/2}" y="${yb+20}" text-anchor="middle" font-size="12.5" fill="var(--pru)" paint-order="stroke" stroke="var(--bg)" stroke-width="3">keep α of this</text>`;}
+    v*=a;});
+  $('frb').innerHTML=o;
+  const S=220,x0=60,yq=40;let q='';
+  q+=`<rect x="${x0}" y="${yq}" width="${S}" height="${S}" fill="var(--pale)" stroke="var(--ink)" stroke-width="1.5"/>`;
+  q+=`<rect x="${x0}" y="${yq}" width="${S*a}" height="${S}" fill="var(--car)" fill-opacity=".25"/>`;
+  q+=`<rect x="${x0}" y="${yq+S*(1-a)}" width="${S*a}" height="${S*a}" fill="var(--car)" fill-opacity=".8"/>`;
+  q+=`<text x="${x0+S/2}" y="${yq-12}" text-anchor="middle" font-size="13" fill="var(--mute)">whole square = 1</text>`;
+  q+=`<path d="M${x0} ${yq+S+8} L${x0+S*a} ${yq+S+8}" stroke="var(--pru)" stroke-width="2"/><text x="${x0+S*a/2}" y="${yq+S+26}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--pru)">α of the width</text>`;
+  q+=`<path d="M${x0-8} ${yq+S} L${x0-8} ${yq+S*(1-a)}" stroke="var(--pru)" stroke-width="2"/><text x="${x0-14}" y="${yq+S*(1-a/2)}" text-anchor="end" font-size="14" font-weight="600" fill="var(--pru)">α of<tspan x="${x0-14}" dy="16">that</tspan></text>`;
+  q+=`<text x="${x0+S*a/2}" y="${yq+S*(1-a/2)+5}" text-anchor="middle" font-size="${a>.3?15:11}" font-weight="700" fill="var(--bg)">α²</text>`;
+  if(a>.25)q+=`<text x="${x0+S*a/2}" y="${yq+S*(1-a)/2+5}" text-anchor="middle" font-size="13" fill="var(--ink)">step 1: α</text>`;
+  $('frs').innerHTML=q;}
+const _geo=geoDraw;geoDraw=function(){_geo();frDraw();};
+$('geoa').addEventListener('input',()=>geoDraw());geoDraw();
+
+// ---- idea 3: two rulers for a hop ----
+function hopDraw(){
+  const c=120,ox=20,oy=20,X=x=>ox+x*c,Y=y=>oy+(1-y)*c; // blocks: (0,0) lower, (0,1)->upper; y in [-1,1]
+  // edges as [x1,y1,x2,y2]; your edge = bottom of upper block = (0,0)-(1,0)
+  const you=[0,0,1,0];
+  const nb=[[0,0,0,1],[1,0,1,1],[0,1,1,1],[0,-1,1,-1],[0,-1,0,0],[1,-1,1,0]];
+  const Yb=y=>oy+(1-y)*c;
+  const base=e=>[Math.min(e[0],e[2]),Math.min(e[1],e[3])];
+  const mid=e=>[(e[0]+e[2])/2,(e[1]+e[3])/2];
+  const grid=()=>{let o=`<rect x="${X(0)}" y="${Yb(1)}" width="${c}" height="${2*c}" fill="light-dark(#e3f1dc,#1d2b1a)" stroke="var(--rule)" stroke-width="2"/><line x1="${X(0)}" y1="${Yb(0)}" x2="${X(1)}" y2="${Yb(0)}" stroke="var(--rule)" stroke-width="2"/>`;
+    o+=`<text x="${X(1)+8}" y="${Yb(.85)}" font-size="13" fill="var(--mute)">square</text><text x="${X(1)+8}" y="${Yb(-.15)}" font-size="13" fill="var(--mute)">square</text>`;return o};
+  const seg=(e,col,w)=>`<line x1="${X(e[0])}" y1="${Yb(e[1])}" x2="${X(e[2])}" y2="${Yb(e[3])}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const arrow=(p,q,col,w)=>{const x1=X(p[0]),y1=Yb(p[1]),x2=X(q[0]),y2=Yb(q[1]),L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,ex=x2-ux*9,ey=y2-uy*9;
+    return `<line x1="${x1+ux*9}" y1="${y1+uy*9}" x2="${ex-ux*8}" y2="${ey-uy*8}" stroke="${col}" stroke-width="${w}"/><path d="M${ex} ${ey} L${ex-ux*12-uy*6} ${ey-uy*12+ux*6} L${ex-ux*12+uy*6} ${ey-uy*12-ux*6} Z" fill="${col}"/>`};
+  const lab=(p,q,t,col)=>{const mx=(X(p[0])+X(q[0]))/2,my=(Yb(p[1])+Yb(q[1]))/2;return `<text x="${mx+8}" y="${my-6}" font-size="16" font-weight="700" fill="${col}" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${t}</text>`};
+  // panel A: midpoints
+  let A=grid();nb.forEach(e=>A+=seg(e,'var(--car)',5));A+=seg(you,'var(--pru)',7);
+  const m0=mid(you);nb.forEach(e=>{const m=mid(e);A+=arrow(m0,m,'var(--ink)',1.8)+lab(m0,m,'1','var(--ink)')});
+  [...nb,you].forEach(e=>{const m=mid(e);A+=`<circle cx="${X(m[0])}" cy="${Yb(m[1])}" r="${e===you?6:4.5}" fill="${e===you?'var(--pru)':'var(--car)'}"/>`});
+  A+=`<text x="${X(0)-10}" y="${Yb(0)+5}" text-anchor="end" font-size="14" font-weight="600" fill="var(--pru)">you</text>`;
+  $('hopA').innerHTML=A;
+  // panel B: base corners
+  let B=grid();nb.forEach(e=>B+=seg(e,'var(--car)',5));B+=seg(you,'var(--pru)',7);
+  const b0=base(you);const seen={};
+  nb.forEach(e=>{const b=base(e),d=Math.abs(b[0]-b0[0])+Math.abs(b[1]-b0[1]),k=b.join();
+    if(d>0&&!seen[k]){seen[k]=1;const col=d===2?'var(--car)':'var(--ink)';const off=b[1]===b0[1]?[[b0[0],b0[1]+.12],[b[0],b[1]+.12]]:[b0,b];B+=arrow(off[0],off[1],col,d===2?3:1.8)+lab(off[0],off[1],String(d),col);}
+    if(d===0&&!seen[k]){seen[k]=1;B+=`<text x="${X(b[0])-14}" y="${Yb(b[1])+24}" text-anchor="end" font-size="13" fill="var(--mute)">same corner: 0</text>`;}});
+  [...nb,you].forEach(e=>{const b=base(e);B+=`<circle cx="${X(b[0])}" cy="${Yb(b[1])}" r="${e===you?8:6}" fill="${e===you?'var(--pru)':'var(--car)'}" stroke="var(--bg)" stroke-width="2"/>`});
+  B+=`<text x="${X(0)-14}" y="${Yb(0)+5}" text-anchor="end" font-size="14" font-weight="600" fill="var(--pru)">you</text>`;
+  B+=`<text x="${X(1)+10}" y="${Yb(-1)+18}" font-size="13" font-weight="600" fill="var(--car)">2 squares</text>`;
+  $('hopB').innerHTML=B;}
+hopDraw();
+
+// ---- refresher toy: 3 Ising spins ----
+function refDraw(){
+  const b=+$('rb').value/100;$('rbv').textContent=b.toFixed(2);
+  const rows=[];let Z=0;
+  for(let m=0;m<8;m++){const sp=[m&4?1:-1,m&2?1:-1,m&1?1:-1],E=-(sp[0]*sp[1]+sp[1]*sp[2]),w=Math.exp(-b*E);rows.push({sp,E,w});Z+=w;}
+  let s13=0;rows.forEach(r=>s13+=r.sp[0]*r.sp[2]*r.w/Z);
+  let h='<table><tr><th>s₁ s₂ s₃</th><th>E</th><th>weight e<sup>−βE</sup></th><th>probability</th></tr>';
+  rows.forEach(r=>h+=`<tr><td style="text-align:left;letter-spacing:2px">${r.sp.map(v=>v>0?'↑':'↓').join(' ')}</td><td>${r.E>0?'+':''}${r.E}</td><td>${r.w.toFixed(3)}</td><td>${(r.w/Z).toFixed(3)}</td></tr>`);
+  h+=`<tr><th style="text-align:left">total</th><th></th><th>Z = ${Z.toFixed(3)}</th><th>1.000</th></tr></table>`;
+  $('rtab').innerHTML=h;
+  const pUp=x=>Math.exp(b*x)/(Math.exp(b*x)+Math.exp(-b*x));
+  $('rcond').textContent=`At this β: with both neighbours up, P(s₂ = ↑) = ${pUp(2).toFixed(3)}; with one up and one down, ${pUp(0).toFixed(3)}.`;
+  const t=Math.tanh(b);
+  $('rcorr').textContent=`At this β: from the table, ⟨s₁s₃⟩ = ${s13.toFixed(4)}; tanh²β = ${(t*t).toFixed(4)}.`+(b>0?` Correlation length ξ = ${(-1/Math.log(t)).toFixed(2)} steps.`:' At β = 0 the spins are independent and ξ = 0.');
+  const l0=2*Math.cosh(b),l1=2*Math.sinh(b);
+  $('rtm').textContent=b>0?`At this β: λ₀ = ${l0.toFixed(3)}, λ₁ = ${l1.toFixed(3)}, gap E₁ − E₀ = ln(λ₀/λ₁) = ${Math.log(l0/l1).toFixed(3)} = 1/ξ.`:'At β = 0, λ₁ = 0: the gap is infinite and nothing is correlated.';
+}
+$('rb').addEventListener('input',refDraw);refDraw();
+document.addEventListener('click',e=>{const a=e.target.closest('a.rm');if(!a)return;const d=$('refresher');if(d)d.open=true;});
+
+// ---- r reminders ----
+const RT={"massgap": {"t": "A <b>mass gap</b> is a positive energy separation between the vacuum (the lowest state) and the next state. Equivalently, correlations die off exponentially with distance; “Why exponential decay is called a mass gap” below explains the link.", "m": null}, "strong": {"t": "The gauge coupling g is large. On the lattice β ∝ 1/g², so strong coupling means small β: each square only weakly prefers to close up.", "m": null}, "corr": {"t": "Correlation measures how two quantities vary together across configurations. Here it means their covariance ⟨AB⟩ − ⟨A⟩⟨B⟩.", "m": "r-corr"}, "obs": {"t": "An observable is a number you can calculate from a configuration. A plaquette observable uses only the four links of one square.", "m": null}, "expo": {"t": "Each extra unit of distance multiplies the size by (at most) the same factor below one, like e<sup>−m r</sup>. The theorem gives an upper bound of this form.", "m": "r-corr"}, "periodic": {"t": "The grid wraps round in each direction: stepping off one edge brings you back on the opposite edge, so there is no boundary.", "m": null}, "u1": {"t": "U(1) is the set of complex numbers of length 1, e<sup>iθ</sup>: rotations of the plane by an angle θ. Angles differing by a full turn are the same element.", "m": null}, "thp": {"t": "θ<sub>p</sub> is the net rotation round square p; θ<sub>1</sub>…θ<sub>4</sub> are its edge angles. An angle is subtracted when you walk that link against its chosen direction.", "m": null}, "ordered": {"t": "Multiply the four link matrices in the order you meet them going round, using the inverse for a link walked backwards. Order matters: AB is generally not BA.", "m": null}, "prod": {"t": "Capital pi means “multiply”: one factor for each plaquette p.", "m": null}, "avg": {"t": "Angle brackets mean the probability-weighted average over all configurations; the dot is a placeholder for whatever quantity goes inside.", "m": null}, "ham": {"t": "The Hamiltonian H is the energy operator of a quantum system; its eigenvalues are the allowed energies. In Euclidean time a state of energy E carries the factor e<sup>−E t</sup>, so higher energies fade faster.", "m": "r-transfer"}, "sumk": {"t": "A sum over states k, with energy E<sub>k</sub> and a coefficient c<sub>k</sub> set by how strongly the observables connect that state to the vacuum. Each term decays like e to the minus (energy above the vacuum) × t.", "m": null}, "rate": {"t": "A rate m means a factor e<sup>−m × distance</sup>: one more unit of distance multiplies the correlation by e<sup>−m</sup>.", "m": null}, "vac": {"t": "The vacuum is the lowest-energy state; E<sub>0</sub> is its energy.", "m": null}, "chan": {"t": "The states that can appear in this correlation: those the observables connect to the vacuum (non-zero c<sub>k</sub>).", "m": null}, "spacing": {"t": "The lattice spacing is the distance between neighbouring grid points. A decay rate per spacing has units of inverse length; in particle-physics units that is a mass.", "m": null}, "bound": {"t": "An upper bound is a ceiling on the size of the correlation at each distance. The true correlation may be smaller and may die off faster.", "m": null}, "renorm": {"t": "Here simply: dividing the remaining weights by their total after some variables are frozen, so the probabilities add up to 1. (Not the field-theory “renormalisation”.)", "m": "r-cond"}, "dlr": {"t": "After Dobrushin, Lanford and Ruelle. Freezing everything outside a region, the full model’s conditional probabilities inside must agree with the local Boltzmann weights for that region and its frozen boundary.", "m": null}, "infl": {"t": "The worst-case change in the probability law of link x caused by changing only link y, with every other link frozen.", "m": null}, "dob": {"t": "Roland Dobrushin’s condition: add up the influences on each link from all others, and take the largest total over links. If even that is below 1, influence dies out and correlations decay.", "m": null}, "gdist": {"t": "The number of steps in the shortest chain of neighbouring links (links sharing a square) joining two links.", "m": null}, "eig": {"t": "An eigenvalue λ of a matrix M is a number with Mv = λv for some non-zero vector v (an eigenvector): M just stretches v by λ.", "m": "r-transfer"}, "trace": {"t": "Tr (trace) means add up the diagonal entries of a matrix. T<sup>N</sup> is T multiplied by itself N times; the trace closes the chain into a ring.", "m": "r-transfer"}, "eH": {"t": "The exponential of a matrix: it multiplies each energy eigenstate by e<sup>−E</sup>, its energy’s weight. Here it describes one step of Euclidean time.", "m": "r-transfer"}, "estate": {"t": "An energy eigenstate is a state with one definite energy: H applied to it gives the same state times that energy.", "m": "r-transfer"}, "gshare": {"t": "Treat each link as a point in a new network, and join two points when their links lie on a common square. Steps in this network are the “passes” of idea 3.", "m": null}, "floor": {"t": "⌊ ⌋ means round down to a whole number. For example, r = 4 gives ⌊1.5⌋ = 1.", "m": null}, "l1": {"t": "Add the distances along each coordinate direction, as a taxi drives on a street grid; on the periodic lattice take the shorter way round in each direction.", "m": null}, "action": {"t": "The action S is the energy-like total in the weight e<sup>−S</sup>; here it has one term per chosen square. <code>plaq</code> is the set of squares included.", "m": null},"gibbs":{"t":"Named after J. Willard Gibbs: the probability distribution in which each configuration has probability e<sup>−βE</sup>/Z, i.e. the Boltzmann distribution of statistical mechanics. A <i>Gibbs system</i> is a model described this way. “Weakly coupled” means each variable is only slightly influenced by its neighbours.","m":"r-boltz"},"plaquette": {"t": "A plaquette is one smallest square of the lattice, made of 4 links. The energy of the model is a sum over plaquettes.", "m": null}, "gauge": {"t": "A gauge theory on a lattice: matrix-valued variables on the links, energy from going round squares. Electromagnetism is the U(1) case; SU(2) is the symmetry underlying the weak nuclear force (combined with U(1) in the electroweak theory, SU(2) × U(1)); the strong force is SU(3).", "m": null}, "unitary": {"t": "A complex matrix U with U†U = 1: its conjugate transpose U† undoes it, and it preserves lengths. SU(3) adds determinant 1. The trace Tr adds up the diagonal entries. U(1) is just e<sup>iθ</sup>, a rotation of the plane by θ; U(n) are the n × n ones.", "m": null}, "holonomy": {"t": "The combined effect of going round a closed loop: multiply the link variables in order (inverting a link walked backwards). For U(1) it is the signed sum of angles.", "m": null}, "retr": {"t": "The real part of the trace (sum of the diagonal entries) of the plaquette matrix. It is largest, n, when U<sub>p</sub> = 1, i.e. when the square “closes up”; it lies between −n and n.", "m": null}, "boltz": {"t": "A configuration with energy E gets weight e<sup>−βE</sup>; probabilities are weights divided by their total Z. A sum of energy terms becomes a product of weights.", "m": "r-boltz"}, "ising": {"t": "Spins s = ±1 on lattice sites, energy −Σ s<sub>i</sub>s<sub>j</sub> over neighbouring pairs, weighted by e<sup>−βE</sup>. The standard toy model of magnetism.", "m": "r-ising"}, "invT": {"t": "β = 1/(k<sub>B</sub>T). Small β = high temperature: all weights e<sup>−βE</sup> are close to 1, so configurations are nearly equally likely.", "m": "r-boltz"}, "coupling": {"t": "g sets how strongly the gauge field interacts (like the electric charge e in electromagnetism). On the lattice β ∝ 1/g², so strong coupling is small β.", "m": null}, "critical": {"t": "Where a phase transition happens: in the Ising model (2-D and up), below it spins order over long distances; above it the system is disordered and correlations are short-ranged.", "m": "r-phase"}, "eucl": {"t": "Ordinary time t replaced by imaginary time −iτ. Then quantum evolution e<sup>−iHt</sup> becomes e<sup>−Hτ</sup>, which looks like a Boltzmann weight; that is what links quantum theory to statistical mechanics.", "m": null}, "transfer": {"t": "A matrix T that moves you one step along the lattice; the partition function is a trace of T<sup>N</sup>. Writing T = e<sup>−H</sup> defines a Hamiltonian, and its eigenvalue ratios set how correlations decay.", "m": "r-transfer"}, "yukawa": {"t": "V(r) ∝ e<sup>−mr</sup>/r: the force carried by a particle of mass m has range 1/m. A massless carrier (the photon) gives the long-range 1/r instead.", "m": null}, "clay": {"t": "A Clay Institute problem (one of seven, US$1M): prove that continuum Yang–Mills theory in four dimensions exists and has a mass gap.", "m": null}, "conn": {"t": "⟨AB⟩ − ⟨A⟩⟨B⟩: the covariance. It removes what ⟨AB⟩ would be if A and B were independent, leaving how much they really move together.", "m": "r-corr"}, "cond": {"t": "Freeze every other variable and renormalise: factors not involving the free variable cancel, so only its own neighbourhood matters.", "m": "r-cond"}, "tv": {"t": "The distance between two probability distributions: the largest difference in probability they give to any single event. 0 = identical, 1 = completely different.", "m": null}, "neumann": {"t": "The matrix geometric series (Neumann series). (C<sup>k</sup>)<sub>xz</sub> adds up all k-step routes from x to z, weighted by C. It converges when the row sums of C are below 1.", "m": "r-matrix"}, "lean": {"t": "A proof assistant: statements and proofs are code, and a small trusted checker accepts a theorem only if every step follows from the definitions and axioms.", "m": null}, "tanh": {"t": "The hyperbolic tangent, tanh x = (e<sup>x</sup> − e<sup>−x</sup>)/(e<sup>x</sup> + e<sup>−x</sup>): about x when x is small, approaching 1 when x is large. In the 3-spin toy, neighbouring spins are correlated by exactly tanh β.", "m": "r-corr"}, "continuum": {"t": "Letting the lattice spacing go to zero while keeping physical quantities fixed, to recover a theory in ordinary continuous space-time. For Yang–Mills this means β → ∞.", "m": null}};
+let rpop=null;
+function rClose(){if(rpop){rpop.remove();rpop=null;}}
+document.addEventListener('click',e=>{const a=e.target.closest('a.r');
+  if(!a){if(rpop&&!e.target.closest('.rpop'))rClose();return;}
+  e.preventDefault();const d=RT[a.dataset.t];if(!d)return;rClose();
+  rpop=document.createElement('div');rpop.className='rpop';rpop.setAttribute('role','note');
+  rpop.innerHTML=d.t+(d.m?` <a href="#${d.m}" class="rmore">Worked example in the refresher</a>`:'');
+  document.body.appendChild(rpop);const b=a.getBoundingClientRect(),w=Math.min(340,window.innerWidth-24);
+  rpop.style.left=Math.max(12,Math.min(b.left+window.scrollX-20,window.scrollX+window.innerWidth-w-12))+'px';rpop.style.top=(b.bottom+window.scrollY+8)+'px';
+  const m=rpop.querySelector('.rmore');if(m)m.addEventListener('click',()=>{const r=$('refresher');if(r)r.open=true;rClose();});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')rClose();});
+
+
+// ---- window ladder (Supplement table S4) ----
+const LAD=[['lgt’s U(n) bound',1/96,'1/96',576],['Exact Dobrushin condition, 19 neighbours',Math.log(19/18)/4,'¼ ln(19/18) ≈ 1/74',444],['SU(3) trace range, Re Tr U ≥ −3/2',Math.log(19/18)/3,'⅓ ln(19/18) ≈ 1/55',333],['tanh bound on total variation',Math.log(10/9)/3,'⅓ ln(10/9) ≈ 1/28',171],['Odds-ratio bound',2*Math.log(10/9)/3,'⅔ ln(10/9) ≈ 1/14',85],['Haar average (the paper)',3/19,'3/19',38]];
+$('ladder').innerHTML=LAD.map(([l,v,t,g],i)=>`<div class="lr${i===LAD.length-1?' me':''}"><span>${l}</span><div class="lbar" style="width:${(100*v/(3/19)).toFixed(1)}%"></div><span>β &lt; ${t} <span class="mute">(g² &gt; ${g})</span></span></div>`).join('');
+RT.haar={"t":"The uniform distribution on a group: the probability of a set of group elements does not change if every element is multiplied by a fixed one. On U(1) it is the uniform distribution of the angle; on SU(3) it is the natural “random rotation”.","m":null};
+
+// ---- Lean proof map ----
+const LN=[{"id": "main", "lv": 0, "col": 1, "name": "su3_mass_gap_4d_of_lt_19", "loc": "LGT/MassGap/SU3Averaged.lean:592", "n": null, "idea": 0, "gloss": "Step A: SU(3) plaquette correlations cluster exponentially for 0 < β < 3/19 (Lean β < 1/19; Lean β = paper β/3), uniformly in the lattice size. Proved via su3_mass_gap_4d_averaged (:527) and su3_decay_averaged (:471), which combine the three ideas; the window arithmetic is su3_window_of_lt_19 (:576).", "st": "theorem su3_mass_gap_4d_of_lt_19 (β : ℝ) (hβ_pos : 0 < β) (hβ_small : β < 1 / 19) :\n    ∃ m : ℝ, 0 < m ∧ ∃ C : ℝ, ∀ (N : ℕ) [NeZero N] (hN : 2 < N) … (plaq) (p q),\n      |connected2pt (SU 3) 3 4 N β plaq (plaqObs … p) (plaqObs … q)| ≤\n        C * Real.exp (-m * ↑(latticePlaquetteDist 4 N p q))"}, {"id": "c1", "lv": 1, "col": 0, "name": "su3_influence_le", "loc": "LGT/MassGap/SU3Averaged.lean:410", "n": null, "idea": 1, "gloss": "Idea 1: one neighbour’s influence on a link is at most avgBound, the bound averaged over SU(3) Haar measure (d = 4: ½√(3/2)·b·e^(9b), b = β/3 in paper units).", "st": "theorem su3_influence_le (hN : 2 < N) (plaq) (β) (hβ : 0 < β)\n    (… positivity, measurability, integrability …)\n    (x y : LatticeLink d N) (hxy : x ≠ y) :\n  influenceCoeff (ymGibbsSpec (SU 3) 3 d N plaq β …) x y ≤ avgBound d β"}, {"id": "c2", "lv": 1, "col": 1, "name": "ym_mass_gap_strong_coupling_of_influence", "loc": "LGT/MassGap/StrongCoupling.lean:1912", "n": null, "idea": 2, "gloss": "Idea 2: Dobrushin’s theorem turns weak local influence into decay of the correlation, link pair by link pair. Generalised by the paper to accept any influence bound, written as influenceBound n βe for a stand-in coupling βe.", "st": "theorem ym_mass_gap_strong_coupling_of_influence (hd : 2 ≤ d) (hn : 1 ≤ n) (hN : 2 < N)\n    (β βe : ℝ) (hα : dobrushinAlpha n d βe < 1)\n    (hOnPlaqGen : ∀ … x y, x ≠ y → influenceCoeff (ymGibbsSpec …) x y ≤ influenceBound n βe) (…) :\n  |connected2pt G n d N β plaq (plaqObs p) (plaqObs q)| ≤\n    2 * n * n * ∑ x ∈ ∂p, ∑ y ∈ ∂q, α ^ dLink y x / (1 - α)"}, {"id": "c3", "lv": 1, "col": 2, "name": "boundary_sum_bound", "loc": "LGT/MassGap/StrongCoupling.lean:2332", "n": 587, "idea": 3, "gloss": "Idea 3: converts link steps into lattice distance and adds up the 16 boundary-link pairs.", "st": "lemma boundary_sum_bound (hα : dobrushinAlpha n d β < 1) (p q) :\n  ∑ x ∈ ∂p, ∑ y ∈ ∂q, α ^ linkGraphDist y x / (1 - α)\n    ≤ 16 * (α ^ ((latticePlaquetteDist p q - 1) / 2) / (1 - α))"}, {"id": "fs", "lv": 2, "col": 0, "name": "Fs_le", "loc": "LGT/MassGap/SU3Averaged.lean:228", "n": null, "idea": 1, "gloss": "Step 1: the conditional law of a link is a tilt e^F of Haar measure, and F exceeds its Haar mean by at most 3β × (plaquettes per link) = 18β in d = 4 (Lean β).", "st": "lemma Fs_le (hN : 1 < N) (β) (hβ : 0 ≤ β) (plaq) (σ) (x) (g : SU 3) :\n  Fs β plaq σ x g ≤ ∫ g, Fs β plaq σ x g ∂haarG (SU 3) + 3 * β * maxPlaquettesPerLink' d"}, {"id": "shift", "lv": 2, "col": 0, "name": "Fs_shift", "loc": "LGT/MassGap/SU3Averaged.lean:329", "n": null, "idea": 1, "gloss": "Step 2: changing link y changes F by a constant plus Yd, the term from the one plaquette containing both links.", "st": "lemma Fs_shift (hN : 1 < N) (β) (plaq) (σ τ) (x y) (hxy : x ≠ y)\n    (h_diff : ∀ z, z ≠ y → σ z = τ z) (g g' : SU 3) :\n  Fs β plaq τ x g - Fs β plaq σ x g - Yd β plaq σ τ x y g =\n    Fs β plaq τ x g' - Fs β plaq σ x g' - Yd β plaq σ τ x y g'"}, {"id": "yd", "lv": 2, "col": 0, "name": "Yd_sq", "loc": "LGT/MassGap/SU3Averaged.lean:357", "n": null, "idea": 1, "gloss": "Step 3: the SU(3) Haar moments (su3_haar_reTr_mean, su3_haar_reTr_sq, su3_frob_sub_le_nine in SU3Haar.lean) give ∫ Yd² ≤ (3/2)β². Haar facts round-tripped.", "st": "lemma Yd_sq (hN : 2 < N) (β) (plaq) (σ τ) (x y) (hxy : x ≠ y) :\n  ∫ g, Yd β plaq σ τ x y g ^ 2 ∂haarG (SU 3) ≤ 3 / 2 * β ^ 2\n-- uses: ∫ Re Tr(gD) = 0,  ∫ (Re Tr(gD))² = ‖D‖²/6,  ‖M′ − M‖² ≤ 9"}, {"id": "tilt", "lv": 2, "col": 0, "name": "TiltBound.tilt_bound", "loc": "LGT/MassGap/TiltBound.lean:270", "n": null, "idea": 1, "gloss": "Step 4: an exponentially tilted probability measure moves little: |P₁(B) − P₀(B)| ≤ ½√(e^K V). Round-tripped.", "st": "theorem tilt_bound (F Y : Ω → ℝ) (hF : Continuous F) (hY : Continuous Y)\n    (cY) (hYb : ∀ ω, |Y ω| ≤ cY) (K V) (hV : 0 < V)\n    (hFK : ∀ ω, F ω ≤ ∫ F ∂μ + K) (hFYK : ∀ ω, F ω + Y ω ≤ ∫ (F + Y) ∂μ + K)\n    (hY2 : ∫ ω, Y ω ^ 2 ∂μ ≤ V) (B) (hB : MeasurableSet B) :\n  |tiltP μ F Y B 1 - tiltP μ F Y B 0| ≤ Real.sqrt (Real.exp K * V) / 2"}, {"id": "nb19", "lv": 2, "col": 1, "name": "su3_4d_neighbors", "loc": "LGT/MassGap/SpecialUnitary.lean:180", "n": null, "idea": 2, "gloss": "In d = 4 a link has at most 19 neighbours (the count 6(d − 1) + 1), so α = 19 × idea 1’s bound.", "st": "lemma su3_4d_neighbors : ((maxNeighbors 4 : ℕ) : ℝ) = 19"}, {"id": "support", "lv": 2, "col": 1, "name": "linkGraphDist_support", "loc": "LGT/MassGap/StrongCoupling.lean:2299", "n": 676, "idea": 2, "gloss": "Influence is zero beyond one step in the shares-a-plaquette graph.", "st": "theorem linkGraphDist_support (…) (hInfluence : influence ≤ bound on shared plaquettes, else 0) :\n  ∀ u v, linkGraphDist d N u v > 1 →\n    influenceCoeff (ymGibbsSpec …) u v = 0"}, {"id": "cov", "lv": 2, "col": 1, "name": "covariance_bound_gibbs_multisite_general_nn_dist", "loc": "library: MarkovSemigroups/Dobrushin/CovarianceBoundMultisite.lean:1813", "n": null, "idea": 2, "gloss": "Dobrushin’s covariance bound (library, not part of lgt): the Neumann series of the influence matrix, summed to α^distance/(1 − α).", "st": "theorem covariance_bound_gibbs_multisite_general_nn_dist\n    (hD : DobrushinCondition γ) (hμ : IsGibbsMeasure γ μ)\n    (hBf : ∀ σ, |f σ| ≤ Bf) (hBg : ∀ σ, |g σ| ≤ Bg) (…) :\n  |∫ f g ∂μ − (∫ f ∂μ)(∫ g ∂μ)| ≤\n    2 * Bf * Bg * ∑ x ∈ N_f, ∑ y ∈ N_g, α ^ d y x / (1 − α)"}, {"id": "lower", "lv": 2, "col": 2, "name": "linkGraphDist_boundary_lower_bound", "loc": "LGT/Lattice/LatticeDistance.lean:502", "n": 421, "idea": 3, "gloss": "Boundary links of plaquettes at distance r are at least (r − 1)/2 steps apart.", "st": "lemma linkGraphDist_boundary_lower_bound (hd : 2 ≤ d) (hN : 2 < N)\n    (hx : x ∈ p.boundaryLinkFinset) (hy : y ∈ q.boundaryLinkFinset) :\n  (latticePlaquetteDist d N p q - 1) / 2 ≤ linkGraphDist d N x y"}];
+const IC=['var(--ink)','var(--car)','var(--pru)','light-dark(#2f7d32,#7cc47f)'];
+let lsel='main';
+function lmDraw(){
+  const W=1000,colX=[30,355,680],bw=290,bh=50;
+  const pos={};
+  pos.main={x:355,y:16};
+  LN.filter(n=>n.lv===1).forEach(n=>pos[n.id]={x:colX[n.col],y:120});
+  const cnt=[0,0,0];
+  LN.filter(n=>n.lv===2).forEach(n=>{pos[n.id]={x:colX[n.col]+20,y:226+cnt[n.col]*66};cnt[n.col]++;});
+  let o='';
+  const par=n=>n.lv===1?'main':LN.find(m=>m.lv===1&&m.col===n.col).id;
+  LN.forEach(n=>{if(n.lv===0)return;const p=pos[par(n)],c=pos[n.id];
+    if(n.lv===1)o+=`<path d="M${p.x+bw/2} ${p.y+bh} C ${p.x+bw/2} ${p.y+bh+30}, ${c.x+bw/2} ${c.y-30}, ${c.x+bw/2} ${c.y}" fill="none" stroke="var(--rule)" stroke-width="2"/>`;
+    else o+=`<path d="M${p.x+10} ${p.y+bh} L${p.x+10} ${c.y+bh/2} L${c.x} ${c.y+bh/2}" fill="none" stroke="var(--rule)" stroke-width="2"/>`;});
+  LN.forEach(n=>{const c=pos[n.id],w=n.lv===2?bw-20:bw,sel=n.id===lsel,col=IC[n.idea];
+    const sub=(n.loc.startsWith('new')?'new lemma':n.loc.startsWith('library')?'library':n.loc.split('/').pop())+(n.n?` · ${n.n.toLocaleString()} beneath`:'');
+    const fs=n.name.length>38?9.6:n.name.length>28?11.2:12.5;
+    o+=`<g class="lbox" tabindex="0" role="button" data-id="${n.id}" aria-label="${n.name}"><rect x="${c.x}" y="${c.y}" width="${w}" height="${bh}" rx="7" fill="${sel?'var(--pale)':'var(--bg)'}" stroke="${col}" stroke-width="${sel?3:1.6}" ${n.loc.startsWith('library')?'stroke-dasharray="6 4"':''}/>`+
+      (n.idea&&n.lv===1?`<circle cx="${c.x+16}" cy="${c.y+bh/2}" r="11" fill="${col}"/><text x="${c.x+16}" y="${c.y+bh/2+5}" text-anchor="middle" style="font:700 13px Literata,Georgia,serif;fill:var(--bg);stroke-width:0">${n.idea}</text>`:'')+
+      `<text x="${c.x+(n.lv===1?34:10)}" y="${c.y+21}" style="font:600 ${fs}px ui-monospace,Menlo,Consolas,monospace;stroke-width:0" fill="var(--ink)">${n.name}</text>`+
+      `<text x="${c.x+(n.lv===1?34:10)}" y="${c.y+39}" style="font:11.5px Literata,Georgia,serif;fill:var(--mute);stroke-width:0">${sub}</text></g>`;});
+  $('lmapsvg').innerHTML=o;
+  const n=LN.find(m=>m.id===lsel);
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const gh=n.loc.startsWith('LGT/')?'https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/'+n.loc.replace(/:(\d+)$/,'#L$1'):'';
+  $('lpanel').innerHTML=`<h3>${n.name}</h3><div class="loc">${esc(n.loc)}${n.n?` · ${n.n.toLocaleString()} declarations checked beneath it`:''}${gh?` · <a href="${gh}">open on GitHub ↓</a>`:''}</div><p style="margin:4px 0 8px">${n.gloss}</p><pre style="margin:0">${esc(n.st)}</pre>`;
+}
+$('lmapsvg').addEventListener('click',e=>{const g=e.target.closest('.lbox');if(g){lsel=g.dataset.id;lmDraw();}});
+$('lmapsvg').addEventListener('keydown',e=>{const g=e.target.closest('.lbox');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();lsel=g.dataset.id;lmDraw();const f=document.querySelector(`.lbox[data-id="${lsel}"]`);if(f)f.focus();}});
+lmDraw();
+const mbtns=[...document.querySelectorAll('.rsw button')];
+function setRm(v){document.body.dataset.rm=v;mbtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v));try{localStorage.setItem('mg-rm',v)}catch(e){};if(typeof rClose==='function')rClose();}
+mbtns.forEach(b=>b.addEventListener('click',()=>setRm(b.dataset.m)));
+try{const v=localStorage.getItem('mg-rm');if(v&&['off','key','all'].includes(v))setRm(v)}catch(e){}
+const btns=[...document.querySelectorAll('.sw:not(.rsw) button')];
+function setLv(v){document.body.dataset.lv=v;draw();drawWalk();btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('mg-lv',v)}catch(e){}}
+btns.forEach(b=>b.addEventListener('click',()=>setLv(b.dataset.v)));
+try{const v=localStorage.getItem('mg-lv');if(v&&['ev','ph','ln'].includes(v))setLv(v)}catch(e){}
+update();
+}
+</script>
+</body>
+</html>

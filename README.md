@@ -8,6 +8,13 @@ at <https://github.com/dsteele3141/Dynamic-Theory-GR-SM>.
 The Supplementary Materials of the paper give, for every result, the file and the check
 that confirms it (code index, section S10, tags L, S, M, T, G, N, Q, E).
 
+**Web pages** (`webpages/`, served at
+<https://dsteele3141.github.io/Dynamic-Theory-YM/webpages/>): the Supplementary Materials
+as a web page with an anchor on every section, paragraph heading and code tag, each tag
+linked to its file here; and an Explainer of the paper's section 8 (the mass gap), which
+ties each step to a paragraph of the paper above and to the Lean theorem below, at three
+reading levels.
+
 | Folder | Contents |
 |---|---|
 | `01_code/lean/bridge/` | Lake project `dtym_bridge` (Lean 4.32.0): DT's colour sector meets the hypotheses of the Lean-verified Yang--Mills construction [yang-mills-group/OpenAI-YM-20261028](https://github.com/yang-mills-group/OpenAI-YM-20261028) @ `3456e5e`, pinned as a Lake dependency. `Layer2/Lean`, `Layer3/Lean` hold the DT files shared byte for byte with Dynamic-Theory-GR-SM; `scripts/` the bridge's Sage checks. Apache-2.0 (see its `LICENSE`, `NOTICE`). |
@@ -18,6 +25,7 @@ that confirms it (code index, section S10, tags L, S, M, T, G, N, Q, E).
 | `02_results/` | output of every script; `lattice_raw/` the full measurement stream of every run, with checksums. |
 | `lean/lgt-su3/` | snapshot of an SU(n) port and general-action extension of [mrdouglasny/lgt](https://github.com/mrdouglasny/lgt) (Apache-2.0); see `FORK.md`. |
 | `lean/ym-gap/` | conditional continuum mass gap against the same pinned construction. |
+| `webpages/` | the Supplementary Materials and the Explainer as web pages (generated; text CC BY 4.0). |
 
 ## Reproduce
 
@@ -31,7 +39,8 @@ standard axioms (`propext`, `Classical.choice`, `Quot.sound`); no `sorry`.
 ## Licence
 
 MIT (see `LICENSE`) for the author's own code and data, except `01_code/lean/bridge/` and
-`lean/lgt-su3/`, which are Apache-2.0 as stated in their own `LICENSE`/`NOTICE` files.
+`lean/lgt-su3/`, which are Apache-2.0 as stated in their own `LICENSE`/`NOTICE` files,
+and the text of `webpages/`, which is CC BY 4.0.
 
 ## AI use
 

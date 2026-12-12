@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supplementary Materials: The Standard Model sector of Dynamic Theory beyond tree level</title>
+<style>
+:root{--ink:#1d1d1b;--mute:#5d5a53;--rule:#d9d4c7;--pale:#f6f3ec;--acc:#8a3b12;--link:#1f4e8c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fffdf8;font:17px/1.6 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
+main{max-width:46rem;margin:0 auto;padding:1rem 1.2rem 4rem}
+a{color:var(--link)}
+.bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid var(--rule);background:var(--pale);font:14px/1.4 system-ui,sans-serif}
+.bridge a{display:block;padding:.6rem .9rem;text-decoration:none;color:var(--ink);border-right:1px solid var(--rule)}
+.bridge a:last-child{border-right:0}
+.bridge a.here{background:#fff}
+.bridge b{display:block;color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+@media (max-width:640px){.bridge{grid-template-columns:1fr}.bridge a{border-right:0;border-bottom:1px solid var(--rule)}}
+h1.title{font-size:1.9rem;line-height:1.2;margin:1.5rem 0 .3rem}
+.sub{color:var(--mute);margin:0 0 1.5rem}
+section.level1>h1{font-size:1.45rem;margin:2.4rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1rem}
+section.level2>h2{font-size:1.15rem;margin:1.6rem 0 .4rem}
+a.hn{color:var(--acc);text-decoration:none;font-weight:700}
+p.rh{position:relative}
+a.pl{position:absolute;left:-1.1em;color:var(--rule);text-decoration:none;opacity:0}
+p.rh:hover a.pl,p.rh:target a.pl{opacity:1}
+:target{scroll-margin-top:1rem}
+p:target,tr:target{background:#fff3c4;outline:4px solid #fff3c4}
+a.tag{font:600 .8em system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.note{background:var(--pale);border-left:3px solid var(--acc);padding:.5rem .8rem;font-size:.95em}
+code{font-size:.86em;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.86em;margin:1rem 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--rule);padding:.3rem .5rem;vertical-align:top;text-align:left}
+caption{caption-side:top;text-align:left;font-size:.95em;padding-bottom:.4rem;color:var(--mute)}
+figure{margin:1.5rem 0}figure img{max-width:100%;height:auto}
+figcaption{font-size:.9em;color:var(--mute)}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}
+#refs{font-size:.9em}
+footer{color:var(--mute);font-size:.85em;border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem}
+</style>
+<script>window.MathJax={tex:{tags:"none"},svg:{fontCache:"global"},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();})}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="bridge" aria-label="Paper, supplement, explainer and code"><a href="https://www.preprints.org/manuscript/202612.0774/v1"><b>Paper ↑</b>Preprints.org v1 (manuscript)</a><a href="explainer.html"><b>Explainer</b>§8 as checked chunks, paper to code</a><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129"><b>Code ↓</b>GitHub, commit 1ec8129</a></nav>
+<main>
+<h1 class="title">The Standard Model sector of Dynamic Theory beyond tree level</h1>
+<p class="sub">Supplementary Materials · Douglas Steele · web version with anchors; section, table and equation numbers are those of the <a href="https://doi.org/10.20944/preprints202612.0774.v1">PDF</a></p><nav aria-label="Contents"><ol style="list-style:none;padding:0"><li><a href="#sec:purpose">S1</a> Purpose and reproduction</li><li><a href="#sec:conv">S2</a> Conventions</li><li><a href="#sec:bridge">S3</a> The identifications in Lean</li><li><a href="#sec:partners">S4</a> The mass axis</li><li><a href="#sec:trunc">S5</a> The truncation ansatz</li><li><a href="#sec:gap">S6</a> Lattice clustering at strong coupling</li><li><a href="#sec:quarks">S7</a> Quarks</li><li><a href="#sec:ew">S8</a> The electroweak sector</li><li><a href="#sec:tools">S9</a> Verification tooling</li><li><a href="#sec:index">S10</a> Code index</li></ol></nav>
+
+<section id="sec:purpose" class="level1">
+<h1><a class="hn" href="#sec:purpose">S1</a> Purpose and reproduction</h1>
+<p>These materials index every result of the paper to the check that confirms it: a Lean theorem (standard axioms only, no <code>sorry</code>) or an assertion-hardened SageMath script, which stops at the first failed assertion. Tags such as  <a class="tag" href="#tag-L1">[L1]</a> point to the code index, section <a href="#sec:index" class="xref">S10</a>. A Lean check certifies a statement about the formal objects; it does not certify that the definitions mean what their names suggest; the construction <span class="citation" data-cites="ymgroup2026">(<a href="#ref-ymgroup2026" role="doc-biblioref">Yang–Mills Group 2026a</a>)</span> is under review. Sage assertions marked numerical hold to the stated tolerance and are checks, not proofs.</p>
+<p id="s1-code" class="rh"><a class="pl" href="#s1-code" aria-label="Link to this paragraph">¶</a><strong>Code.</strong> The repository <a href="https://github.com/dsteele3141/Dynamic-Theory-YM" class="uri">https://github.com/dsteele3141/Dynamic-Theory-YM</a>, commit <code>1ec8129</code>. The bridge is the Lake project <code>01_code/lean/bridge/</code>; the DT Lean files it uses are in its <code>Layer2/Lean/</code> and <code>Layer3/Lean/</code>, its Sage checks in its <code>scripts/</code>; the other Sage scripts are in <code>01_code/sage/</code>, the lattice programs in <code>01_code/lattice/</code>, and the SU(3) port of the lattice library in <code>lean/lgt-su3/</code>, a snapshot of branch <code>su3-port</code> of a fork of <code>lgt</code> <span class="citation" data-cites="douglas2026lgt">(<a href="#ref-douglas2026lgt" role="doc-biblioref">Douglas 2026</a>)</span> at commit <code>296561f</code>, whose <code>FORK.md</code> lists the fork’s commits. The conditional continuum gap is in <code>lean/ym-gap</code>, against the same pinned construction; the quark-loop running is in <code>Quarks.lean</code> of the bridge, and the hopping term in <code>01_code/lattice/hopping_shift.py</code>. Script outputs are in <code>02_results/</code>.</p>
+<p id="s1-lattice-data" class="rh"><a class="pl" href="#s1-lattice-data" aria-label="Link to this paragraph">¶</a><strong>Lattice data.</strong> The simulation code is in <code>01_code/lattice</code>, and its analysed output, for the glueball runs and the blocked actions, with seeds, thermalisation and autocorrelation records, in <code>02_results</code>: raw run output with seeds in each file header, and run logs, in <code>02_results/lattice_raw</code>; blocked couplings and Dobrushin constants in <code>02_results/mcrg_results.csv</code>. What is retained is the full measurement stream of every run (per-bin correlators and per-measurement loop averages), with checksums; the gauge configurations are not retained, and every lattice number in the paper is computed from the streams. One command, <code>01_code/lattice/reproduce.sh</code>, verifies the checksums, regenerates the tables and figures from the streams and compares them with the stored results, records the compiler and library versions, and can rerun every simulation from the recorded seeds.</p>
+<p id="s1-toolchains" class="rh"><a class="pl" href="#s1-toolchains" aria-label="Link to this paragraph">¶</a><strong>Toolchains.</strong> The construction <span class="citation" data-cites="ymgroup2026">(<a href="#ref-ymgroup2026" role="doc-biblioref">Yang–Mills Group 2026a</a>)</span>, commit <code>3456e5e75cf8d4cd558955a5c7638fba2d68f464</code>, builds with Lean 4.32.0 and its pinned Mathlib (commit <code>81a5d25</code>). DT builds with Lean 4 <span class="citation" data-cites="lean4">(<a href="#ref-lean4" role="doc-biblioref">Moura and Ullrich 2021</a>)</span> v4.34.1, Mathlib <span class="citation" data-cites="mathlib2020">(<a href="#ref-mathlib2020" role="doc-biblioref">The mathlib Community 2020</a>)</span> v4.34.1 (commit <code>d13f23b</code>) and Physlib (formerly HepLean) <span class="citation" data-cites="heplean2025">(<a href="#ref-heplean2025" role="doc-biblioref">Tooby-Smith 2025</a>)</span>, commit <code>53dfa9d</code>. The bridge builds with the construction’s toolchain. Four DT files that use Mathlib only (<code>T2_1_Minkowski5D</code>, <code>T_Q14_ColourCommutant</code>, <code>T_Q15_ColourNormalisation</code>, <code>T_Q16_GaugeRestriction</code>) are shared byte for byte and build under both; <code>scripts/check_shared.sh</code> fails if they differ. Sage scripts ran under SageMath 10.9.</p>
+<div id="tab:checks">
+<table>
+<caption><b>Table S1.</b> Checks of the pinned construction, DT and the bridge (24-core workstation, 11 November 2026).</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Construction: build of its reference and construction modules</td>
+<td style="text-align: left;">exit 0 (1 h 39 min, 13.5 GB)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Construction: <code>VerifyJoint.lean</code></td>
+<td style="text-align: left;">statement matches; 17 endpoints standard axioms; kernel replay of 100 168 project and 14 364 external declarations passes</td>
+</tr>
+<tr>
+<td style="text-align: left;">DT: <code>lake build</code>, <code>AxiomCheck.lean</code></td>
+<td style="text-align: left;">exit 0; all <code>DTWilliams</code> declarations standard axioms, 0 <code>sorry</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">DT: <code>verification/VerifyDT.lean</code></td>
+<td style="text-align: left;">every theorem replayed by the kernel; 26 headline statements match frozen copies; no theorem whose conclusion is one of its hypotheses</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bridge: <code>lake build</code> with <code>AxiomAudit</code></td>
+<td style="text-align: left;">exit 0; 397 declarations (242 <code>DTYM</code>, 155 <code>DTWilliams</code>) standard axioms; a planted <code>sorry</code> fails the build</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shared files</td>
+<td style="text-align: left;">files byte-identical</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sage scripts of section <a href="#sec:index" class="xref">S10</a></td>
+<td style="text-align: left;">all assertions pass</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lgt</code> fork: <code>lake build</code>, <code>AxiomCheckSU.lean</code> (13 November)</td>
+<td style="text-align: left;">exit 0; 17 theorems standard axioms</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p id="s1-the-constructions-definitions-against-the-textbook-axioms" class="rh"><a class="pl" href="#s1-the-constructions-definitions-against-the-textbook-axioms" aria-label="Link to this paragraph">¶</a><strong>The construction’s definitions against the textbook axioms.</strong> A kernel replay certifies the construction’s theorems about its own definitions. Table <a href="#tab:axioms" class="xref">S2</a> compares those definitions, as stated in its public files <code>PublicTheory.lean</code>, <code>PublicWilson.lean</code> and <code>ChallengeSpec.lean</code> at the pinned commit, with the Wightman axioms <span class="citation" data-cites="streater2000">(<a href="#ref-streater2000" role="doc-biblioref">Streater and Wightman 2001</a>)</span> and the Osterwalder–Schrader axioms <span class="citation" data-cites="osterwalder1973">(<a href="#ref-osterwalder1973" role="doc-biblioref">Konrad Osterwalder and Schrader 1973</a>)</span>. On the Minkowski side they are the textbook axioms W0–W3, stated in full, with the differences listed. The Euclidean side is different in kind: the interface does not state the Osterwalder–Schrader axioms and invoke the reconstruction theorem, but states the outcome of reconstruction directly, as an analytic continuation linking the Euclidean correlations of one phase to the Wightman functions. Reflection positivity and Euclidean covariance are therefore internal to the construction’s proof, not part of what it exports. The group’s assessment <span class="citation" data-cites="ymgroup2026assess">(<a href="#ref-ymgroup2026assess" role="doc-biblioref">Yang–Mills Group 2026b</a>)</span> reports that each phase satisfies the Osterwalder–Schrader axioms inside the proof, and checks one field, the centred trace of the stress tensor, against an independently formulated Lean statement of those axioms <span class="citation" data-cites="douglas2026os">(<a href="#ref-douglas2026os" role="doc-biblioref">Douglas, Mei, and Yin 2026</a>)</span>, on test functions that vanish to all orders where points coincide. Neither list contains a mass gap. The comparison is ours and is not machine-checked; on stating these axioms in Lean, see <span class="citation" data-cites="douglas2026qft">(<a href="#ref-douglas2026qft" role="doc-biblioref">Douglas et al. 2026</a>)</span>.</p>
+<div id="tab:axioms">
+<table>
+<caption><b>Table S2.</b> The construction’s definitions (Lean names) against the textbook axioms.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Textbook axiom</th>
+<th style="text-align: left;">Construction</th>
+<th style="text-align: left;">Comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Hilbert space, unitary Poincaré representation</td>
+<td style="text-align: left;"><code>TranslationAction</code>, <code>PoincareAction</code>: unitary, strongly continuous, coordinates homeomorphic to <span class="math inline">\(\mathcal L^\uparrow_+\times\mathbb R^4\)</span>, <code>translationCompatibility</code></td>
+<td style="text-align: left;">Same, for the proper orthochronous group itself rather than its cover <span class="math inline">\(\mathrm{SL}(2,\mathbb C)\)</span>: integer spin only, which is all gauge-invariant observables need</td>
+</tr>
+<tr>
+<td style="text-align: left;">Spectrum condition (W0)</td>
+<td style="text-align: left;"><code>W0.spectralRepresentation</code>, <code>positiveEnergy</code>: projection-valued energy–momentum measure vanishing off the closed forward cone</td>
+<td style="text-align: left;">Same; momentum is paired with translations by the Euclidean dot product of <span class="math inline">\(\mathbb R^4\)</span>, which reverses spatial momentum and leaves the cone invariant</td>
+</tr>
+<tr>
+<td style="text-align: left;">Unique invariant vacuum (W0)</td>
+<td style="text-align: left;"><code>W0.uniqueVacuum</code>, <code>W2.vacuumInvariant</code>, <code>normalizedVacuum</code></td>
+<td style="text-align: left;">Same</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tempered fields on a dense invariant domain, cyclic vacuum (W1)</td>
+<td style="text-align: left;"><code>DomainAxioms</code>: dense domain equal to the span of the polynomial vectors; <span class="math inline">\(f\mapsto\phi(f)\psi\)</span> continuous from Schwartz space into <span class="math inline">\(\mathcal H\)</span></td>
+<td style="text-align: left;">Same; continuity in the norm of <span class="math inline">\(\mathcal H\)</span> is stronger than the usual weak form</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hermiticity (W1)</td>
+<td style="text-align: left;"><code>AdjointAxiom</code>: <span class="math inline">\(\langle\phi_\ell(f)\psi,\chi\rangle=\langle\psi,\phi_{\ell^*}(\bar
+f)\chi\rangle\)</span></td>
+<td style="text-align: left;">Same, with a conjugate-linear involution of the labels</td>
+</tr>
+<tr>
+<td style="text-align: left;">Covariance (W2)</td>
+<td style="text-align: left;"><code>W2.fieldCovariance</code>, <code>domainInvariant</code>: <span class="math inline">\(U(g)\phi_\ell(f)U(g)^{-1}=
+\phi_{g\ell}(f\circ g^{-1})\)</span></td>
+<td style="text-align: left;">Same; the action on labels is any linear group action, not required to be a finite-dimensional representation (the labels are a union of finite-dimensional spaces <code>Field d</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Locality (W3)</td>
+<td style="text-align: left;"><code>LocalCommutativity</code>: commutators vanish for spacelike separated supports</td>
+<td style="text-align: left;">Same (bosonic fields)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Non-triviality (not an axiom)</td>
+<td style="text-align: left;"><code>Faithful</code>, <code>acts</code>, <code>TraceTest</code>: the trace two-point function has the asymptotically free short-distance limit and is no finite sum of free-field Wick terms</td>
+<td style="text-align: left;">Beyond the axioms: excludes a free theory in that channel</td>
+</tr>
+<tr>
+<td style="text-align: left;">Continuum limit (not an axiom)</td>
+<td style="text-align: left;"><code>Converges</code>: lattice moments smeared with tests at separated points converge at each fixed volume, then along a subsequence of volumes</td>
+<td style="text-align: left;">Subsequential, as stated in the paper</td>
+</tr>
+<tr>
+<td style="text-align: left;">OS0, regularity</td>
+<td style="text-align: left;"><code>smooth</code>: correlations are <span class="math inline">\(C^\infty\)</span> functions at non-coincident points</td>
+<td style="text-align: left;">Weaker in form: no distributional extension or growth bound is exported; the OPE (<code>OperatorProductExpansion</code>) bounds the short-distance behaviour</td>
+</tr>
+<tr>
+<td style="text-align: left;">OS1, Euclidean covariance</td>
+<td style="text-align: left;">not exported</td>
+<td style="text-align: left;">Lost on the lattice; covariance is exported on the Minkowski side instead</td>
+</tr>
+<tr>
+<td style="text-align: left;">OS2, reflection positivity</td>
+<td style="text-align: left;">not exported</td>
+<td style="text-align: left;">Internal to the proof; its consequence, the Hilbert space, is exported</td>
+</tr>
+<tr>
+<td style="text-align: left;">OS3, symmetry</td>
+<td style="text-align: left;"><code>permutation</code></td>
+<td style="text-align: left;">Same</td>
+</tr>
+<tr>
+<td style="text-align: left;">OS4, clustering</td>
+<td style="text-align: left;"><code>mixture</code>, <code>fullSupport</code>: the infinite-volume correlation is an average over a compact space of phases; the reconstructed theory is that of one selected phase</td>
+<td style="text-align: left;">Replaced by a phase decomposition with a unique vacuum per reconstructed theory</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reconstruction theorem</td>
+<td style="text-align: left;"><code>analytic</code>, <code>root</code>, <code>boundary</code>: continuation in complex times on the ordered tube, equal to the selected phase’s correlations at imaginary times, with the Wightman functions as boundary values</td>
+<td style="text-align: left;">The conclusion of the theorem, stated directly rather than derived from OS0–OS4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p id="s1-every-result-and-its-basis" class="rh"><a class="pl" href="#s1-every-result-and-its-basis" aria-label="Link to this paragraph">¶</a><strong>Every result and its basis.</strong> Table <a href="#tab:allresults" class="xref">S3</a> lists every result of the paper with the main-text section that states it; the code index, section <a href="#sec:index" class="xref">S10</a>, gives the check for each.</p>
+<div id="tab:allresults">
+<table>
+<caption><b>Table S3.</b> Every result and its basis. Results and their basis. Pa: proved in Lean, a statement of algebra, group theory or finite-dimensional analysis; Pi: proved in Lean through the imported construction <span class="citation" data-cites="ymgroup2026">(<a href="#ref-ymgroup2026" role="doc-biblioref">Yang–Mills Group 2026a</a>)</span>; Ph: proved in Lean under an explicit hypothesis that is not proved here; C: computed and asserted in SageMath (symbolic, or numerical to stated tolerance); N: lattice Monte Carlo; I: rests on an identification; A: rests on an adopted input shared with the Standard Model; U: rests on the universal native mass; T: rests on the truncation ansatz. All Lean results use standard axioms only.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Result</th>
+<th style="text-align: center;">Main text</th>
+<th style="text-align: left;">Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Colour symmetry of <span class="math inline">\(N\)</span> blocks is <span class="math inline">\(U(N)\)</span>; SU(3) with unit determinant</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Pa; A</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edge metric and Lorentz group are the construction’s</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Pa; I</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(F_{\mu4}=0\)</span> at the edge; massless gluons, no octet scalar</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Pa; A</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\beta=6/g^2\)</span></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Pa, C; A</td>
+</tr>
+<tr>
+<td style="text-align: left;">Existence of the constructed colour sector</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Pi; A</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(g^2\ln(1/a)\to8\pi^2/11\)</span></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Pi</td>
+</tr>
+<tr>
+<td style="text-align: left;">Trace anomaly coefficient; comparison field <span class="math inline">\(=\tfrac14F^aF^a\)</span></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Pi</td>
+</tr>
+<tr>
+<td style="text-align: left;">Partners: <span class="math inline">\(L\)</span>-enhanced sum, no AF, one-loop bound <span class="math inline">\(g\to0\)</span></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">C</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(u^4=0\)</span> cannot remove partners from states</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">C; U</td>
+</tr>
+<tr>
+<td style="text-align: left;">Measured <span class="math inline">\(\alpha_s(Q)\)</span>: <span class="math inline">\(M&gt;0.89\)</span> TeV (<span class="math inline">\(LM=1\)</span>), <span class="math inline">\(\propto\sqrt{LM}\)</span></td>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">C</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kernel projection <span class="math inline">\(\mathcal{M}\psi=0\)</span>; listed tree-level vertices preserve it</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">C; U; T</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mirror field: CP<span class="math inline">\(_4\)</span> image; one-loop cancellation on <span class="math inline">\(y\)</span>-independent background</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">C; T</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quark index <span class="math inline">\(T_F/C_A=1/6\)</span>; <span class="math inline">\(\beta_0=11-\tfrac23n_f\)</span>; AF iff <span class="math inline">\(n_f\le16\)</span></td>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Pa</td>
+</tr>
+<tr>
+<td style="text-align: left;">DT’s quarks: <span class="math inline">\(\beta_0=7\)</span>; first partner level breaks AF</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Pa; T</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mirror form has the structure of the domain-wall fermion</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">I; T</td>
+</tr>
+<tr>
+<td style="text-align: left;">Heavy quarks at order <span class="math inline">\(\kappa^4\)</span>: <span class="math inline">\(\beta\to\beta+48n_f\kappa^4\)</span></td>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Pa, C</td>
+</tr>
+<tr>
+<td style="text-align: left;">Weak SU(2): running; DT’s <span class="math inline">\(\beta_0=19/6\)</span>; partner level breaks AF</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Pi, Pa; T</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hypercharge never AF; <span class="math inline">\(b_Y=41/6\)</span></td>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Pa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anomalies fix <span class="math inline">\(Y_Q=1/(2N_c)\)</span>, <span class="math inline">\(Q_u=\tfrac12+\tfrac1{2N_c}\)</span>; Witten: <span class="math inline">\(N_c\)</span> odd</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Pa; A</td>
+</tr>
+<tr>
+<td style="text-align: left;">Yukawa diagonal in partner level; no <span class="math inline">\(hgg\)</span>, <span class="math inline">\(h\gamma\gamma\)</span> shift</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">C; U</td>
+</tr>
+<tr>
+<td style="text-align: left;">Partners: Higgs-sector coupling reaches <span class="math inline">\(4\pi\)</span> near <span class="math inline">\(M\)</span>; <span class="math inline">\(T\propto L/2M\)</span></td>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">C</td>
+</tr>
+<tr>
+<td style="text-align: left;">Truncated: SM one-loop running of <span class="math inline">\(y_t\)</span>, <span class="math inline">\(\lambda\)</span> from DT’s charges</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">C; A, T</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dimension <span class="math inline">\(\le4\)</span>: only the SM’s contents; no fermion mass</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Pa; A</td>
+</tr>
+<tr>
+<td style="text-align: left;">Renormalisable Lagrangian: 19 parameters and a vacuum energy</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">C; A</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fixed-length Higgs hopping (unitary gauge) keeps the window</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Pa</td>
+</tr>
+<tr>
+<td style="text-align: left;">SU(3) plaquette clustering at strong bare coupling, <span class="math inline">\(g^2&gt;38\)</span></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Pa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Continuum mass gap <span class="math inline">\(\ge m\)</span> from uniform lattice clustering H</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Ph, Pi</td>
+</tr>
+<tr>
+<td style="text-align: left;">Glueball scaling consistent with published continuum value</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">N</td>
+</tr>
+<tr>
+<td style="text-align: left;">Blocked actions near the window (exploratory)</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">N</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p id="s1-what-each-result-assumes" class="rh"><a class="pl" href="#s1-what-each-result-assumes" aria-label="Link to this paragraph">¶</a><strong>What each result assumes.</strong></p>
+<p>A kernel check certifies a proposition about formal objects. Whether that proposition says what its name suggests depends on its definitions and hypotheses, which we list here for the headline results, with the codes of the main text’s Table 1.</p>
+<ul>
+<li><p><em>Existence, running and trace anomaly</em> (Pi). That the construction’s definitions of the Wilson limit, the reconstructed Wightman theory, the operator product expansion and non-freeness are the standard ones, and that its theorem is correct as stated. The identifications add: unit determinant, <span class="math inline">\(N=3\)</span>, the gauging of the symmetry and the Yang–Mills dynamics (adopted); the edge metric as DT’s stability form (identification); and the classical continuum step of the plaquette (checked numerically).</p></li>
+<li><p><em>Partner continuum.</em> One-loop perturbation theory for the subtracted running between physical momenta, with the interval of main-text section 4 taken long; the gauge field and metric independent of <span class="math inline">\(y\)</span>; DT’s matter action with the weight as written, treated by the unitary rescaling; a spectral cutoff on the tower, not a local five-dimensional regulator; a positive tree coefficient <span class="math inline">\(T(\Lambda)\)</span>, with no counterterm or ultraviolet matching term tuned against the partner term; the light quarks’ own running omitted.</p></li>
+<li><p><em>Truncation ansatz.</em> An imposed kernel projection, not derived from a canonical analysis; one universal native mass <span class="math inline">\(M\)</span>; preservation checked for the listed tree-level vertices only, with quantum stability open; the measure weight left as a small explicit violation; the path-integral measure adopted, and checked on finitely many modes. The mirror form is not part of DT.</p></li>
+<li><p><em>Strong-coupling clustering</em> (Pa). Wilson action on a finite periodic lattice; the conclusion is clustering of plaquette observables, not a spectral gap.</p></li>
+<li><p><em>Conditional continuum gap</em> (Ph, Pi). Hypothesis H, which is open and carries the hard part of the problem, and the construction as above.</p></li>
+<li><p><em>Quarks and electroweak sector.</em> Pure-gauge constructions only; DT’s representation content and lepton hypercharges (adopted); for heavy quarks, the truncation at order <span class="math inline">\(\kappa^4\)</span> and degenerate flavours; for the Higgs, fixed length.</p></li>
+</ul>
+</section>
+<section id="sec:conv" class="level1">
+<h1><a class="hn" href="#sec:conv">S2</a> Conventions</h1>
+<p>The construction uses an anti-Hermitian connection <span class="math inline">\(\mathcal A\)</span>, <span class="math inline">\(D=d+\mathcal A\)</span>, curvature <span class="math inline">\(\mathfrak F_{ij}=\partial_i\mathcal A_j-\partial_j\mathcal A_i+[\mathcal
+A_i,\mathcal A_j]\)</span>, and coordinates with time last. DT uses the physics convention <span class="math inline">\(D=\partial-igA\)</span>, <span class="math inline">\(A=A^aT_a\)</span>, <span class="math inline">\(T_a=\lambda_a/2\)</span>, <span class="math inline">\(\operatorname{tr}T_aT_b=\delta_{ab}/2\)</span>, and coordinates with time first and the mass coordinate <span class="math inline">\(y=x^4\)</span> last. The conversion <span class="math inline">\(\mathcal A=-igA\)</span> gives <span class="math inline">\(\mathfrak F=-igF\)</span> and <span class="math inline">\(-\tfrac14F^aF^a=(1/2g^2)\operatorname{tr}\mathfrak F^2\)</span>  <a class="tag" href="#tag-L3">[L3]</a>. The coordinate map is the cyclic permutation <code>finRotate 4</code>. Units <span class="math inline">\(c=\hbar=1\)</span>; <span class="math inline">\(\hbar\)</span> is absorbed in <span class="math inline">\(\beta\)</span>. The Wilson action is <span class="math inline">\(S_W=\sum_{x,\mu&lt;\nu}(1-\operatorname{Re}\operatorname{tr}U_p/N)\)</span> with weight <span class="math inline">\(e^{-\beta S_W}\)</span>.</p>
+</section>
+<section id="sec:bridge" class="level1">
+<h1><a class="hn" href="#sec:bridge">S3</a> The identifications in Lean</h1>
+<p id="s3-su-3-in-the-construction" class="rh"><a class="pl" href="#s3-su-3-in-the-construction" aria-label="Link to this paragraph">¶</a><strong>SU(3) in the construction</strong>  <a class="tag" href="#tag-L1">[L1]</a>. SU(3) is a simple gauge group in the construction’s interface (<code>DTYM.SU3.simple</code>), so its theorems apply (<code>su3Theory</code>, <code>su3Constructed</code>); <span class="math inline">\(\dim\mathfrak{su}(3)=8\)</span> (<code>su3_finrank</code>).</p>
+<p id="s3-colour-group" class="rh"><a class="pl" href="#s3-colour-group" aria-label="Link to this paragraph">¶</a><strong>Colour group</strong>  <a class="tag" href="#tag-L2">[L2]</a>. The maps commuting with DT’s Clifford algebra on a three-block field are <span class="math inline">\(\mathbb 1_4\otimes U(3)\)</span> (<code>DTWilliams.Colour.commutant</code>, <code>unitary_iff</code>); for <span class="math inline">\(n\)</span> blocks, for every <span class="math inline">\(n\)</span>, <span class="math inline">\(\mathbb 1_4\otimes U(n)\)</span> (<code>symmetry_group_N</code>). With unit colour determinant the group is exactly the construction’s SU(3) (<code>DTYM.dt_colour_symmetry_eq_SUthree</code>); the central U(1) is excluded (<code>centralU1_excluded</code>). A real-linear map that commutes with the five <span class="math inline">\(i\gamma_j\)</span> is complex-linear (<code>real_commutant_complex_linear</code>); commuting with the <span class="math inline">\(\gamma_j\)</span> alone is not enough, as the antilinear map <span class="math inline">\(\psi\mapsto\gamma^0\gamma^1
+\gamma^3\bar\psi\)</span> shows (<code>gamma_only_insufficient</code>).</p>
+<p id="s3-normalisation" class="rh"><a class="pl" href="#s3-normalisation" aria-label="Link to this paragraph">¶</a><strong>Normalisation</strong>  <a class="tag" href="#tag-L3">[L3]</a>. Generator normalisation, the convention conversion and the action density (<code>trace_T_mul_T</code>, <code>curvature_toAntiHermitian</code>, <code>action_density</code>).</p>
+<p id="s3-gauge-field-at-the-edge" class="rh"><a class="pl" href="#s3-gauge-field-at-the-edge" aria-label="Link to this paragraph">¶</a><strong>Gauge field at the edge</strong>  <a class="tag" href="#tag-L4">[L4]</a>. <code>edge_curvature_ND</code>: for any connection with Dirichlet <span class="math inline">\(A_y\)</span> and Neumann <span class="math inline">\(A_\mu\)</span> at <span class="math inline">\(y=0\)</span>, <span class="math inline">\(F_{\mu y}=0\)</span> on the edge. <code>edge_term_vanishes</code>: the edge term of the variation vanishes for both pairings. <code>gauge_preserves_dirichlet_iff</code>: a gauge transformation keeps <span class="math inline">\(A_y=0\)</span> on the edge iff <span class="math inline">\(\partial_yg=0\)</span> there. <code>zero_mode_neumann</code>, <code>zero_mode_dirichlet_bounded</code>: Neumann gives a constant massless mode, Dirichlet with boundedness on the half-line gives none. With the field independent of <span class="math inline">\(y\)</span>: <code>pullback_y</code>, <code>curvature_pullback_y</code>, <code>covD_y</code>, <code>covD_gauge_covariant</code>, <code>noflux_preserved</code>, <code>profile_normalised</code>, <code>coupling_universal</code>.</p>
+<p id="s3-metric-and-lorentz-group" class="rh"><a class="pl" href="#s3-metric-and-lorentz-group" aria-label="Link to this paragraph">¶</a><strong>Metric and Lorentz group</strong>  <a class="tag" href="#tag-L5">[L5]</a>. <code>minkowskiSquare_toYM</code>, <code>forwardCone_toYM</code>, <code>euclidean_toYM</code>; <code>naive_map_wrong</code> shows the identification without reordering fails. <code>lorentz_transport</code>: a linear map of DT’s coordinates has unit determinant and preserves DT’s form and forward cone iff its conjugate by the coordinate map is in the construction’s proper orthochronous Lorentz group.</p>
+<p id="s3-wilson-coupling" class="rh"><a class="pl" href="#s3-wilson-coupling" aria-label="Link to this paragraph">¶</a><strong>Wilson coupling</strong>  <a class="tag" href="#tag-L6">[L6]</a>. <code>plaquette_term</code>: <span class="math inline">\(1-\operatorname{Re}\operatorname{tr}e^X/N=-\operatorname{tr}X^2/(2N)+R\)</span>, <span class="math inline">\(|R|\leq(\operatorname{tr}X^2)^2/(24N)\)</span> for anti-Hermitian <span class="math inline">\(X\)</span>. <code>wilson_beta_matching</code>, <code>beta_unique</code>, <code>su3_beta</code>: the Wilson weight equals DT’s density up to <span class="math inline">\(O(a^8)\)</span> iff <span class="math inline">\(\beta=2N/g^2\)</span>, i.e. <span class="math inline">\(6/g^2\)</span>. <code>actionDensity_admissible</code>: DT’s action density on the lattice is continuous, gauge invariant and local. The classical continuum step <span class="math inline">\(U_p=\exp(a^2\mathfrak
+F_{\mu\nu}+O(a^3))\)</span> is not proved in Lean;  <a class="tag" href="#tag-S3">[S3]</a> checks it numerically for a random smooth SU(3) connection (relative error of <span class="math inline">\(\log U_p\)</span> falls as <span class="math inline">\(a\)</span>, of the Wilson term as <span class="math inline">\(a^2\)</span>).</p>
+<p id="s3-endpoint" class="rh"><a class="pl" href="#s3-endpoint" aria-label="Link to this paragraph">¶</a><strong>Endpoint</strong>  <a class="tag" href="#tag-L7">[L7]</a>. <code>DTYM.Existence.dt_pure_colour_sector</code>: from one construction witness, the colour group, the edge metric, the running of the coupling, and for every volume sequence one reconstructed Wightman theory with the operator product expansion, the contact extension and the short-distance trace limit <span class="math inline">\(24/\pi^4\)</span>. The construction’s certificate is retained, building on its <code>constructed</code> rather than its weaker public existence statement.</p>
+<p id="s3-running-and-trace-anomaly" class="rh"><a class="pl" href="#s3-running-and-trace-anomaly" aria-label="Link to this paragraph">¶</a><strong>Running and trace anomaly</strong>  <a class="tag" href="#tag-L8">[L8]</a>. <code>su3_casimir</code>: <span class="math inline">\(C_A=18\)</span> in the construction’s normalisation (<span class="math inline">\(=2N^2\)</span>). <code>su3_slope</code>: slope <span class="math inline">\(2b_0=33/(4\pi^2)\)</span>. <code>dt_su3_one_loop</code>: <span class="math inline">\(g^2\ln(1/a)\to8\pi^2/11\)</span>. <code>beta_normalisation_unique</code>: <span class="math inline">\(g^2=k/\beta\)</span> with that running forces <span class="math inline">\(k=6\)</span>. <code>square4_su3</code>: the construction’s comparison field for SU(3) is <span class="math inline">\(\tfrac14\sum_aF^aF^a\)</span>. <code>dt_free_density_correlator</code>: its free two-point function is <span class="math inline">\(24/(\pi^4|x-y|^8)\)</span>;  <a class="tag" href="#tag-S2">[S2]</a> confirms the Wick contraction independently, <span class="math inline">\(\langle F^aF^a(x)F^bF^b(0)\rangle=48\dim/(\pi^4x^8)\)</span>. <code>su3_d2</code>, <code>su3_four_d2</code>: <span class="math inline">\(d_2=-33/(16\pi^2)\)</span>, <span class="math inline">\(4d_2=-2b_0\)</span>.</p>
+<p id="s3-free-photon" class="rh"><a class="pl" href="#s3-free-photon" aria-label="Link to this paragraph">¶</a><strong>Free photon</strong>  <a class="tag" href="#tag-L9">[L9]</a>. <code>Uone</code>, <code>Uone_lieDim</code> (one photon), <code>dt_free_photon_hierarchy</code> (reflection-positive Euclidean free U(1) theory), <code>dt_free_photon_correlator</code> (<span class="math inline">\(3/(\pi^4|x-y|^8)\)</span>). Euclidean level only.</p>
+</section>
+<section id="sec:partners" class="level1">
+<h1><a class="hn" href="#sec:partners">S4</a> The mass axis</h1>
+<p id="s4-spectrum" class="rh"><a class="pl" href="#s4-spectrum" aria-label="Link to this paragraph">¶</a><strong>Spectrum</strong>  <a class="tag" href="#tag-M1">[M1]</a>. On the half-line with the chiral edge condition, one zero mode <span class="math inline">\(e^{-My}\)</span> and the continuum <span class="math inline">\(f_R=\sin ky\)</span>, <span class="math inline">\(f_L=(M\sin ky-k\cos ky)/m\)</span>, <span class="math inline">\(m^2=M^2+k^2\)</span>. On the interval <span class="math inline">\([0,L]\)</span> with <span class="math inline">\(f_R(0)=f_R(L)=0\)</span> the partners are quantised at <span class="math inline">\(k_n=n\pi/L\)</span>. Their orthogonality is exact (Dirichlet eigenfunctions of <span class="math inline">\(-\partial_y^2+M^2\)</span>), and the zero mode is orthogonal to each partner by one integration by parts, <span class="math inline">\(\int_0^Le^{-My}(-\partial_y+M)f_R\,dy=[-e^{-My}f_R]_0^L=0\)</span>, since <span class="math inline">\((\partial_y+M)e^{-My}=0\)</span>;  <a class="tag" href="#tag-M2">[M2]</a> confirms both numerically. The condition at <span class="math inline">\(y=L\)</span> is one choice of self-adjoint boundary condition; other choices change the far-end spectrum (the mirror field of section S5 uses the opposite chiral condition at both ends), but every result here depends on <span class="math inline">\(L\)</span> only through the density of levels, <span class="math inline">\(L/\pi\)</span>, which is the same for each choice as <span class="math inline">\(L\to\infty\)</span>.</p>
+<p id="s4-coupling-of-a-partner" class="rh"><a class="pl" href="#s4-coupling-of-a-partner" aria-label="Link to this paragraph">¶</a><strong>Coupling of a partner</strong>  <a class="tag" href="#tag-M2">[M2]</a>. The partner modes on <span class="math inline">\([0,L]\)</span> are orthonormal to <span class="math inline">\(10^{-8}\)</span>; the zero mode is orthogonal to each; each partner is one colour-triplet Dirac flavour with the full coupling <span class="math inline">\(g\)</span>.</p>
+<p id="s4-five-dimensional-running" class="rh"><a class="pl" href="#s4-five-dimensional-running" aria-label="Link to this paragraph">¶</a><strong>Five-dimensional running</strong>  <a class="tag" href="#tag-M4">[M4]</a>. The once-subtracted running between Euclidean momenta <span class="math inline">\(Q_0&lt;Q\)</span> (main text, section 4), with <span class="math inline">\(S(Q)=\int_0^\infty dk\,\Delta(Q^2,M^2+k^2)\)</span> reduced to one integral by <span class="math inline">\(\int_0^\infty\ln[(a^2+k^2)/(b^2+k^2)]\,dk=\pi(a-b)\)</span>. Checks: the kernel <span class="math inline">\(\Delta\)</span> has slope <span class="math inline">\(1/12\pi^2\)</span> in <span class="math inline">\(\ln Q\)</span> (so <span class="math inline">\(\beta_0=11-\tfrac23n_f\)</span>) and the Uehling limit <span class="math inline">\(Q^2/120\pi^2m^2\)</span>; the reduced <span class="math inline">\(S\)</span> equals the double integral to <span class="math inline">\(10^{-8}\)</span>; the discrete Dirichlet tower equals <span class="math inline">\((L/\pi)S-\Delta(Q^2,M^2)/2\)</span> to <span class="math inline">\(10^{-6}\)</span> at <span class="math inline">\(LM=20,80,320\)</span>; <span class="math inline">\(S=3Q/512\)</span> at <span class="math inline">\(M=0\)</span> (linear running) and <span class="math inline">\(S=Q^2/240\pi M\)</span> for <span class="math inline">\(Q\ll M\)</span> (so <span class="math inline">\(\Delta(1/g^2)=-L(Q^2-Q_0^2)/20\pi^2M\)</span>: each partner decouples, the <span class="math inline">\(L\)</span>-fold sum does not vanish). Spectral cutoff on the tower (<span class="math inline">\(m_k&lt;\Lambda\)</span>; not a local five-dimensional regulator): <span class="math inline">\(S(\Lambda)\)</span> falls by the factor 0.86 at <span class="math inline">\(M=0\)</span>; for <span class="math inline">\(Q\ll M\)</span> the <span class="math inline">\(Q^2/M\)</span> term is multiplied by <span class="math inline">\((2/\pi)\arctan(k_{\max}/M)\)</span>; the screening bound below rises by a factor 1.2 and still scales as <span class="math inline">\(1/L\)</span>. Action level: <span class="math inline">\(w\bar\psi\partial_y\psi=\bar\chi(\partial_y+K/2)\chi\)</span>; <span class="math inline">\(\int_0^\infty w\,dy=1/K\)</span>; with the gluon kinetic coefficient <span class="math inline">\(T\geq0\)</span> in the bulk, the weighted bulk (<span class="math inline">\(T=1/Kg_5^2\)</span>) or at the edge (<span class="math inline">\(T=1/g_b^2\)</span>), <span class="math inline">\(g^2(Q_0)\leq1/\{(12L/\pi)[S(\Lambda)-S(Q_0)]\}\)</span>. In an ordinary compact fifth dimension <span class="math inline">\(T\)</span> is also proportional to <span class="math inline">\(L\)</span> and the ratio of loop to tree term is fixed; on DT’s half-line an unweighted bulk term (<span class="math inline">\(T=L/g_5^2\)</span>) makes the constant gauge profile non-normalisable, so <span class="math inline">\(g=0\)</span> already at tree level, a classical normalisation problem and not an effect of the partners. A theory with charged matter only at the edge, or a gauge field with a non-trivial profile in <span class="math inline">\(y\)</span>, would not be the DT action analysed here. These checks test the one-loop tower formula, its asymptotics and the algebra of the rescaling; they do not test the model’s physical assumptions. Measure weight: <span class="math inline">\(\chi=w^{1/2}\psi\)</span> is unitary from <span class="math inline">\(L^2(w\,dy)\)</span> to <span class="math inline">\(L^2(dy)\)</span>, and shifts the chiral masses by <span class="math inline">\(K/2=7\times10^{-43}\)</span> GeV (<span class="math inline">\(K=H_0/c\)</span>). Scales (<span class="math inline">\(a_0=3.65\times10^7\)</span> SI, <span class="math inline">\(\alpha_s(M_Z)=0.118\)</span>, <span class="math inline">\(Q_0=M_Z\)</span>, light-quark running omitted): <span class="math inline">\(L=1.39\times10^{11}\,\mathrm{GeV}^{-1}\)</span> (water cut), <span class="math inline">\(3.19\times10^{25}\,\mathrm{GeV}^{-1}\)</span> (nuclear cut). Landau pole at <span class="math inline">\(Q^*-M_Z=5.3\times10^{-9}\)</span> GeV (<span class="math inline">\(M=1\)</span> TeV) and <span class="math inline">\(3.0\times10^3\)</span> GeV (<span class="math inline">\(M=10^{16}\)</span> GeV) with the water cut; <span class="math inline">\(1.4\times10^{-14}\)</span> and <span class="math inline">\(2.3\times10^{-10}\)</span> GeV with the nuclear cut. A shift of <span class="math inline">\(1/g^2\)</span> below 1% up to 1 TeV needs <span class="math inline">\(M\geq1.0\times10^{17}\)</span> GeV (water) or <span class="math inline">\(2.4\times10^{31}\)</span> GeV (nuclear). Screening: with a positive bare <span class="math inline">\(1/g^2\)</span> at <span class="math inline">\(\Lambda=2\)</span> and 10 TeV (<span class="math inline">\(M=1\)</span> TeV, water cut), <span class="math inline">\(g^2(M_Z)\leq4.2\times10^{-13}\)</span> and <span class="math inline">\(4\times10^{-14}\)</span>; the bound scales as <span class="math inline">\(1/L\)</span>.</p>
+<p id="s4-the-weight-does-not-reduce-the-count" class="rh"><a class="pl" href="#s4-the-weight-does-not-reduce-the-count" aria-label="Link to this paragraph">¶</a><strong>The weight does not reduce the count</strong>  <a class="tag" href="#tag-M4">[M4]</a>. Since the gluon vertex carries the same weight as the quark kinetic term, <span class="math inline">\(\chi=w^{1/2}\psi\)</span> removes the weight from every term of the matter action: <span class="math inline">\(w\bar\psi A\psi=\bar\chi A\chi\)</span> and <span class="math inline">\(w\bar\psi\partial_y\psi=\bar\chi(\partial_y+K/2)\chi\)</span>. The Jacobian of this field-independent map is a constant. The weight enters only the gluon kinetic coefficient <span class="math inline">\(T\)</span>, through <span class="math inline">\(\int w\,dy=1/K\)</span>. A gluon whose kinetic term sits at the edge is the case <span class="math inline">\(T=1/g_b^2\)</span>: it still couples to the bulk quark at every <span class="math inline">\(y\)</span>, so it is not an escape. This assumes that <span class="math inline">\(w\)</span> enters DT’s action and path-integral measure only as written; boundary terms of the weighted action are not analysed.</p>
+<p id="s4-dts-scales" class="rh"><a class="pl" href="#s4-dts-scales" aria-label="Link to this paragraph">¶</a><strong>DT’s scales</strong>  <a class="tag" href="#tag-M4">[M4]</a>. On the half-line, <span class="math inline">\(L=\infty\)</span>, the running diverges for every <span class="math inline">\(M\)</span>: in this model no value of the partner mass keeps the coupling finite. Cut at a physical density, <span class="math inline">\(x^4=\gamma/a_0\)</span> gives <span class="math inline">\(L=2.7\times10^{-5}\)</span> m at the density of water and <span class="math inline">\(6.3\times10^{9}\)</span> m at nuclear density; from <span class="math inline">\(\alpha_s(M_Z)=0.118\)</span> and <span class="math inline">\(M=1\)</span> TeV the coupling then diverges within <span class="math inline">\(10^{-8}\)</span> GeV of <span class="math inline">\(M_Z\)</span>, and a 1% bound on the shift of <span class="math inline">\(1/g^2\)</span> up to 1 TeV needs <span class="math inline">\(M\gtrsim10^{17}\)</span> GeV (water) or <span class="math inline">\(10^{31}\)</span> GeV (nuclear), as listed above. These numbers use the low-energy term, and so inherit its cutoff and matching assumptions; they are diagnostics, not exclusions; the bound from data is  <a class="tag" href="#tag-M5">[M5]</a> below. Within the model the partners are harmful at every energy unless the axis ends and <span class="math inline">\(M\)</span> is near the Planck scale. A compact mass axis shorter than the QCD scale would also avoid the problem, but then <span class="math inline">\(x^4=\gamma/a_0\)</span> could not range over physical densities.</p>
+<p id="s4-bound-from-the-measured-running" class="rh"><a class="pl" href="#s4-bound-from-the-measured-running" aria-label="Link to this paragraph">¶</a><strong>Bound from the measured running</strong>  <a class="tag" href="#tag-M5">[M5]</a>. Data: ATLAS transverse energy–energy correlations at 13 TeV, <span class="math inline">\(\alpha_s(Q)\)</span> at ten scales <span class="math inline">\(Q=650.85\)</span> to 2094.3 GeV (MMHT 2014 extraction) <span class="citation" data-cites="atlas2023teec atlas2023teecdata">(<a href="#ref-atlas2023teec" role="doc-biblioref">Aad et al. 2023</a>; <a href="#ref-atlas2023teecdata" role="doc-biblioref">ATLAS Collaboration 2025</a>)</span>; the asymmetric (ATEEC) extraction as a cross-check. Covariance: experimental errors uncorrelated; scale, PDF, non-perturbative and modelling errors each fully correlated across <span class="math inline">\(Q\)</span>, asymmetric errors symmetrised to the larger side. Standard Model curve: two loops, <span class="math inline">\(n_f=5\)</span> below <span class="math inline">\(m_t\)</span> and 6 above, with <span class="math inline">\(\alpha_s(M_Z)\)</span> profiled under a Gaussian prior <span class="math inline">\(0.1180\pm0.0009\)</span> <span class="citation" data-cites="pdg2024">(<a href="#ref-pdg2024" role="doc-biblioref">Navas et al. 2024</a>)</span>; it gives <span class="math inline">\(\alpha_s(1\,\mathrm{TeV})=0.0885\)</span> from 0.118, and <span class="math inline">\(\chi^2=10.8\)</span> at <span class="math inline">\(\alpha_s(M_Z)=0.1182\)</span>. Partner term: <span class="math inline">\(4\pi\)</span> times the shift of <span class="math inline">\(1/g^2\)</span> of the five-dimensional running above (main text, section 4), summed over the explicit Dirichlet levels <span class="math inline">\(m_n^2=M^2+(n\pi/L)^2\)</span> for <span class="math inline">\(LM\le200\)</span> (it matches the continuum plus endpoint term to <span class="math inline">\(10^{-4}\)</span>) and from the continuum above. The 95% bound is <span class="math inline">\(\chi^2(M,LM)-\chi^2_{\mathrm{SM}}=3.84\)</span>, with the Standard Model the nested limit <span class="math inline">\(M\to\infty\)</span>. Results: <span class="math inline">\(M&gt;0.887\)</span>, 2.26, 4.82, 8.68 and 16.1 TeV at <span class="math inline">\(LM=1\)</span>, 3, 10, 30 and 100; <span class="math inline">\(5.1\times10^4\)</span>, <span class="math inline">\(1.6\times10^5\)</span> and <span class="math inline">\(1.6\times10^6\)</span> GeV at <span class="math inline">\(LM=10^3\)</span>, <span class="math inline">\(10^4\)</span> and <span class="math inline">\(10^6\)</span>, so <span class="math inline">\(M\propto\sqrt{LM}\)</span> for long axes. Only for <span class="math inline">\(LM\lesssim2.7\)</span> does the bound lie inside the data range, where the linear running sets it; above, it rests on the dimension-six term and inherits its counterterm assumption. With <span class="math inline">\(L\)</span> at the density of water (<span class="math inline">\(1.39\times10^{11}\,\mathrm{GeV}^{-1}\)</span>), <span class="math inline">\(M&gt;3.6\times10^{17}\)</span> GeV; at nuclear density, <span class="math inline">\(8\times10^{31}\)</span> GeV. ATEEC gives bounds 0.6 times as strong (larger errors). Injection test: pseudo-data with <span class="math inline">\(M=800\)</span> GeV, <span class="math inline">\(LM=10\)</span> reject the Standard Model (<span class="math inline">\(\Delta\chi^2=503\)</span>) and a scan in <span class="math inline">\(M\)</span> recovers 800 GeV. Approximation: the ATLAS values assume Standard Model running, including parton evolution; a refit of the jet cross sections with the partners in the DGLAP evolution is not attempted.</p>
+<p id="s4-earlier-count" class="rh"><a class="pl" href="#s4-earlier-count" aria-label="Link to this paragraph">¶</a><strong>Earlier count</strong>  <a class="tag" href="#tag-M2">[M2]</a>. A cruder count, with sharp thresholds and each partner as a four-dimensional flavour, gave the same qualitative result: asymptotic freedom lost at <span class="math inline">\(\mu^*/M=3.297,\ 1.048,\ 1.0005\)</span> for <span class="math inline">\(LM=1,10,100\)</span>, and a <span class="math inline">\(1/g^2\)</span> shift linear in <span class="math inline">\(L\)</span>. It misses the <span class="math inline">\(L\)</span>-enhanced term below <span class="math inline">\(M\)</span>. Its estimate of the measure weight, about <span class="math inline">\(10^{44}\)</span> effective flavours per TeV, put the weight in the gauge vertex only; gauge invariance puts it in the kinetic term as well, and  <a class="tag" href="#tag-M4">[M4]</a> replaces it.</p>
+<p id="s4-size-of-m" class="rh"><a class="pl" href="#s4-size-of-m" aria-label="Link to this paragraph">¶</a><strong>Size of <span class="math inline">\(M\)</span></strong>  <a class="tag" href="#tag-M1">[M1]</a>. DT does not fix the native mass. The unit mass term in DT’s five-dimensional Dirac equation, read in Compton units, gives <span class="math inline">\(M=m_f\)</span>, which puts charged partners below <span class="math inline">\(M_Z/2\)</span>, excluded by the <span class="math inline">\(Z\)</span> width and LEP if they carry the electroweak charges assumed here. DT’s own density scale <span class="math inline">\(1/K_\gamma\)</span> gives <span class="math inline">\(M=\hbar H_0/c^2\sim10^{-33}\)</span> eV, also excluded. Reading <span class="math inline">\(M=a_0/\gamma\)</span> at physical densities gives <span class="math inline">\(10^{-96}\)</span> eV to <span class="math inline">\(10^{27}\)</span> eV, so nothing selects any particular value; at the critical density <span class="math inline">\(M\sim8\times10^{17}\)</span> GeV, near the Planck scale, which we regard as a coincidence.</p>
+<p id="s4-closure-under-u-4-0" class="rh"><a class="pl" href="#s4-closure-under-u-4-0" aria-label="Link to this paragraph">¶</a><strong>Closure under <span class="math inline">\(u^4=0\)</span></strong>  <a class="tag" href="#tag-M3">[M3]</a>. With one universal <span class="math inline">\(M\)</span> the single-partner vertices vanish: gauge (vector) <span class="math inline">\(\int f_L^0f_L^k=0\)</span>, chiral weak likewise, Yukawa <span class="math inline">\(\int e^{-M_Ay}f^{k}_{B}=0\)</span> iff <span class="math inline">\(M_A=M_B\)</span>; the zero-mode Yukawa overlap <span class="math inline">\(1/(M_A+M_B)\)</span> survives, so fermion masses do. The diagonal gauge vertex <span class="math inline">\(\langle n|n\rangle=1\)</span> creates partner pairs, so only partner parity is conserved.</p>
+</section>
+<section id="sec:trunc" class="level1">
+<h1><a class="hn" href="#sec:trunc">S5</a> The truncation ansatz</h1>
+<section id="sec:trunc:constraint" class="level2">
+<h2><a class="hn" href="#sec:trunc:constraint">S5.1</a> The constraint</h2>
+<p> <a class="tag" href="#tag-T3">[T3]</a> In the Weyl basis with <span class="math inline">\(\gamma^4=-i\gamma_5\)</span> the five gammas satisfy the Clifford algebra of signature <span class="math inline">\((+,-,-,-,-)\)</span>, and <span class="math inline">\(\mathcal{M}=-\gamma_5\partial_y+M\)</span>. Its solutions are the left zero mode <span class="math inline">\(e^{-My}\)</span> of a field of type <span class="math inline">\(\mathbf4\)</span> and the right zero mode of type <span class="math inline">\(\mathbf4&#39;\)</span> (for which <span class="math inline">\(\mathcal{M}&#39;=+\gamma_5\partial_y+M\)</span>); the other solution <span class="math inline">\(e^{+My}\)</span> is not normalisable.</p>
+<p><em>Class.</em> Taking the canonical anticommutator of the field as starting bracket, on the partners of an interval (the complement of the kernel of <span class="math inline">\(\mathcal{M}\)</span>) <span class="math inline">\(\{\chi,\chi^\dagger\}=\mathcal{M}\mathcal{M}^\dagger=\operatorname{diag}(m_n^2)\)</span> to <span class="math inline">\(10^{-8}\)</span>, with least eigenvalue <span class="math inline">\(\geq M^2\)</span>: an imposed kernel projection with an invertible mode operator on its complement. Since the kernel is projected out first, this is not a proof that the constraint is second class; a full Dirac–Bergmann analysis from DT’s action is not given.</p>
+<p><em>Consistency.</em> For each coupling, <span class="math inline">\(\mathcal{M}\)</span> is applied to the coupled zero mode. These are vertex-level checks, with one universal native mass, not a proof from the full interacting equations:</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Coupling</th>
+<th style="text-align: left;">Matrix</th>
+<th style="text-align: left;">Constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">4D kinetic; gluon, <span class="math inline">\(W\)</span>, <span class="math inline">\(Z\)</span>, photon</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma^0\gamma^\mu\)</span></td>
+<td style="text-align: left;">kept</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gravity, <span class="math inline">\(y\)</span>-independent metric (vierbein, spin connection)</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma^0\gamma^\mu\sigma^{\nu\rho}\)</span></td>
+<td style="text-align: left;">kept</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mass-axis Hamiltonian, <span class="math inline">\(\sqrt g\times\)</span> Lagrangian</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma^0\mathcal{M}\)</span></td>
+<td style="text-align: left;">kept</td>
+</tr>
+<tr>
+<td style="text-align: left;">Yukawa, <span class="math inline">\(\mathbf4\times\mathbf4&#39;\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\gamma^0\)</span></td>
+<td style="text-align: left;">kept iff <span class="math inline">\(M_A=M_B\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(A_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\gamma^0\gamma^4\)</span></td>
+<td style="text-align: left;">broken (excluded: <span class="math inline">\(A_4=0\)</span>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Radion</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma^0\gamma^4\partial_y\)</span></td>
+<td style="text-align: left;">broken (excluded: <span class="math inline">\(g_{44}\)</span> frozen)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dirac mass within one field</td>
+<td style="text-align: left;"><span class="math inline">\(\gamma^0\)</span></td>
+<td style="text-align: left;">broken (excluded: masses from Yukawas)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Measure weight <span class="math inline">\(e^{-Ky}\)</span></td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">broken at <span class="math inline">\(O(K)\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Measure.</em> A finite-dimensional illustration, not a derivation for the field theory. With one zero mode and two partners as Grassmann variables, an action coupling all three and the delta functions of <span class="math inline">\(K\psi_c\)</span> and <span class="math inline">\(\bar\psi_cK^\dagger\)</span>, the Berezin integral equals <span class="math inline">\(\det K\det K^\dagger\times A_{00}\)</span> for two different coupling matrices with the same <span class="math inline">\(A_{00}\)</span>: the partners and their couplings to the zero mode drop out. A measure of Senjanovic’s form <span class="citation" data-cites="senjanovic1976">(<a href="#ref-senjanovic1976" role="doc-biblioref">Senjanovic 1976</a>)</span>, adopted rather than derived, supplies <span class="math inline">\(1/(\det K\det K^\dagger)\)</span>.</p>
+<p><em>Not <span class="math inline">\(u^4=0\)</span>.</em> Every partner has <span class="math inline">\(\langle p_4\rangle=0\)</span> (boundary terms vanish to <span class="math inline">\(10^{-12}\)</span>).</p>
+</section>
+<section id="sec:trunc:mirror" class="level2">
+<h2><a class="hn" href="#sec:trunc:mirror">S5.2</a> The mirror field</h2>
+<p id="s5-2-mode-functions-and-symmetry" class="rh"><a class="pl" href="#s5-2-mode-functions-and-symmetry" aria-label="Link to this paragraph">¶</a><strong>Mode functions and symmetry.</strong> The field with the second edge condition, <span class="math inline">\(f_L(0)=0\)</span>, has partners <span class="math display">\[\tag{S1}
+f_L=\sin ky,\qquad f_R=\frac{M\sin ky+k\cos ky}{m},\]</span> with the same masses <span class="math inline">\(m^2=M^2+k^2\)</span>, and on the half-line no zero mode. On an interval it is the image of the chosen tower under reflection of the mass axis, <span class="math inline">\(y\to L-y\)</span>, with left and right exchanged; on DT’s eight-component representation this is the product of charge conjugation and a reflection of the mass axis, CP<span class="math inline">\(_4\)</span>. Charge conjugation alone swaps the two inequivalent four-component blocks but keeps the edge condition, so it maps a field to its lepton-doublet partner, not to its mirror; the reflection flips the edge condition. Couplings even under the reflection agree mode by mode: the vector, left-only, right-only and Yukawa couplings, and those of a metric that does not depend on <span class="math inline">\(y\)</span> (the stress tensor, the <span class="math inline">\(\sqrt g\)</span> coupling to the mass term, whose vertex is <span class="math inline">\(\operatorname{diag}(m_n)\)</span>, and the vacuum energy). The only odd couplings are to <span class="math inline">\(A_4\)</span> and <span class="math inline">\(g_{\mu4}\)</span>, which the theory sets to zero.</p>
+<p id="s5-2-determinant-ratio" class="rh"><a class="pl" href="#s5-2-determinant-ratio" aria-label="Link to this paragraph">¶</a><strong>Determinant ratio.</strong> With commuting statistics the partition function would be <span class="math display">\[\tag{S2}
+Z=\frac{\det D_H}{\det D_O},\]</span> which cancels the continuum mode by mode in every interaction that does not depend on <span class="math inline">\(y\)</span>, leaving the zero modes. This is the bookkeeping of domain-wall fermions, whose limit is the overlap operator (main text, section 5). The analogy has a limit: there the Pauli–Villars field is a regulator, with a prescribed mass and a removal procedure, whereas here it would have to be a physical field of DT, and DT does not give it the required statistics ( <a class="tag" href="#tag-T2">[T2]</a>). On a <span class="math inline">\(y\)</span>-independent metric the gravitational vertices also match mode by mode; we have not analysed the local gravitational counterterms and anomalies that a regulated determinant ratio can still leave, or its phases and zero modes. The measure weight <span class="math inline">\(e^{-K\gamma}\)</span> leaves a residual that is finite and independent of both <span class="math inline">\(L\)</span> and <span class="math inline">\(K\)</span> as <span class="math inline">\(K\to0\)</span>, of the size of one heavy flavour, whereas without the mirror field the effect grows as <span class="math inline">\(1/K\)</span>.</p>
+<p> <a class="tag" href="#tag-T1">[T1]</a> Both towers solve the mode equations with mass <span class="math inline">\(m\)</span>, have the edge conditions <span class="math inline">\(f_R(0)=0\)</span> and <span class="math inline">\(f_L(0)=0\)</span>, and are quantised at <span class="math inline">\(k_n=n\pi/L\)</span>; the zero modes are <span class="math inline">\(e^{-My}\)</span> at the edge and <span class="math inline">\(e^{M(y-L)}\)</span> at the far end, which leaves the spectrum as <span class="math inline">\(L\to\infty\)</span>. For modes <span class="math inline">\(n=1,\dots,6\)</span> at <span class="math inline">\(L=20/M\)</span> the vector, left-only, right-only and Yukawa vertex matrices agree to <span class="math inline">\(10^{-9}\)</span> (diagonal: vector 1, chiral <span class="math inline">\(\tfrac12\)</span>). The mirror partner <span class="math inline">\(n\)</span> is <span class="math inline">\((-1)^{n+1}\)</span> times the chosen partner reflected, <span class="math inline">\(y\to L-y\)</span>, left and right exchanged, to <span class="math inline">\(10^{-12}\)</span>. The <span class="math inline">\(\sqrt g\)</span> coupling to the mass term is <span class="math inline">\(\operatorname{diag}(m_n)\)</span> for both; a radion-type <span class="math inline">\(\bar\psi\psi\)</span> coupling agrees after the signs <span class="math inline">\((-1)^{n+1}\)</span>; <span class="math inline">\(\bar\psi\gamma^4\psi\)</span> is odd. The <span class="math inline">\(1/g^2\)</span> shift for <span class="math inline">\(\Lambda=50M\)</span> is 30.85, 124.58, 499.52 at <span class="math inline">\(LM=10,40,160\)</span> for the chosen tower alone and exactly zero with the mirror; likewise the vacuum energy. With the weight <span class="math inline">\(e^{-Ky}\)</span> the residual is <span class="math inline">\(-1.466\)</span>, <span class="math inline">\(-1.650\)</span>, <span class="math inline">\(-1.671\)</span> (times the logarithmic factor) for <span class="math inline">\(K/M=10^{-1},10^{-2},10^{-3}\)</span>, independent of <span class="math inline">\(L\)</span>, against 25.2, 268, 2697 for the chosen tower alone.</p>
+<p> <a class="tag" href="#tag-T2">[T2]</a> On DT’s eight-component representation, every solution of <span class="math inline">\(C\bar\gamma_jC^{-1}=-\gamma_j\)</span> (a two-dimensional space) swaps the two blocks and keeps the edge projector <span class="math inline">\((1+i\gamma^4)/2\)</span>; every solution of <span class="math inline">\(S\gamma_\mu S^{-1}=\gamma_\mu\)</span>, <span class="math inline">\(S\gamma^4S^{-1}=-\gamma^4\)</span> swaps the blocks and exchanges the edge projectors; <span class="math inline">\(CS\)</span> keeps each block and exchanges the projectors. <span class="math inline">\(C\)</span> and <span class="math inline">\(S\)</span> are unitary up to scale, so none changes statistics.</p>
+</section>
+</section>
+<section id="sec:gap" class="level1">
+<h1><a class="hn" href="#sec:gap">S6</a> Lattice clustering at strong coupling</h1>
+<p class="note">This section is explained step by step, with every statement tied to its Lean theorem, in the <a href="explainer.html">Explainer</a>.</p>
+<p id="s6-source-and-scope" class="rh"><a class="pl" href="#s6-source-and-scope" aria-label="Link to this paragraph">¶</a><strong>Source and scope.</strong> The open-source library <code>lgt</code> <span class="citation" data-cites="douglas2026lgt">(<a href="#ref-douglas2026lgt" role="doc-biblioref">Douglas 2026</a>)</span> (Apache-2.0, Lean 4.30.0) proves strong-coupling clustering (named a mass gap there) for U(<span class="math inline">\(n\)</span>) Wilson lattice gauge theory on <span class="math inline">\((\mathbb Z/N\mathbb Z)^d\)</span>, <span class="math inline">\(N\ge3\)</span>, by Dobrushin’s uniqueness method <span class="citation" data-cites="dobrushin1968">(<a href="#ref-dobrushin1968" role="doc-biblioref">Dobrushin 1968</a>)</span>. Its weight is <span class="math inline">\(\exp(-\beta&#39;\sum_p(n-\operatorname{Re}\operatorname{tr}U_p))\)</span>, so <span class="math inline">\(\beta&#39;=\beta/n\)</span> with the <span class="math inline">\(\beta\)</span> of section <a href="#sec:conv" class="xref">S2</a>, which we use throughout (<span class="math inline">\(g^2=6/\beta\)</span> for SU(3)); its window is then <span class="math inline">\(\beta&lt;1/(32(d-1))\)</span>. We forked it at commit <code>b8793cc</code>, ported it to SU(<span class="math inline">\(n\)</span>) and sharpened the estimates for SU(3) in <span class="math inline">\(d=4\)</span> (branch <code>su3-port</code>)  <a class="tag" href="#tag-G1">[G1]</a>– <a class="tag" href="#tag-G4">[G4]</a>. The fork is a separate Lake project; it does not import the construction or DT.</p>
+<p id="s6-statement" class="rh"><a class="pl" href="#s6-statement" aria-label="Link to this paragraph">¶</a><strong>Statement</strong>  <a class="tag" href="#tag-G4">[G4]</a>. Uniform exponential clustering of plaquette observables; the passage to a transfer-matrix spectral gap <span class="citation" data-cites="osterwalder1978">(<a href="#ref-osterwalder1978" role="doc-biblioref">K. Osterwalder and Seiler 1978</a>)</span> is not formalised. For <span class="math inline">\(0&lt;\beta&lt;3/19\)</span> there are <span class="math inline">\(m&gt;0\)</span> and <span class="math inline">\(C\)</span> such that, for every <span class="math inline">\(N&gt;2\)</span>, every set of plaquettes in the action and every two plaquettes <span class="math inline">\(p,q\)</span>, <span class="math display">\[\bigl|\langle\operatorname{Re}\operatorname{tr}U_p\,\operatorname{Re}\operatorname{tr}U_q\rangle
+-\langle\operatorname{Re}\operatorname{tr}U_p\rangle\langle\operatorname{Re}\operatorname{tr}U_q\rangle\bigr|
+\le C\,e^{-m\,\mathrm{dist}(p,q)}\]</span> (<code>su3_mass_gap_4d_of_lt_19</code>; the sharper condition <span class="math inline">\(1083\,b^2e^{18b}&lt;8\)</span> with <span class="math inline">\(b=\beta/3\)</span> is <code>su3_mass_gap_4d_averaged</code>). The distance is the periodic <span class="math inline">\(L^1\)</span> distance of the plaquettes’ base sites. <span class="math inline">\(m\)</span> and <span class="math inline">\(C\)</span> do not depend on <span class="math inline">\(N\)</span>.</p>
+<p id="s6-proof-outline" class="rh"><a class="pl" href="#s6-proof-outline" aria-label="Link to this paragraph">¶</a><strong>Proof outline.</strong> Dobrushin’s condition asks that the total influence <span class="math inline">\(\alpha=\sum_y C(x,y)\)</span> of the other links on one link <span class="math inline">\(x\)</span> be less than 1, where <span class="math inline">\(C(x,y)\)</span> bounds how much the conditional law of <span class="math inline">\(U_x\)</span> changes when <span class="math inline">\(U_y\)</span> changes. In <span class="math inline">\(d=4\)</span> at most 19 links share a plaquette with <span class="math inline">\(x\)</span>. We generalised <code>lgt</code>’s mass-gap theorem to accept any bound on <span class="math inline">\(C(x,y)\)</span> (<code>ym_mass_gap_strong_coupling_of_influence</code>)  <a class="tag" href="#tag-G1">[G1]</a> and bounded <span class="math inline">\(C(x,y)\)</span> as follows  <a class="tag" href="#tag-G3">[G3]</a>. Write <span class="math inline">\(b=\beta/3\)</span>.</p>
+<ol>
+<li><p>The conditional law of <span class="math inline">\(U_x=g\)</span> has density <span class="math inline">\(e^{F(g)}\)</span> with respect to Haar measure, <span class="math inline">\(F(g)=b\sum_{p\ni x}\operatorname{Re}\operatorname{tr}(gM_p)+\text{const}\)</span>, <span class="math inline">\(M_p\in
+  SU(3)\)</span>, with at most six plaquettes through <span class="math inline">\(x\)</span>. So <span class="math inline">\(F\)</span> exceeds its Haar mean by at most <span class="math inline">\(K=18b\)</span>.</p></li>
+<li><p>Changing <span class="math inline">\(U_y\)</span> changes <span class="math inline">\(F\)</span> by a constant plus <span class="math inline">\(Y(g)=b\operatorname{Re}\operatorname{tr}(g(M&#39;-M))\)</span>, from the one plaquette that contains both links (<span class="math inline">\(N\ge3\)</span>).</p></li>
+<li><p>The Haar moments of SU(3)  <a class="tag" href="#tag-G2">[G2]</a>: <span class="math inline">\(\int\operatorname{Re}\operatorname{tr}(gD)\,dg=0\)</span> and <span class="math inline">\(\int(\operatorname{Re}\operatorname{tr}(gD))^2\,dg=\|D\|^2/6\)</span>; and <span class="math inline">\(\|M&#39;-M\|^2\le9\)</span> for <span class="math inline">\(M,M&#39;\in SU(3)\)</span>, since <span class="math inline">\(\operatorname{Re}\operatorname{tr}
+  (M^\dagger M&#39;)\ge-3/2\)</span>. So <span class="math inline">\(\int Y^2\le\tfrac32b^2\)</span>.</p></li>
+<li><p>A tilted measure moves little  <a class="tag" href="#tag-G3">[G3]</a>: if <span class="math inline">\(F\)</span> and <span class="math inline">\(F+Y\)</span> exceed their means by at most <span class="math inline">\(K\)</span>, the laws with densities <span class="math inline">\(\propto e^{F}\)</span> and <span class="math inline">\(\propto e^{F+Y}\)</span> differ on every set by at most <span class="math inline">\(\tfrac12\sqrt{e^K\int Y^2}\)</span> (<code>TiltBound.tilt_bound</code>).</p></li>
+</ol>
+<p>Hence <span class="math inline">\(C(x,y)\le\tfrac12\sqrt{\tfrac32}\,b\,e^{9b}\)</span> and <span class="math inline">\(\alpha\le\tfrac{19}{2}\sqrt{\tfrac32}\,b\,e^{9b}\)</span>, which is below 1 for <span class="math inline">\(b&lt;1/19\)</span>.</p>
+<p id="s6-window" class="rh"><a class="pl" href="#s6-window" aria-label="Link to this paragraph">¶</a><strong>Window.</strong> Table <a href="#tab:window" class="xref">S4</a> lists the steps. All theorems use only the standard axioms (<code>AxiomCheckSU.lean</code>, 17 theorems; full build exit 0, 13 November 2026).</p>
+<div id="tab:window">
+<table>
+<caption><b>Table S4.</b> Proved SU(3), <span class="math inline">\(d=4\)</span> strong-coupling window, in the <span class="math inline">\(\beta\)</span> of section <a href="#sec:conv" class="xref">S2</a>.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Estimate of <span class="math inline">\(C(x,y)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\beta&lt;\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(g^2&gt;\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>lgt</code>, U(<span class="math inline">\(n\)</span>) bound</td>
+<td style="text-align: left;"><span class="math inline">\(1/96\)</span></td>
+<td style="text-align: left;">576</td>
+</tr>
+<tr>
+<td style="text-align: left;">exact Dobrushin condition, 19 neighbours</td>
+<td style="text-align: left;"><span class="math inline">\(\tfrac14\ln\tfrac{19}{18}\approx1/74\)</span></td>
+<td style="text-align: left;">444</td>
+</tr>
+<tr>
+<td style="text-align: left;">SU(3) trace range, <span class="math inline">\(\operatorname{Re}\operatorname{tr}U\ge-\tfrac32\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tfrac13\ln\tfrac{19}{18}\approx1/55\)</span></td>
+<td style="text-align: left;">333</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\tanh\)</span> bound on total variation</td>
+<td style="text-align: left;"><span class="math inline">\(\tfrac13\ln\tfrac{10}{9}\approx1/28\)</span></td>
+<td style="text-align: left;">171</td>
+</tr>
+<tr>
+<td style="text-align: left;">odds-ratio bound</td>
+<td style="text-align: left;"><span class="math inline">\(\tfrac23\ln\tfrac{10}{9}\approx1/14\)</span></td>
+<td style="text-align: left;">85</td>
+</tr>
+<tr>
+<td style="text-align: left;">Haar average (this section)</td>
+<td style="text-align: left;"><span class="math inline">\(3/19\)</span></td>
+<td style="text-align: left;">38</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Other methods, such as the Bakry–Émery approach of Shen, Zhu and Zhu <span class="citation" data-cites="shen2023">(<a href="#ref-shen2023" role="doc-biblioref">Shen, Zhu, and Zhu 2023</a>)</span>, give windows that grow with <span class="math inline">\(N\)</span>; formalising them needs Riemannian geometry on SU(<span class="math inline">\(N\)</span>), which Mathlib does not yet provide. Every such window lies at strong coupling, far from the continuum limit <span class="math inline">\(\beta\to\infty\)</span>. What is proved is uniform exponential clustering of plaquette observables. We have not checked that the hypotheses of the classical passage to a spectral gap of the transfer matrix hold for this model, observable class and limit, so we do not call it a mass gap. The window <span class="math inline">\(g^2&gt;38\)</span> is a condition on the bare lattice coupling and not a bound on the physical QCD coupling, and this result is not linked to the construction in Lean.</p>
+<p id="s6-conditional-continuum-gap" class="rh"><a class="pl" href="#s6-conditional-continuum-gap" aria-label="Link to this paragraph">¶</a><strong>Conditional continuum gap</strong>  <a class="tag" href="#tag-G5">[G5]</a>. Separately, against the constructed theory of <span class="citation" data-cites="ymgroup2026">(<a href="#ref-ymgroup2026" role="doc-biblioref">Yang–Mills Group 2026a</a>)</span> we proved in Lean (standard axioms, no <code>sorry</code>) that one lattice hypothesis implies a continuum mass gap. The hypothesis H is that the connected correlation of two smeared clusters separated by time <span class="math inline">\(R\)</span> is at most <span class="math inline">\(K e^{-mR}\)</span> in physical units, with <span class="math inline">\(K\)</span> and <span class="math inline">\(m\)</span> independent of the mesh and the volume. Under H, for every simple gauge group, the reconstructed Wightman theory has no energy–momentum spectrum in <span class="math inline">\(0&lt;p^2&lt;m^2\)</span>. The proof passes H through the Wilson limit, mollifies the smeared bound to point correlations, shows that all phases of the construction coincide (each has a unique vacuum, so averaged clustering forces zero variance over phases), and turns Euclidean clustering into a spectral gap by log-convexity of the transfer semigroup and Lorentz covariance. The strong-coupling result above gives H only at fixed mesh. H uniform as the mesh <span class="math inline">\(\to0\)</span> is open and carries close to the whole nonperturbative content of a continuum gap, and we have no evidence that it is easier to prove than the gap itself; a proof along these lines would apply to the limits the construction reaches, along subsequences, and uniqueness of the limit, universality and scale setting are separate open questions. The route is not new: that exponential Euclidean clustering gives a spectral gap after Osterwalder–Schrader reconstruction is classical, and the proof formalises that argument against the construction’s interface, using its definitions of the phases, the reconstruction and the spectrum.</p>
+<p id="s6-general-local-actions" class="rh"><a class="pl" href="#s6-general-local-actions" aria-label="Link to this paragraph">¶</a><strong>General local actions</strong>  <a class="tag" href="#tag-G6">[G6]</a>– <a class="tag" href="#tag-G8">[G8]</a>. We generalised the argument from the Wilson action to any action <span class="math inline">\(S=\sum_k\Phi_k\)</span> whose terms each depend on finitely many links and have oscillation at most <span class="math inline">\(\mathrm{osc}_k\)</span>. The influence of link <span class="math inline">\(y\)</span> on link <span class="math inline">\(x\)</span> is at most <span class="math inline">\(\tanh(K_{xy}/2)\)</span>, <span class="math inline">\(K_{xy}=\sum_{k\ni x,y}\mathrm{osc}_k\)</span> (<code>GenGibbs</code>, <code>GenStrongCoupling</code>, <code>gen_covariance_decay_local</code>), and if the row and column sums are at most <span class="math inline">\(\alpha&lt;1\)</span>, connected correlations of observables at physical distance <span class="math inline">\(R\)</span> on a lattice of spacing <span class="math inline">\(\ell\)</span> are at most <span class="math inline">\(Ke^{-mR}\)</span>, <span class="math inline">\(m=-\log\alpha/\ell\)</span> (<code>BlockedDecay</code>). The blocked-action fits and their Dobrushin constants are computed by <code>analyse_mcrg.py</code> from <code>su3_mcrg.c</code> output  <a class="tag" href="#tag-N2">[N2]</a> (raw output in <code>02_results/lattice_raw/m*.txt</code>; <span class="math inline">\(\beta=5.70\)</span>, <span class="math inline">\(5.85\)</span>, <span class="math inline">\(6.00\)</span> on <span class="math inline">\(32^4\)</span>, and <span class="math inline">\(5.70\)</span>, <span class="math inline">\(6.00\)</span> on <span class="math inline">\(16^4\)</span>); results in <code>02_results/mcrg_results.csv</code>. These fits are exploratory: the fitted three-loop action is a truncation, and its Dobrushin constant does not bound that of the exact blocked action.</p>
+<p id="s6-blocked-actions" class="rh"><a class="pl" href="#s6-blocked-actions" aria-label="Link to this paragraph">¶</a><strong>Blocked actions</strong>  <a class="tag" href="#tag-N2">[N2]</a>. We made an exploratory measurement of blocked actions by Monte Carlo renormalisation group: configurations at <span class="math inline">\(\beta=5.70\)</span>, <span class="math inline">\(5.85\)</span> and <span class="math inline">\(6.00\)</span> on lattices up to <span class="math inline">\(32^4\)</span> were blocked by factors of 2 up to three times, and the couplings of a three-loop effective action (<span class="math inline">\(1\times1\)</span>, <span class="math inline">\(1\times2\)</span>, <span class="math inline">\(2\times2\)</span>) were fitted from Schwinger–Dyson identities, which return the input coupling exactly on the unblocked lattice. With the simplest blocking (the product of two links) the effective plaquette coupling falls from about 2 at <span class="math inline">\(\ell\sqrt\sigma\approx0.5\)</span> to below <span class="math inline">\(0.1\)</span> at <span class="math inline">\(\ell\sqrt\sigma\gtrsim1.1\)</span>, with the other two couplings consistent with zero, and results from different <span class="math inline">\(\beta\)</span> fall on one curve in physical units (figure <a href="#fig:mcrg" class="xref">S1</a>). At <span class="math inline">\(\ell\sqrt\sigma\approx1.6\)</span> (<span class="math inline">\(\beta=5.70\)</span>, two blocking steps on <span class="math inline">\(32^4\)</span>) the Dobrushin constant of the fitted action is <span class="math inline">\(\alpha=0.70(11)\)</span>, inside the window by about three standard deviations, which would give a gap of about <span class="math inline">\(0.23\sqrt\sigma\)</span>; the glueball itself is at <span class="math inline">\(3.4\sqrt\sigma\)</span>. One more step at <span class="math inline">\(\beta=5.85\)</span> and <span class="math inline">\(6.00\)</span> (<span class="math inline">\(\ell\sqrt\sigma\approx2.2\)</span> and <span class="math inline">\(1.7\)</span>) gives <span class="math inline">\(\alpha=0.8(6)\)</span> and <span class="math inline">\(0.3(4)\)</span>, consistent with the window but on blocked lattices of only <span class="math inline">\(4^4\)</span> sites. Three caveats limit what this shows: the margin rests mainly on one coupling; the result depends on the blocking (blockings that include staples stay far outside the window over the same range); and the fitted action is a truncation of the true blocked action, which contains all loops. The third is decisive for any proof: the Dobrushin constant is a worst-case bound on oscillations, and the omitted loops, however small their effect on fitted expectation values, are not bounded, so the fitted <span class="math inline">\(\alpha\)</span> does not certify the window for the exact blocked action. The result is exploratory, and not evidence of proximity to a proof. It is consistent with a blocked description in the window at a physical scale of order <span class="math inline">\(1/\sqrt\sigma\)</span>, and it shows how such a description can be explored numerically.</p>
+<figure id="fig:mcrg">
+<img src="figures/mcrg_couplings.png" alt="Blocked SU(3) actions: fitted plaquette coupling and Dobrushin constant against block size" />
+<figcaption><b>Figure S1.</b> Blocked SU(3) actions. (a) Fitted plaquette coupling of the blocked action against the block size <span class="math inline">\(\ell\)</span> in units of the string tension, for <span class="math inline">\(\beta=5.70\)</span> (circles), <span class="math inline">\(5.85\)</span> (squares), <span class="math inline">\(6.00\)</span> (triangles) and blocking parameters <span class="math inline">\(c=0\)</span>, <span class="math inline">\(0.25\)</span>, <span class="math inline">\(0.5\)</span> (colours); open symbols <span class="math inline">\(16^4\)</span>, filled <span class="math inline">\(32^4\)</span>. The shaded band is the proved Wilson window <span class="math inline">\(\beta&lt;3/19\)</span>. (b) The Dobrushin constant <span class="math inline">\(\alpha\)</span> of the fitted action; below the line <span class="math inline">\(\alpha=1\)</span> the Lean theorem gives exponential clustering with rate <span class="math inline">\(-\log\alpha/\ell\)</span>.</figcaption>
+</figure>
+<p id="s6-glueball-and-string-tension" class="rh"><a class="pl" href="#s6-glueball-and-string-tension" aria-label="Link to this paragraph">¶</a><strong>Glueball and string tension</strong>  <a class="tag" href="#tag-N1">[N1]</a>. <code>su3_glueball.c</code> (heat bath with overrelaxation, Wilson action) measures smeared <span class="math inline">\(0^{++}\)</span> operators and Wilson loops; <code>analyse_glueball.py</code> solves a <span class="math inline">\(4\times4\)</span> generalised eigenvalue problem, fits the string tension from a Cornell potential and jackknifes the ratio <span class="math inline">\(m_G/\sqrt\sigma\)</span>. Lattices <span class="math inline">\(10^3\times16\)</span> (<span class="math inline">\(\beta=5.70\)</span>, 240 bins of 50 measurements), <span class="math inline">\(12^3\times16\)</span> (<span class="math inline">\(5.85\)</span>, 140), <span class="math inline">\(14^3\times20\)</span> (<span class="math inline">\(6.00\)</span>, 140) and <span class="math inline">\(24^3\times32\)</span> (<span class="math inline">\(6.20\)</span>, 80); fit times are fixed at roughly constant physical time. A first run at <span class="math inline">\(\beta=6.20\)</span> on <span class="math inline">\(18^3\times24\)</span> (<span class="math inline">\(L\sqrt\sigma\approx2.9\)</span>) gave <span class="math inline">\(m_G/\sqrt\sigma=2.74(23)\)</span>; the <span class="math inline">\(24^3\times32\)</span> run (<span class="math inline">\(L\sqrt\sigma\approx3.9\)</span>; plaquette <span class="math inline">\(0.613633(4)\)</span>, <span class="math inline">\(a\sqrt\sigma=0.1613(9)\)</span>, <span class="math inline">\(am_G=0.569(41)\)</span>) gives <span class="math inline">\(3.53(25)\)</span>, so the smaller lattice was too small (finite volume). Our values, <span class="math inline">\(m_G/\sqrt\sigma=2.49(6)\)</span>, <span class="math inline">\(3.02(19)\)</span>, <span class="math inline">\(3.18(18)\)</span> and <span class="math inline">\(3.53(25)\)</span> at <span class="math inline">\(\beta=5.70\)</span>, <span class="math inline">\(5.85\)</span>, <span class="math inline">\(6.00\)</span> and <span class="math inline">\(6.20\)</span>, lie within one standard deviation of the published values at neighbouring couplings <span class="citation" data-cites="athenodorou2020">(<a href="#ref-athenodorou2020" role="doc-biblioref">Athenodorou and Teper 2020</a>)</span>, over a fourfold range of spacings, with lattice artefacts of order <span class="math inline">\(a^2\sigma\)</span>. Errors are statistical (jackknife) only; systematic errors from fit windows, operator basis and scale setting are not estimated, and no continuum extrapolation of these data is attempted. Results: <code>02_results/glueball_results.csv</code>.</p>
+</section>
+<section id="sec:quarks" class="level1">
+<h1><a class="hn" href="#sec:quarks">S7</a> Quarks</h1>
+<p id="s7-quark-loop-in-the-running" class="rh"><a class="pl" href="#s7-quark-loop-in-the-running" aria-label="Link to this paragraph">¶</a><strong>Quark loop in the running</strong>  <a class="tag" href="#tag-Q1">[Q1]</a>. <code>Quarks.lean</code> proves, in the construction’s colour normalisation (<span class="math inline">\(-\operatorname{tr}XY=N\langle x,y\rangle\)</span> on the defining representation): the quark trace form <span class="math inline">\(-\operatorname{tr}XY=3\langle
+x,y\rangle\)</span> (<code>quark_index</code>), so <span class="math inline">\(T_F/C_A=3/18=1/6\)</span>; the coefficient <span class="math inline">\(b_0(n_f)=(11\cdot18-12n_f)/(48\pi^2)=(33-2n_f)/(8\pi^2)\)</span>, equal to the construction’s <span class="math inline">\(b_0\)</span> at <span class="math inline">\(n_f=0\)</span> (<code>b0q_zero</code>) and to <span class="math inline">\(3\beta_0/(8\pi^2)\)</span> with <span class="math inline">\(\beta_0=11-\tfrac23n_f\)</span> (<code>b0q_eq_beta0</code>); <span class="math inline">\(b_0(n_f)&gt;0\iff n_f\le16\)</span> (<code>b0q_pos_iff</code>); for DT’s content, twelve colour-triplet fields with one chiral zero mode each, <span class="math inline">\(n_f=6\)</span> and <span class="math inline">\(\beta_0=7\)</span> (<code>dt_beta0</code>); with <span class="math inline">\(\ell\)</span> partner levels open, <span class="math inline">\(n_f=6+12\ell\)</span> and asymptotic freedom holds iff <span class="math inline">\(\ell=0\)</span> (<code>af_iff_no_partner_level</code>); and, for any Wilson family whose <span class="math inline">\(\beta/\ln(1/a)\)</span> tends to <span class="math inline">\(2b_0(6)\)</span>, <span class="math inline">\(g^2\ln(1/a)\to8\pi^2/7\)</span> in DT’s normalisation (<code>dt_quark_running</code>). The last hypothesis is not supplied by the construction. Standard axioms only; the bridge audit covers the file.</p>
+<p id="s7-domain-wall-correspondence" class="rh"><a class="pl" href="#s7-domain-wall-correspondence" aria-label="Link to this paragraph">¶</a><strong>Domain-wall correspondence.</strong> The correspondence of main-text section 6 is structural: in lattice QCD the fifth dimension and the Pauli–Villars field are parts of a regulator, whereas DT’s mass axis is physical. We have not shown that DT’s half-line theory has the same measure, and the continuum limit of the resulting lattice theory is not constructed.</p>
+<p id="s7-light-quarks" class="rh"><a class="pl" href="#s7-light-quarks" aria-label="Link to this paragraph">¶</a><strong>Light quarks.</strong> With light quarks the lightest state of QCD is the pion, not a glueball, so the mass gap is set by the quark masses and would close for massless quarks; quarks also screen the colour charge, so Wilson loops lose the area law at large distances. The pure-gauge mass gap is a statement about the gluon sector. For the full determinant at small <span class="math inline">\(\kappa\)</span> the gap is that of Osterwalder and Seiler <span class="citation" data-cites="osterwalder1978">(<a href="#ref-osterwalder1978" role="doc-biblioref">K. Osterwalder and Seiler 1978</a>)</span>.</p>
+<p id="s7-heavy-quarks-at-strong-coupling" class="rh"><a class="pl" href="#s7-heavy-quarks-at-strong-coupling" aria-label="Link to this paragraph">¶</a><strong>Heavy quarks at strong coupling</strong>  <a class="tag" href="#tag-Q2">[Q2]</a>. For Wilson quarks, <span class="math inline">\(D=1-\kappa H\)</span> with <span class="math inline">\(H_{x,x+\mu}=(1-\gamma_\mu)U_\mu(x)\)</span> and <span class="math inline">\(H_{x+\mu,x}=(1+\gamma_\mu)U_\mu(x)^\dagger\)</span>, the weight of <span class="math inline">\(n_f\)</span> degenerate flavours is <span class="math inline">\(\det D^{n_f}=\exp(-n_f\sum_n\kappa^n\operatorname{Tr}H^n/n)\)</span>, convergent for <span class="math inline">\(\kappa&lt;1/16\)</span> since <span class="math inline">\(\|H\|\le16\)</span>. Backtracking steps vanish, <span class="math inline">\((1-\gamma_\mu)(1+\gamma_\mu)=0\)</span>. The spin trace around a plaquette is <span class="math inline">\(-8\)</span> in all twelve oriented planes, and each oriented plaquette occurs with four starting points, so the order-<span class="math inline">\(\kappa^4\)</span> term is <span class="math inline">\(16n_f\kappa^4\sum_P\operatorname{Re}\operatorname{tr}U_P\)</span>. Against the Wilson weight <span class="math inline">\(\exp(\tfrac\beta3\sum_P\operatorname{Re}\operatorname{tr}U_P)\)</span> this is <span class="math inline">\(\beta\to\beta+48n_f\kappa^4\)</span>, so the truncated theory is in the Lean window (<code>su3_mass_gap_4d_of_lt_19</code>) when <span class="math inline">\(\beta+48n_f\kappa^4&lt;3/19\)</span>. At <span class="math inline">\(\kappa=1/16\)</span> the shift is <span class="math inline">\(0.0015\)</span> for <span class="math inline">\(n_f=2\)</span>, under one per cent of the window. The terms of order <span class="math inline">\(\kappa^6\)</span> and higher are neither included nor bounded, so this is a statement about the truncated action; the full series is covered by the Osterwalder–Seiler theorem <span class="citation" data-cites="osterwalder1978">(<a href="#ref-osterwalder1978" role="doc-biblioref">K. Osterwalder and Seiler 1978</a>)</span>, which we do not formalise. Positivity uses an even number of degenerate flavours. DT’s six flavours are not degenerate, so this describes the heavy-quark regime of a model, not DT’s physical quarks. The terms of order <span class="math inline">\(\kappa^6\)</span> and higher are local loop actions of the kind covered by the general-action theorem ( <a class="tag" href="#tag-G6">[G6]</a>), but the full series is not of finite range.</p>
+<p id="s7-heavy-quarks-in-lean" class="rh"><a class="pl" href="#s7-heavy-quarks-in-lean" aria-label="Link to this paragraph">¶</a><strong>Heavy quarks in Lean</strong>  <a class="tag" href="#tag-Q3">[Q3]</a>. <code>LGT/General/HoppingShift.lean</code> in the <code>lgt</code> fork, with explicit Euclidean gamma matrices over <span class="math inline">\(\mathbb Z[i]\)</span>: <code>gamma_clifford</code> and <code>gamma_hermitian</code>; <code>backtrack_zero</code>, <span class="math inline">\((1-\gamma_\mu)(1+\gamma_\mu)=0\)</span>; <code>plaquette_spin_trace</code>, the trace <span class="math inline">\(-8\)</span> for all twelve ordered pairs <span class="math inline">\(\mu\ne\nu\)</span>; <code>kappa4_coeff</code>, the coefficient <span class="math inline">\(-\tfrac14\cdot4\cdot(-8)\cdot2=16\)</span>. In the library’s normalisation (weight <span class="math inline">\(\exp(-\beta\sum_P(3-\operatorname{Re}\operatorname{tr}U_P))\)</span>, so <span class="math inline">\(\beta=\beta_W/3\)</span>), <code>boltzmannWeight_mul_hopping</code> shows that the Wilson weight times <span class="math inline">\(\exp(c\sum_P\operatorname{Re}\operatorname{tr}U_P)\)</span> is a constant times the Wilson weight at <span class="math inline">\(\beta+c\)</span>; <code>su3_mass_gap_heavy_quarks</code> gives exponential clustering for <span class="math inline">\(0&lt;\beta\)</span>, <span class="math inline">\(\beta+16n_f\kappa^4&lt;1/19\)</span> (that is, <span class="math inline">\(\beta_W+48n_f\kappa^4&lt;3/19\)</span>); and <code>hopping_shift_small</code> shows that for <span class="math inline">\(n_f=2\)</span>, <span class="math inline">\(\kappa\le1/16\)</span> the shift is below one per cent of the window. The determinant identity and the enumeration of length-four loops are not formalised. Standard axioms only.</p>
+</section>
+<section id="sec:ew" class="level1">
+<h1><a class="hn" href="#sec:ew">S8</a> The electroweak sector</h1>
+<p id="s8-weak-field-and-hypercharge" class="rh"><a class="pl" href="#s8-weak-field-and-hypercharge" aria-label="Link to this paragraph">¶</a><strong>Weak field and hypercharge</strong>  <a class="tag" href="#tag-E1">[E1]</a>. <code>Electroweak.lean</code> works with the construction’s own SU(2) example (<code>YM.Examples.SU2</code>). It builds coordinates on <span class="math inline">\(\mathfrak{su}(2)\)</span> (<span class="math inline">\(\dim=3\)</span>, <code>su2_finrank</code>), computes the adjoint trace form, <span class="math inline">\(\operatorname{tr}(\mathrm{ad}\,X)^2=-8\)</span> on a unit generator (<code>trace_ad_sq</code>), and proves <code>su2_casimir</code>: the Casimir is 8, so <span class="math inline">\(2b_0=11/(3\pi^2)\)</span> (<code>su2_slope</code>). <code>weak_existence</code> is the construction’s SU(2) existence theorem, and <code>weak_running</code> gives <span class="math inline">\(|\beta/\ln(1/a)-11/(3\pi^2)|&lt;\varepsilon\)</span> eventually along any constructed family. With the doublet trace form <span class="math inline">\(-\operatorname{tr}XY=2\langle x,y\rangle\)</span> (<code>doublet_index</code>), <span class="math inline">\(b_0(n_W,n_S)=(88-4n_W-2n_S)/(48\pi^2)\)</span> (<code>b0w_eq_beta0</code>), positive iff <span class="math inline">\(2n_W+n_S&lt;44\)</span> (<code>b0w_pos_iff</code>); DT’s <span class="math inline">\(n_W=12\)</span>, <span class="math inline">\(n_S=1\)</span> give <span class="math inline">\(\beta_0=19/6\)</span> (<code>dt_weak_beta0</code>); and with <span class="math inline">\(\ell\)</span> partner levels, <span class="math inline">\(n_W=12+24\ell\)</span> and asymptotic freedom holds iff <span class="math inline">\(\ell=0\)</span> (<code>weak_af_iff_no_partner_level</code>). For U(1)<span class="math inline">\(_Y\)</span>, <span class="math inline">\(b_Y=\tfrac23\sum_{\rm Weyl}Y^2+\tfrac13\sum_{\rm scalar}Y^2\ge0\)</span> for any content (<code>hyper_b_nonneg</code>); per generation <span class="math inline">\(\sum Y^2=10/3\)</span> (<code>genY2_dt</code>) and DT’s content gives <span class="math inline">\(41/6\)</span> (<code>dt_hyper_b</code>).</p>
+<p id="s8-anomalies" class="rh"><a class="pl" href="#s8-anomalies" aria-label="Link to this paragraph">¶</a><strong>Anomalies</strong>  <a class="tag" href="#tag-E1">[E1]</a>. With <span class="math inline">\(Y_L=-1/2\)</span> and <span class="math inline">\(Y_{e^c}=1\)</span>, the conditions <span class="math inline">\(\mathrm{SU}(3)^2Y\)</span>, <span class="math inline">\(\mathrm{SU}(2)^2Y\)</span>, grav<span class="math inline">\(^2Y\)</span> and <span class="math inline">\(Y^3\)</span> (and SU(3)<span class="math inline">\(^3\)</span>) hold for <span class="math inline">\(N_c\)</span> colours iff <span class="math inline">\(Y_Q=1/(2N_c)\)</span> and <span class="math inline">\(\{Y_{u^c},Y_{d^c}\}=\{-\tfrac12-\tfrac1{2N_c},
+\tfrac12-\tfrac1{2N_c}\}\)</span> (<code>anomaly_free_iff</code>); at <span class="math inline">\(N_c=3\)</span>, <span class="math inline">\((1/6;-2/3,1/3)\)</span> (<code>anomaly_free_three</code>) and <span class="math inline">\(Q_u=2/3\)</span> (<code>up_charge_three</code>). The number of doublets per generation, <span class="math inline">\(N_c+1\)</span>, is even iff <span class="math inline">\(N_c\)</span> is odd (<code>witten_iff_odd</code>). This puts ledger item Q14, previously checked by <code>strong_sector_su3.sage</code>, in Lean. Standard axioms only; the bridge audit covers the file.</p>
+<p id="s8-single-link-terms" class="rh"><a class="pl" href="#s8-single-link-terms" aria-label="Link to this paragraph">¶</a><strong>Single-link terms</strong>  <a class="tag" href="#tag-E2">[E2]</a>. <code>LGT/General/SiteTerms.lean</code> in the <code>lgt</code> fork: for supports <code>suppWithLinks</code> (the old supports plus one singleton per new term), the influence bound is unchanged (<code>potInfl_withLinks</code>), and <code>gen_covariance_decay_withLinks</code> gives the decay bound of <code>gen_covariance_decay_local</code> for <span class="math inline">\(\Phi+\Psi\)</span> whenever <span class="math inline">\(\Phi\)</span> satisfies the Dobrushin row and column bounds, for any continuous single-link terms <span class="math inline">\(\Psi_j\)</span> of finite oscillation. Applied to the unitary-gauge Higgs hopping term <span class="math inline">\(-\kappa\sum_\ell\operatorname{Re}\operatorname{tr}U_\ell\)</span>, this keeps the gauge–Higgs model in every window of the pure gauge action. Standard axioms only.</p>
+<p id="s8-unitary-gauge" class="rh"><a class="pl" href="#s8-unitary-gauge" aria-label="Link to this paragraph">¶</a><strong>Unitary gauge</strong>  <a class="tag" href="#tag-E3">[E3]</a>. <code>LGT/General/UnitaryGauge.lean</code> in the <code>lgt</code> fork. The Higgs field is a group-valued field on sites (for SU(2), a fixed-length doublet, <span class="math inline">\(S^3\cong\mathrm{SU}(2)\)</span>) with product Haar measure. <code>suHaar_biInvariant</code>: the Haar probability measure on SU(<span class="math inline">\(n\)</span>) is left- and right-invariant (right-invariance from the uniqueness of Haar probability measures). <code>measurePreserving_gaugeTransform</code>: gauge transformations preserve the product Haar measure on links. <code>unitary_gauge_iterated</code>: for a jointly gauge-invariant integrand the Higgs integral drops out. <code>higgsHopping_gauge_invariant</code> and <code>higgsHopping_unitary</code>: the hopping action <span class="math inline">\(-\kappa\sum_\ell\operatorname{Re}\operatorname{tr}(\phi_x^{-1}U_\ell\phi_{x+\hat\mu})\)</span> is gauge invariant and is the single-link sum at <span class="math inline">\(\phi=1\)</span> (<code>hopLink_local</code>). <code>gaugeHiggsExpect_unitary</code>: the gauge–Higgs expectation of a gauge-invariant observable equals the pure-link expectation with the single-link terms, which  <a class="tag" href="#tag-E2">[E2]</a> covers. Standard axioms only. A fixed-length doublet is an element of <span class="math inline">\(S^3\cong\mathrm{SU}(2)\)</span>, with Haar measure as its uniform measure, and on a finite lattice with a compact group the passage to unitary gauge is an exact change of variables, not a gauge fixing with Gribov-type ambiguities. A Higgs field of variable length, the radial mode of the Standard Model Higgs, is not covered.</p>
+<p id="s8-higgs-and-yukawa-sector-beyond-tree-level" class="rh"><a class="pl" href="#s8-higgs-and-yukawa-sector-beyond-tree-level" aria-label="Link to this paragraph">¶</a><strong>Higgs and Yukawa sector beyond tree level</strong>  <a class="tag" href="#tag-E4">[E4]</a>. <code>yukawa_higgs_partners.py</code> (37 checks). <em>Profiles.</em> The doublet keeps <span class="math inline">\(\psi_L\)</span> at the edge (operator <span class="math inline">\(\partial_y+M\)</span>, <span class="math inline">\(f_R(0)=0\)</span>), the singlet <span class="math inline">\(\psi_R\)</span> (native mass of opposite sign, <span class="math inline">\(f_L(0)=0\)</span>), so that the zero modes share the profile <span class="math inline">\(\sqrt{2M}e^{-My}\)</span>. The doublet’s left-handed and the singlet’s right-handed profiles then obey the same operator <span class="math inline">\(-\partial_y^2+M^2\)</span> with the same Robin condition <span class="math inline">\(f&#39;(0)=-Mf(0)\)</span> (checked symbolically), so they form one orthonormal set: zero mode plus partners <span class="math inline">\(f_k=\cos ky-(M/k)\sin ky\)</span>, <span class="math inline">\(m^2=M^2+k^2\)</span> (completeness checked by Parseval on a test profile). The Yukawa overlap is therefore <span class="math inline">\(\delta\)</span> in level; the zero-mode–partner overlap vanishes and is non-zero for <span class="math inline">\(M_1\ne M_2\)</span>. <em>One level.</em> Basis <span class="math inline">\((D_{uL},S_L)\)</span>, <span class="math inline">\((D_{uR},S_R)\)</span>: mass matrix <span class="math inline">\(\begin{pmatrix}m&amp;a\\0&amp;m
+\end{pmatrix}\)</span>, <span class="math inline">\(a=y_tv/\sqrt2\)</span>; <span class="math inline">\(\det=m^2\)</span> independent of <span class="math inline">\(v\)</span>, so the heavy-fermion low-energy amplitude <span class="citation" data-cites="kniehl1995">(<a href="#ref-kniehl1995" role="doc-biblioref">Kniehl and Spira 1995</a>)</span> <span class="math inline">\(\sum_i(\partial m_i/\partial v)/m_i\,A_{1/2}(\tau_i)\)</span> vanishes up to <span class="math inline">\(O(m_h^2/m^2)\)</span> (numerically <span class="math inline">\(&lt;10^{-3}\)</span> of the top’s at <span class="math inline">\(m=1\)</span> TeV). <em>Self-energy.</em> The vertex <span class="math inline">\(y\phi\bar\psi_1P_R\psi_2\)</span> with both Dirac masses <span class="math inline">\(m\)</span> gives <span class="math inline">\(\operatorname{tr}[P_R(\not{k}+m)P_L(\not{k}+\not{p}+m)]=2k\cdot(k+p)\)</span> (mass terms drop by chirality) and the once-subtracted kernel <span class="math inline">\(G(Q,m)=(1+2m^2/Q^2)\int_0^1\ln(1+x(1-x)Q^2/m^2)\,dx\)</span>. Its open-level weight <span class="math inline">\(n=\tfrac12dG/d\ln Q\)</span> is 1 for <span class="math inline">\(Q\gg m\)</span> (the top’s normalisation, <span class="math inline">\(3y_t^2\)</span> in <span class="math inline">\(\gamma_H\)</span>) and <span class="math inline">\((2/15)Q^2/m^2\)</span> for <span class="math inline">\(Q\ll m\)</span>; the tower gives <span class="math inline">\(N(Q)=c\,(L/\pi)Q\)</span> with <span class="math inline">\(c=0.540\)</span> at large <span class="math inline">\(Q\)</span>, used as <span class="math inline">\(N=c(L/\pi)\sqrt{Q^2-M^2}\)</span>. <em>Truncated running</em> (general one-loop formulas <span class="citation" data-cites="machacek1983 machacek1984 machacek1985">(<a href="#ref-machacek1983" role="doc-biblioref">Machacek and Vaughn 1983</a>, <a href="#ref-machacek1984" role="doc-biblioref">1984</a>, <a href="#ref-machacek1985" role="doc-biblioref">1985</a>)</span>). DT’s anomaly-fixed charges ( <a class="tag" href="#tag-E1">[E1]</a>) give <span class="math inline">\(b=(-7,-19/6,41/6)\)</span>; <span class="math inline">\(Y_H=Y_t-Y_Q=1/2\)</span>; <span class="math inline">\(y_t\)</span> gauge terms <span class="math inline">\(3\sum(C(Q)+C(t))=(8,9/4,17/12)\)</span>; <span class="math inline">\(9/2=3/2+N_c\)</span>; <span class="math inline">\(\lambda\)</span> terms <span class="math inline">\(24\lambda^2\)</span>, <span class="math inline">\(+4\lambda\gamma_H\)</span>, <span class="math inline">\(-2N_cy_t^4\)</span>, <span class="math inline">\(-\lambda(9g_2^2+3g&#39;^2)\)</span>, <span class="math inline">\(+\tfrac38(2g_2^4+(g_2^2+g&#39;^2)^2)\)</span>. From <span class="math inline">\(\overline{\rm MS}\)</span> values at <span class="math inline">\(m_t\)</span> (indicative) <span class="math inline">\(y_t\)</span> stays perturbative to <span class="math inline">\(M_{\rm Pl}\)</span> (<span class="math inline">\(y_t=0.41\)</span>) and <span class="math inline">\(\lambda&lt;0\)</span> above <span class="math inline">\(8\times10^7\)</span> GeV at one loop, the Standard Model’s metastability (higher orders move it up <span class="citation" data-cites="buttazzo2013">(<a href="#ref-buttazzo2013" role="doc-biblioref">Buttazzo et al. 2013</a>)</span>). <em>Untruncated.</em> Each open level adds <span class="math inline">\((8,8,40/3)\)</span> to <span class="math inline">\(b\)</span>, <span class="math inline">\(3y_t^2\)</span> to <span class="math inline">\(\gamma_H\)</span> and <span class="math inline">\(-6y_t^4\)</span> to <span class="math inline">\(\beta_\lambda\)</span>; the zero-mode <span class="math inline">\(y_t\)</span> vertex and fermion legs get no tower term (level-diagonal couplings). From the Standard Model couplings at <span class="math inline">\(M\)</span>, the first coupling to reach <span class="math inline">\(4\pi\)</span> (<span class="math inline">\(g_3\)</span> at <span class="math inline">\(M=10^4\)</span> GeV, <span class="math inline">\(g&#39;\)</span> at <span class="math inline">\(10^{17}\)</span> GeV) does so at <span class="math inline">\(Q/M=87\)</span>, 8.9, 1.97, 1.04 (<span class="math inline">\(M=10^4\)</span> GeV) and 153, 17, 3.0, 1.07 (<span class="math inline">\(10^{17}\)</span> GeV) for <span class="math inline">\(LM=1\)</span>, 10, 100, <span class="math inline">\(10^4\)</span>; where <span class="math inline">\(\lambda(M)&gt;0\)</span>, <span class="math inline">\(\lambda\)</span> turns negative first. <em><span class="math inline">\(T\)</span> parameter.</em> Lavoura–Silva form <span class="citation" data-cites="lavoura1993">(<a href="#ref-lavoura1993" role="doc-biblioref">Lavoura and Silva 1993</a>)</span> for vector-like quarks, checked against the Standard Model top–bottom value, a degenerate vector-like doublet (<span class="math inline">\(T=0\)</span>) and the singlet-partner closed form; one level gives <span class="math inline">\(T=0.0128\)</span> at 1 TeV, falling as <span class="math inline">\(1/m^2\)</span>, and the tower <span class="math inline">\(T\simeq k_TL/2M\)</span>. <span class="math inline">\(T&lt;0.2\)</span> gives <span class="math inline">\(M&gt;0.54\)</span>, 1.8, 18 TeV for <span class="math inline">\(LM=10\)</span>, 100, <span class="math inline">\(10^4\)</span> (the 1/<span class="math inline">\(m^2\)</span> form needs <span class="math inline">\(M\gg y_tv/\sqrt2\)</span>, so <span class="math inline">\(LM=1\)</span> is not quoted). All of this is one loop, leading-logarithm and in the model of  <a class="tag" href="#tag-M4">[M4]</a>; the matching at <span class="math inline">\(M\)</span> uses one-loop running from <span class="math inline">\(m_t\)</span>.</p>
+<p id="s8-the-only-renormalisable-lagrangian" class="rh"><a class="pl" href="#s8-the-only-renormalisable-lagrangian" aria-label="Link to this paragraph">¶</a><strong>The only renormalisable Lagrangian</strong>  <a class="tag" href="#tag-E5">[E5]</a>. <em>Lean.</em> <code>Renormalisable.lean</code> encodes each of the ten Weyl fields <span class="math inline">\(Q,u^c,d^c,L,e^c\)</span> and their conjugates by <span class="math inline">\(6Y\)</span>, triality, doublet or singlet, and spinor type, with the hypercharges proved anomaly-free (<code>y6_anomaly_free</code>, through the anomaly conditions of  <a class="tag" href="#tag-E1">[E1]</a>). <code>allowed</code> imposes the necessary conditions for an invariant: <span class="math inline">\(Y=0\)</span>, triality <span class="math inline">\(0\)</span>, an even number of doublets, even numbers of undotted and dotted spinors. <code>sm_unique</code>: for every fermion list and Higgs powers <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> with <span class="math inline">\(\tfrac32n_\psi+a+b\le4\)</span>, a monomial passes iff it is <span class="math inline">\(H^aH^{\dagger a}\)</span> (<span class="math inline">\(1\)</span>, <span class="math inline">\(|H|^2\)</span>, <span class="math inline">\(|H|^4\)</span>) or one of the Yukawa contents <span class="math inline">\(Qu^cH\)</span>, <span class="math inline">\(Qd^cH^\dagger\)</span>, <span class="math inline">\(Le^cH^\dagger\)</span> or their conjugates; <code>no_mass_term</code> (no <span class="math inline">\(\psi\psi\)</span>, Dirac or Majorana); <code>weinberg_allowed</code> (<span class="math inline">\(LLHH\)</span> passes at dimension 5). Standard axioms only; the derivative and field-strength terms are not in the Lean file. <em>Sage.</em> <code>renormalisable_uniqueness.py</code> counts singlets exactly: weights from Gelfand–Tsetlin patterns, invariants by the Weyl-character (Racah) formula over <span class="math inline">\(\mathrm{SU}(3)\times\mathrm{SU}(2)\times\mathrm{SL}(2,\mathbb C)\)</span>, symmetric powers for bosons and exterior powers for fermions, <span class="math inline">\(D\)</span> as a <span class="math inline">\((\tfrac12,\tfrac12)\)</span> block and <span class="math inline">\(F^\pm\)</span> as <span class="math inline">\((1,0)\)</span>, <span class="math inline">\((0,1)\)</span> adjoints; three generations as distinct fields. Of 2456 monomials of dimension <span class="math inline">\(\le4\)</span>, the invariants are: <span class="math inline">\(1\)</span>; <span class="math inline">\(|H|^2\)</span>; <span class="math inline">\(|H|^4\)</span>; <span class="math inline">\(D^2|H|^2\)</span> (1); <span class="math inline">\(\bar\psi\sigma\cdot D\psi\)</span> (9 per type); <span class="math inline">\(F^2\)</span> (6: three kinetic, three <span class="math inline">\(\theta\)</span>); Yukawas <span class="math inline">\(Qu^cH\)</span>, <span class="math inline">\(Qd^cH^\dagger\)</span>, <span class="math inline">\(Le^cH^\dagger\)</span> (9 each) and conjugates (54 complex). No <span class="math inline">\(F|H|^2\)</span>, dipole or odd scalar term. At dimension 5 the Weinberg operator (6 complex, symmetric) appears; a gauge-singlet fermion, absent in DT, would allow a Majorana mass. <em>Parameters.</em> <span class="math inline">\(\mathrm{U}(3)^5\)</span> acts on the Yukawas with rank 41 at five random coupling points (unbroken <span class="math inline">\(B\)</span>, <span class="math inline">\(L_e\)</span>, <span class="math inline">\(L_\mu\)</span>, <span class="math inline">\(L_\tau\)</span>), leaving 13; the anomalous <span class="math inline">\(\theta\)</span> shifts (<span class="math inline">\(B\)</span> and <span class="math inline">\(L\)</span> shift <span class="math inline">\(\theta_2\)</span> by <span class="math inline">\(3/2\)</span> each, <span class="math inline">\(\theta_3\)</span> not at all) raise the rank to 42, so <span class="math inline">\(B+L\)</span> removes <span class="math inline">\(\theta_2\)</span> and <span class="math inline">\(B-L\)</span> is exact, leaving <span class="math inline">\(13+\bar\theta\)</span>. Total <span class="math inline">\(3+2+14=19\)</span>, plus the constant (vacuum energy). Derivative classes are counted up to integration by parts (a Hilbert series would make this exact); <span class="math inline">\(\theta_Y\)</span> is unphysical in the absence of U(1) instantons.</p>
+<p id="s8-partners-in-the-higgs-sector-and-the-chiral-limit" class="rh"><a class="pl" href="#s8-partners-in-the-higgs-sector-and-the-chiral-limit" aria-label="Link to this paragraph">¶</a><strong>Partners in the Higgs sector, and the chiral limit.</strong> With the partner count of E4, a coupling reaches <span class="math inline">\(4\pi\)</span> within a factor of about 150 above <span class="math inline">\(M\)</span> for <span class="math inline">\(LM=1\)</span>, within 10% of <span class="math inline">\(M\)</span> for <span class="math inline">\(LM=10^4\)</span>, and at <span class="math inline">\(M\)</span> on the half-line; where <span class="math inline">\(\lambda(M)&gt;0\)</span>, the term <span class="math inline">\(-6y_t^4\)</span> of each level first drives the quartic negative. <span class="math inline">\(T&lt;0.2\)</span> requires <span class="math inline">\(M&gt;0.54\)</span> TeV at <span class="math inline">\(LM=10\)</span>, growing as <span class="math inline">\(\sqrt{LM}\)</span>, weaker than the bound from <span class="math inline">\(\alpha_s\)</span> (M5). The lattice SU(2)–Higgs theory of fixed length has no phase transition between its confining and Higgs regimes in part of its coupling space <span class="citation" data-cites="osterwalder1978 fradkin1979">(<a href="#ref-osterwalder1978" role="doc-biblioref">K. Osterwalder and Seiler 1978</a>; <a href="#ref-fradkin1979" role="doc-biblioref">Fradkin and Shenker 1979</a>)</span>. A gauge-invariant lattice definition of a chiral gauge theory is not established in general <span class="citation" data-cites="nielsen1981 luscher2001">(<a href="#ref-nielsen1981" role="doc-biblioref">Nielsen and Ninomiya 1981</a>; <a href="#ref-luscher2001" role="doc-biblioref">Lüscher 2002</a>)</span>: the domain-wall form gives chiral quarks coupled to the vector-like colour field, but for the weak field the mirror mode at the far edge carries the opposite chirality, and its decoupling is the open problem. DT’s truncation ansatz, read as a statement about the weak field, would be a statement of exactly this decoupling.</p>
+</section>
+<section id="sec:tools" class="level1">
+<h1><a class="hn" href="#sec:tools">S9</a> Verification tooling</h1>
+<p id="s9-axiom-audits" class="rh"><a class="pl" href="#s9-axiom-audits" aria-label="Link to this paragraph">¶</a><strong>Axiom audits.</strong> The bridge’s <code>AxiomAudit.lean</code> enumerates every <code>DTYM</code> and <code>DTWilliams</code> declaration and throws an error, failing the build, if any depends on an axiom other than <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<p id="s9-kernel-replay-and-frozen-statements" class="rh"><a class="pl" href="#s9-kernel-replay-and-frozen-statements" aria-label="Link to this paragraph">¶</a><strong>Kernel replay and frozen statements.</strong> <code>verification/VerifyDT.lean</code> replays every DT theorem in Lean’s kernel in an environment containing only Lean, Mathlib and Physlib; compares 26 headline theorems with frozen copies of their statements, so a headline cannot be weakened unnoticed; and reports any theorem whose conclusion is one of its hypotheses. <code>verification/UsageDT.lean</code> reports which theorems lie in the dependency closure of the headlines.</p>
+<p id="s9-continuous-integration" class="rh"><a class="pl" href="#s9-continuous-integration" aria-label="Link to this paragraph">¶</a><strong>Continuous integration.</strong> The Dynamic-Theory-GR-SM repository runs the DT build and <code>VerifyDT</code> on every push; the bridge build, its audit and the shared-file check run on a schedule on the author’s workstation.</p>
+</section>
+<section id="sec:index" class="level1">
+<h1><a class="hn" href="#sec:index">S10</a> Code index</h1>
+<p>Paths are relative to the repository. Lean files are in <code>01_code/lean/bridge/YangMillsBridge/</code> unless shown as <code>T_Q*</code> or <code>T2_1</code>, which are in <code>01_code/lean/bridge/Layer3/Lean/</code> and <code>Layer2/Lean/</code>. Sage scripts are in <code>01_code/sage/</code> or, for S1–S3, <code>01_code/lean/bridge/scripts/</code>; results are in <code>02_results/</code>. Tags G are in <code>lean/lgt-su3/</code> (section <a href="#sec:gap" class="xref">S6</a>); the commits shown are listed in its <code>FORK.md</code>. Counts are the asserted checks.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tag</th>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tag-L1">
+<td><a class="hn" href="#tag-L1">L1</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/SU3.lean"><code>SU3</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/ConcreteSU3.lean"><code>ConcreteSU3</code></a></td>
+<td style="text-align: left;">SU(3) in the construction</td>
+</tr>
+<tr id="tag-L2">
+<td><a class="hn" href="#tag-L2">L2</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q14_ColourCommutant.lean"><code>T_Q14_ColourCommutant</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/ColourLink.lean"><code>ColourLink</code></a></td>
+<td style="text-align: left;">colour group</td>
+</tr>
+<tr id="tag-L3">
+<td><a class="hn" href="#tag-L3">L3</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q15_ColourNormalisation.lean"><code>T_Q15_ColourNormalisation</code></a></td>
+<td style="text-align: left;">normalisation, action density</td>
+</tr>
+<tr id="tag-L4">
+<td><a class="hn" href="#tag-L4">L4</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q16_GaugeRestriction.lean"><code>T_Q16_GaugeRestriction</code></a></td>
+<td style="text-align: left;">gauge field at the edge</td>
+</tr>
+<tr id="tag-L5">
+<td><a class="hn" href="#tag-L5">L5</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Spacetime.lean"><code>Spacetime</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Lorentz.lean"><code>Lorentz</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer2/Lean/T2_1_Minkowski5D.lean"><code>Layer2/Lean/T2_1_Minkowski5D</code></a></td>
+<td style="text-align: left;">metric, Lorentz group</td>
+</tr>
+<tr id="tag-L6">
+<td><a class="hn" href="#tag-L6">L6</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/WilsonPrescription.lean"><code>WilsonPrescription</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Observables.lean"><code>Observables</code></a></td>
+<td style="text-align: left;"><span class="math inline">\(\beta=6/g^2\)</span>, admissible density</td>
+</tr>
+<tr id="tag-L7">
+<td><a class="hn" href="#tag-L7">L7</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Existence.lean"><code>Existence</code></a></td>
+<td style="text-align: left;">endpoint</td>
+</tr>
+<tr id="tag-L8">
+<td><a class="hn" href="#tag-L8">L8</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/OneLoop.lean"><code>OneLoop</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/TraceField.lean"><code>TraceField</code></a></td>
+<td style="text-align: left;">running, trace anomaly</td>
+</tr>
+<tr id="tag-L9">
+<td><a class="hn" href="#tag-L9">L9</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/FreePhoton.lean"><code>FreePhoton</code></a></td>
+<td style="text-align: left;">Euclidean free photon</td>
+</tr>
+<tr id="tag-L10">
+<td><a class="hn" href="#tag-L10">L10</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/AxiomAudit.lean"><code>AxiomAudit</code></a></td>
+<td style="text-align: left;">audit, 397 declarations</td>
+</tr>
+<tr id="tag-S1">
+<td><a class="hn" href="#tag-S1">S1</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/scripts/wilson_expansion_check.sage"><code>wilson_expansion_check.sage</code></a></td>
+<td style="text-align: left;">plaquette expansion</td>
+</tr>
+<tr id="tag-S2">
+<td><a class="hn" href="#tag-S2">S2</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/scripts/free_F2_normalisation.sage"><code>free_F2_normalisation.sage</code></a></td>
+<td style="text-align: left;">free <span class="math inline">\(F^2\)</span> correlator</td>
+</tr>
+<tr id="tag-S3">
+<td><a class="hn" href="#tag-S3">S3</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/scripts/plaquette_continuum_check.py"><code>plaquette_continuum_check.py</code></a></td>
+<td style="text-align: left;">classical continuum step (numerical)</td>
+</tr>
+<tr id="tag-M1">
+<td><a class="hn" href="#tag-M1">M1</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/heavy_massaxis_partners.sage"><code>heavy_massaxis_partners.sage</code></a> (11)</td>
+<td style="text-align: left;">spectrum, zero mode, partners, size of <span class="math inline">\(M\)</span></td>
+</tr>
+<tr id="tag-M2">
+<td><a class="hn" href="#tag-M2">M2</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_running.sage"><code>partner_running.sage</code></a> (7)</td>
+<td style="text-align: left;">earlier sharp-threshold count</td>
+</tr>
+<tr id="tag-M4">
+<td><a class="hn" href="#tag-M4">M4</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_5d_running.py"><code>partner_5d_running.py</code></a> (37)</td>
+<td style="text-align: left;">one-loop tower formula and its asymptotics, cut tower, weight rescaling, scales, one-loop bound</td>
+</tr>
+<tr id="tag-M5">
+<td><a class="hn" href="#tag-M5">M5</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/alphas_running_bound.py"><code>alphas_running_bound.py</code></a> (37)</td>
+<td style="text-align: left;">fit of the partner running to ATLAS <span class="math inline">\(\alpha_s(Q)\)</span>; 95% bounds on <span class="math inline">\(M\)</span>; injection test</td>
+</tr>
+<tr id="tag-M3">
+<td><a class="hn" href="#tag-M3">M3</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/u4_constraint_closure.sage"><code>u4_constraint_closure.sage</code></a> (6)</td>
+<td style="text-align: left;">closure; pair creation</td>
+</tr>
+<tr id="tag-T1">
+<td><a class="hn" href="#tag-T1">T1</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/bulk_mode_cancellation.sage"><code>bulk_mode_cancellation.sage</code></a> (20)</td>
+<td style="text-align: left;">mirror field, cancellation, gravity</td>
+</tr>
+<tr id="tag-T2">
+<td><a class="hn" href="#tag-T2">T2</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/charge_conjugation_route.sage"><code>charge_conjugation_route.sage</code></a> (11)</td>
+<td style="text-align: left;"><span class="math inline">\(C\)</span>, <span class="math inline">\(S\)</span>, CP<span class="math inline">\(_4\)</span></td>
+</tr>
+<tr id="tag-T3">
+<td><a class="hn" href="#tag-T3">T3</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/fermionic_constraint_route.sage"><code>fermionic_constraint_route.sage</code></a> (17)</td>
+<td style="text-align: left;">kernel-projection constraint</td>
+</tr>
+<tr id="tag-G1">
+<td><a class="hn" href="#tag-G1">G1</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/StrongCoupling.lean"><code>LGT/MassGap/StrongCoupling</code></a></td>
+<td style="text-align: left;">clustering from any influence bound</td>
+</tr>
+<tr id="tag-G2">
+<td><a class="hn" href="#tag-G2">G2</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/GaugeField/SU3Haar.lean"><code>LGT/GaugeField/SU3Haar</code></a></td>
+<td style="text-align: left;">SU(3) Haar moments, <span class="math inline">\(\|M&#39;-M\|^2\le9\)</span></td>
+</tr>
+<tr id="tag-G3">
+<td><a class="hn" href="#tag-G3">G3</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/TiltBound.lean"><code>LGT/MassGap/TiltBound</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/SU3Averaged.lean"><code>SU3Averaged</code></a></td>
+<td style="text-align: left;">tilt bound; averaged influence</td>
+</tr>
+<tr id="tag-G4">
+<td><a class="hn" href="#tag-G4">G4</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/SU3Averaged.lean"><code>SU3Averaged</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/AxiomCheckSU.lean"><code>AxiomCheckSU.lean</code></a></td>
+<td style="text-align: left;">SU(3), <span class="math inline">\(d=4\)</span>, <span class="math inline">\(\beta&lt;3/19\)</span>; audit</td>
+</tr>
+<tr id="tag-G5">
+<td><a class="hn" href="#tag-G5">G5</a></td>
+<td style="text-align: left;"><code>ym-gap</code>: <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/ym-gap/ConditionalGap.lean"><code>ConditionalGap.lean</code></a> (commit 2be9c60)</td>
+<td style="text-align: left;">H <span class="math inline">\(\Rightarrow\)</span> continuum mass gap, every simple group</td>
+</tr>
+<tr id="tag-G6">
+<td><a class="hn" href="#tag-G6">G6</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/GenGibbs.lean"><code>LGT/General/GenGibbs</code></a></td>
+<td style="text-align: left;">Gibbs specification of a general local action</td>
+</tr>
+<tr id="tag-G7">
+<td><a class="hn" href="#tag-G7">G7</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/GenStrongCoupling.lean"><code>LGT/General/GenStrongCoupling</code></a></td>
+<td style="text-align: left;">influence <span class="math inline">\(\le\tanh(K_{xy}/2)\)</span>; decay for <span class="math inline">\(\alpha&lt;1\)</span></td>
+</tr>
+<tr id="tag-G8">
+<td><a class="hn" href="#tag-G8">G8</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/BlockedDecay.lean"><code>LGT/General/BlockedDecay</code></a> (commit 53c91fb)</td>
+<td style="text-align: left;">decay in physical units on a blocked lattice</td>
+</tr>
+<tr id="tag-N1">
+<td><a class="hn" href="#tag-N1">N1</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lattice/su3_glueball.c"><code>lattice/su3_glueball.c</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lattice/analyse_glueball.py"><code>analyse_glueball.py</code></a></td>
+<td style="text-align: left;">glueball mass, string tension</td>
+</tr>
+<tr id="tag-N2">
+<td><a class="hn" href="#tag-N2">N2</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lattice/su3_mcrg.c"><code>lattice/su3_mcrg.c</code></a>, <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lattice/analyse_mcrg.py"><code>analyse_mcrg.py</code></a></td>
+<td style="text-align: left;">blocked couplings, Dobrushin <span class="math inline">\(\alpha\)</span></td>
+</tr>
+<tr id="tag-Q1">
+<td><a class="hn" href="#tag-Q1">Q1</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean"><code>Quarks</code></a></td>
+<td style="text-align: left;">quark index, <span class="math inline">\(\beta_0(n_f)\)</span>, <span class="math inline">\(\beta_0=7\)</span>, partner levels</td>
+</tr>
+<tr id="tag-Q2">
+<td><a class="hn" href="#tag-Q2">Q2</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lattice/hopping_shift.py"><code>lattice/hopping_shift.py</code></a></td>
+<td style="text-align: left;">spin trace <span class="math inline">\(-8\)</span>; <span class="math inline">\(\Delta\beta=48n_f\kappa^4\)</span></td>
+</tr>
+<tr id="tag-Q3">
+<td><a class="hn" href="#tag-Q3">Q3</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/HoppingShift.lean"><code>LGT/General/HoppingShift</code></a> (commit 296561f)</td>
+<td style="text-align: left;">spin trace, shift and gap in Lean</td>
+</tr>
+<tr id="tag-E1">
+<td><a class="hn" href="#tag-E1">E1</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean"><code>Electroweak</code></a></td>
+<td style="text-align: left;">SU(2) Casimir 8, weak <span class="math inline">\(\beta_0=19/6\)</span>, <span class="math inline">\(b_Y=41/6\)</span>, anomalies</td>
+</tr>
+<tr id="tag-E2">
+<td><a class="hn" href="#tag-E2">E2</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/SiteTerms.lean"><code>LGT/General/SiteTerms</code></a> (commit 5d9b2b0)</td>
+<td style="text-align: left;">single-link terms keep the window</td>
+</tr>
+<tr id="tag-E3">
+<td><a class="hn" href="#tag-E3">E3</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/UnitaryGauge.lean"><code>LGT/General/UnitaryGauge</code></a> (commit da9e78c)</td>
+<td style="text-align: left;">unitary gauge; Higgs integral drops out</td>
+</tr>
+<tr id="tag-E4">
+<td><a class="hn" href="#tag-E4">E4</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/yukawa_higgs_partners.py"><code>yukawa_higgs_partners.py</code></a> (37)</td>
+<td style="text-align: left;">level-diagonal Yukawa; <span class="math inline">\(\det\)</span> of a level; Higgs self-energy of the tower; truncated SM running of <span class="math inline">\(y_t\)</span>, <span class="math inline">\(\lambda\)</span>; breakdown above <span class="math inline">\(M\)</span>; <span class="math inline">\(T\)</span> parameter</td>
+</tr>
+<tr id="tag-E5">
+<td><a class="hn" href="#tag-E5">E5</a></td>
+<td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Renormalisable.lean"><code>Renormalisable</code></a>; <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/renormalisable_uniqueness.py"><code>renormalisable_uniqueness.py</code></a> (29)</td>
+<td style="text-align: left;">selection rules, <code>sm_unique</code>; invariant count, 19 parameters, Weinberg at dimension 5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-atlas2023teec" class="csl-entry" role="listitem">
+Aad, G. et al. 2023. <span>“Determination of the Strong Coupling Constant from Transverse Energy-Energy Correlations in Multijet Events at Sqrt(s) = 13 TeV with the ATLAS Detector.”</span> <em>Journal of High Energy Physics</em> 2023 (7): 085. <a href="https://doi.org/10.1007/jhep07(2023)085">https://doi.org/10.1007/jhep07(2023)085</a>.
+</div>
+<div id="ref-athenodorou2020" class="csl-entry" role="listitem">
+Athenodorou, Andreas, and Michael Teper. 2020. <span>“The Glueball Spectrum of <span>SU(3)</span> Gauge Theory in 3 + 1 Dimensions.”</span> <em>Journal of High Energy Physics</em> 2020 (11): 172. <a href="https://doi.org/10.1007/jhep11(2020)172">https://doi.org/10.1007/jhep11(2020)172</a>.
+</div>
+<div id="ref-atlas2023teecdata" class="csl-entry" role="listitem">
+ATLAS Collaboration. 2025. <span>“<span>ATLAS</span> <span>TEEC</span> Measurement at <span class="math inline">\(\sqrt{s}=13\)</span> <span>TeV</span>: Strong Coupling at Scale <span class="math inline">\(Q\)</span> (Data Tables).”</span> HEPData record ins2625697, version 2. <a href="https://doi.org/10.17182/hepdata.135073.v2">https://doi.org/10.17182/hepdata.135073.v2</a>.
+</div>
+<div id="ref-buttazzo2013" class="csl-entry" role="listitem">
+Buttazzo, Dario, Giuseppe Degrassi, Pier Paolo Giardino, Gian F. Giudice, Filippo Sala, Alberto Salvio, and Alessandro Strumia. 2013. <span>“Investigating the Near-Criticality of the <span>Higgs</span> Boson.”</span> <em>Journal of High Energy Physics</em> 2013 (12): 089. <a href="https://doi.org/10.1007/jhep12(2013)089">https://doi.org/10.1007/jhep12(2013)089</a>.
+</div>
+<div id="ref-dobrushin1968" class="csl-entry" role="listitem">
+Dobrushin, R. L. 1968. <span>“The Description of a Random Field by Means of Conditional Probabilities and Conditions of Its Regularity.”</span> <em>Theory of Probability and Its Applications</em> 13 (2): 197–224. <a href="https://doi.org/10.1137/1113026">https://doi.org/10.1137/1113026</a>.
+</div>
+<div id="ref-douglas2026lgt" class="csl-entry" role="listitem">
+Douglas, Michael R. 2026. <span>“Lgt: Lattice Gauge Theory in <span>Lean</span> 4.”</span> <a href="https://github.com/mrdouglasny/lgt">https://github.com/mrdouglasny/lgt</a>.
+</div>
+<div id="ref-douglas2026qft" class="csl-entry" role="listitem">
+Douglas, Michael R., Sarah Hoback, Anna Mei, and Ron Nissim. 2026. <span>“Formalization of <span>QFT</span>.”</span> arXiv:2603.15770. <a href="https://doi.org/10.48550/arXiv.2603.15770">https://doi.org/10.48550/arXiv.2603.15770</a>.
+</div>
+<div id="ref-douglas2026os" class="csl-entry" role="listitem">
+Douglas, Michael R., Anna Mei, and Xi Yin. 2026. <span>“<span>OSReconstruction</span>: <span>Lean</span> 4 Formalization of the <span>Osterwalder</span>–<span>Schrader</span> Reconstruction Theorem.”</span> <a href="https://github.com/xiyin137/OSreconstruction">https://github.com/xiyin137/OSreconstruction</a>.
+</div>
+<div id="ref-fradkin1979" class="csl-entry" role="listitem">
+Fradkin, Eduardo, and Stephen H. Shenker. 1979. <span>“Phase Diagrams of Lattice Gauge Theories with <span>Higgs</span> Fields.”</span> <em>Physical Review D</em> 19 (12): 3682–97. <a href="https://doi.org/10.1103/physrevd.19.3682">https://doi.org/10.1103/physrevd.19.3682</a>.
+</div>
+<div id="ref-kniehl1995" class="csl-entry" role="listitem">
+Kniehl, Bernd A., and Michael Spira. 1995. <span>“Low-Energy Theorems in <span>Higgs</span> Physics.”</span> <em>Zeitschrift f<span>ü</span>r Physik C: Particles and Fields</em> 69 (1): 77–87. <a href="https://doi.org/10.1007/s002880050007">https://doi.org/10.1007/s002880050007</a>.
+</div>
+<div id="ref-lavoura1993" class="csl-entry" role="listitem">
+Lavoura, L., and João P. Silva. 1993. <span>“Oblique Corrections from Vectorlike Singlet and Doublet Quarks.”</span> <em>Physical Review D</em> 47 (5): 2046–57. <a href="https://doi.org/10.1103/physrevd.47.2046">https://doi.org/10.1103/physrevd.47.2046</a>.
+</div>
+<div id="ref-luscher2001" class="csl-entry" role="listitem">
+Lüscher, Martin. 2002. <span>“Chiral Gauge Theories Revisited.”</span> In <em>Theory and Experiment Heading for New Physics</em>, 41–89. World Scientific. <a href="https://doi.org/10.1142/9789812778253_0002">https://doi.org/10.1142/9789812778253_0002</a>.
+</div>
+<div id="ref-machacek1983" class="csl-entry" role="listitem">
+Machacek, Marie E., and Michael T. Vaughn. 1983. <span>“Two-Loop Renormalization Group Equations in a General Quantum Field Theory (i). Wave Function Renormalization.”</span> <em>Nuclear Physics B</em> 222 (1): 83–103. <a href="https://doi.org/10.1016/0550-3213(83)90610-7">https://doi.org/10.1016/0550-3213(83)90610-7</a>.
+</div>
+<div id="ref-machacek1984" class="csl-entry" role="listitem">
+———. 1984. <span>“Two-Loop Renormalization Group Equations in a General Quantum Field Theory (II). Yukawa Couplings.”</span> <em>Nuclear Physics B</em> 236 (1): 221–32. <a href="https://doi.org/10.1016/0550-3213(84)90533-9">https://doi.org/10.1016/0550-3213(84)90533-9</a>.
+</div>
+<div id="ref-machacek1985" class="csl-entry" role="listitem">
+———. 1985. <span>“Two-Loop Renormalization Group Equations in a General Quantum Field Theory (III). Scalar Quartic Couplings.”</span> <em>Nuclear Physics B</em> 249 (1): 70–92. <a href="https://doi.org/10.1016/0550-3213(85)90040-9">https://doi.org/10.1016/0550-3213(85)90040-9</a>.
+</div>
+<div id="ref-lean4" class="csl-entry" role="listitem">
+Moura, Leonardo de, and Sebastian Ullrich. 2021. <span>“The <span>Lean</span> 4 Theorem Prover and Programming Language.”</span> In <em>Automated Deduction – CADE 28</em>, 12699:625–35. Lecture Notes in Computer Science. Cham: Springer International Publishing. <a href="https://doi.org/10.1007/978-3-030-79876-5_37">https://doi.org/10.1007/978-3-030-79876-5_37</a>.
+</div>
+<div id="ref-pdg2024" class="csl-entry" role="listitem">
+Navas, S. et al. 2024. <span>“Review of Particle Physics.”</span> <em>Physical Review D</em> 110 (3): 030001. <a href="https://doi.org/10.1103/physrevd.110.030001">https://doi.org/10.1103/physrevd.110.030001</a>.
+</div>
+<div id="ref-nielsen1981" class="csl-entry" role="listitem">
+Nielsen, H. B., and M. Ninomiya. 1981. <span>“Absence of Neutrinos on a Lattice: (I). Proof by Homotopy Theory.”</span> <em>Nuclear Physics B</em> 185 (1): 20–40. <a href="https://doi.org/10.1016/0550-3213(81)90361-8">https://doi.org/10.1016/0550-3213(81)90361-8</a>.
+</div>
+<div id="ref-osterwalder1973" class="csl-entry" role="listitem">
+Osterwalder, Konrad, and Robert Schrader. 1973. <span>“Axioms for <span>Euclidean</span> <span class="nocase">Green’s</span> Functions.”</span> <em>Communications in Mathematical Physics</em> 31 (2): 83–112. <a href="https://doi.org/10.1007/bf01645738">https://doi.org/10.1007/bf01645738</a>.
+</div>
+<div id="ref-osterwalder1978" class="csl-entry" role="listitem">
+Osterwalder, K, and E Seiler. 1978. <span>“Gauge Field Theories on a Lattice.”</span> <em>Annals of Physics</em> 110 (2): 440–71. <a href="https://doi.org/10.1016/0003-4916(78)90039-8">https://doi.org/10.1016/0003-4916(78)90039-8</a>.
+</div>
+<div id="ref-senjanovic1976" class="csl-entry" role="listitem">
+Senjanovic, P. 1976. <span>“Path Integral Quantization of Field Theories with Second-Class Constraints.”</span> <em>Annals of Physics</em> 100 (1–2): 227–61. <a href="https://doi.org/10.1016/0003-4916(76)90062-2">https://doi.org/10.1016/0003-4916(76)90062-2</a>.
+</div>
+<div id="ref-shen2023" class="csl-entry" role="listitem">
+Shen, Hao, Rongchan Zhu, and Xiangchan Zhu. 2023. <span>“A Stochastic Analysis Approach to Lattice <span>Yang</span>–<span>Mills</span> at Strong Coupling.”</span> <em>Communications in Mathematical Physics</em> 400 (2): 805–51. <a href="https://doi.org/10.1007/s00220-022-04609-1">https://doi.org/10.1007/s00220-022-04609-1</a>.
+</div>
+<div id="ref-streater2000" class="csl-entry" role="listitem">
+Streater, Raymond F., and Arthur S. Wightman. 2001. <em>PCT, Spin and Statistics, and All That</em>. Princeton University Press. <a href="https://doi.org/10.1515/9781400884230">https://doi.org/10.1515/9781400884230</a>.
+</div>
+<div id="ref-mathlib2020" class="csl-entry" role="listitem">
+The mathlib Community. 2020. <span>“The <span>Lean</span> Mathematical Library.”</span> In <em>Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)</em>, 367–81. <a href="https://doi.org/10.1145/3372885.3373824">https://doi.org/10.1145/3372885.3373824</a>.
+</div>
+<div id="ref-heplean2025" class="csl-entry" role="listitem">
+Tooby-Smith, Joseph. 2025. <span>“<span>HepLean</span>: Digitalising High Energy Physics.”</span> <em>Computer Physics Communications</em> 308: 109457. <a href="https://doi.org/10.1016/j.cpc.2024.109457">https://doi.org/10.1016/j.cpc.2024.109457</a>.
+</div>
+<div id="ref-ymgroup2026" class="csl-entry" role="listitem">
+Yang–Mills Group. 2026a. <span>“<span>OpenAI-YM-20261028</span>: <span>Wilson</span> <span>Yang</span>–<span>Mills</span> Construction in <span>Lean</span> 4.”</span> <a href="https://github.com/yang-mills-group/OpenAI-YM-20261028">https://github.com/yang-mills-group/OpenAI-YM-20261028</a>.
+</div>
+<div id="ref-ymgroup2026assess" class="csl-entry" role="listitem">
+———. 2026b. <span>“Validation of the <span>OpenAI</span> <span>Yang</span>–<span>Mills</span> Construction.”</span> Release companion, 10 November 2026. <a href="https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf">https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf</a>.
+</div>
+</div>
+</section>
+
+<footer>© 2026 Douglas Steele. Text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+Generated from the LaTeX source of the Supplementary Materials by <code>build_webpages.py</code>;
+the PDF in the preprint (<a href="https://doi.org/10.20944/preprints202612.0774.v1">doi:10.20944/preprints202612.0774.v1</a>) is the version of record.</footer>
+</main>
+</body>
+</html>
