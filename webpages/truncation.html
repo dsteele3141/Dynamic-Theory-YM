@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truncation ansatz explainer</title>
+<meta name="claude:search" content="A three-level explainer (everyday, physics, code) of section 5 of a physics preprint: the truncation ansatz keeps only the zero mode of each five-dimensional matter field; its minimal form is a constraint preserved by every adopted coupling; each step tied to a checked SageMath script.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference explainer for physicists, calm and exact
+   IDEA a scientific plate: one large figure of the lattice with callouts, numbered ideas beneath
+   PICTURE the lattice itself, links shaded by how much a change at plaquette p can reach them
+   COLOUR white ground, ink #10131a, carmine for p and influence, prussian for q and anchors
+   TYPE Literata display + Literata text, monospace only for Lean
+   LAYOUT title and statement across the top, figure full width with live readout at right; three ideas as columns, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--mute:light-dark(#4a5160,#a3aab8);--car:light-dark(#c1121f,#ff5a66);--pru:light-dark(#0b4f8a,#6fb3f2);--pale:light-dark(#f3f5f9,#171b23);--rule:light-dark(#d9dde5,#2a303c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0 0 8px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18.5px;color:var(--ink);max-width:72ch}
+.mute{color:var(--mute);font-size:14.5px}
+code,pre{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--pale);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin:8px 0 12px;overflow-x:auto;white-space:pre}
+.plate{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:stretch;margin-top:22px}
+.fig{position:relative;min-height:360px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Literata,Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.side{border-top:2px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:14px}
+.big{font-size:clamp(34px,4vw,46px);line-height:1;font-weight:600;color:var(--car);white-space:nowrap}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:4px 0;font-variant-numeric:tabular-nums}
+.row b{font-weight:600;white-space:nowrap}
+label{display:block;font-size:14.5px;color:var(--mute);margin-bottom:4px}
+select,input[type=range]{width:100%;font:16px Literata,Georgia,serif;min-height:44px}
+select{padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=range]{accent-color:var(--car)}
+select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.idea{border-top:2px solid var(--ink);padding-top:12px}
+body[data-lv=ev] .ideas{grid-template-columns:minmax(0,1fr)}
+.nb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin:10px 0}
+.nb svg{width:100%;height:auto}
+.nb .cap{font-size:14.5px;color:var(--mute);text-align:center;margin-top:2px}
+.nbctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:6px 0 4px}
+.nbctl input[type=range]{width:min(320px,100%);accent-color:var(--car)}
+.nbread{font-size:clamp(18px,2vw,22px);font-weight:600;margin:6px 0}
+@media(max-width:700px){.nb{grid-template-columns:1fr}}
+.num{font-size:40px;line-height:1;font-weight:600;color:var(--pru);display:block;margin-bottom:6px}
+.rm{font-size:13px;color:var(--pru);border:1px solid var(--pru);border-radius:99px;padding:0 7px;text-decoration:none;white-space:nowrap}
+.refr{border:1px solid var(--rule);border-radius:8px;padding:10px 16px;margin:14px 0;max-width:80ch}
+.refr summary{font-size:17px}
+.refr h3{font-size:17px;margin:18px 0 4px}
+.rtab table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin:6px 0}
+.rtab td,.rtab th{padding:3px 10px;border-bottom:1px solid var(--rule);text-align:right}
+.rtab th{color:var(--mute);font-weight:600}
+.r{font-size:11px;font-weight:700;vertical-align:super;line-height:0;color:var(--pru);text-decoration:none;border:1px solid var(--pru);border-radius:99px;padding:0 4px;margin-left:2px}
+.r:focus-visible{outline:2px solid var(--pru);outline-offset:1px}
+.rpop{position:absolute;z-index:20;max-width:340px;background:var(--bg);color:var(--ink);border:1.5px solid var(--pru);border-radius:8px;padding:10px 12px 8px;font-size:15px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.rpop a{font-size:14px}
+body[data-rm=off] a.r,body[data-rm=key] a.r.x{display:none}
+.rsw{margin-top:-8px}
+.rsw button{min-height:36px;padding:3px 13px;font-size:14px}
+.lmap{margin:18px 0 8px}
+.lmap svg{width:100%;height:auto}
+.lbox{cursor:pointer}
+.lbox:focus{outline:none}
+.lbox:focus-visible rect{stroke-width:3.5}
+.lpanel{border:1.5px solid var(--ink);border-radius:8px;padding:12px 16px;margin:10px 0;min-height:120px}
+.lpanel h3{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;margin:0 0 4px;word-break:break-all}
+.lpanel .loc{font-size:13.5px;color:var(--mute);margin-bottom:6px;word-break:break-all}
+.orient{border-left:3px solid var(--pru);padding:2px 0 2px 16px;margin:18px 0 8px;max-width:72ch}
+.orient h2{margin-top:0}
+.ok{text-decoration:none;display:inline-block;font-size:13.5px;color:var(--pru);border:1px solid var(--pru);border-radius:99px;padding:1px 10px;margin:0 0 10px}
+details{border-top:1px solid var(--rule);padding:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px;padding:4px 0}
+details li{margin:0 0 10px}
+ul{padding-left:20px;margin:8px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.pale{background:var(--pale)}
+a{color:var(--pru)}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px}
+.sw span{color:var(--mute);font-size:15px;margin-right:4px}
+.sw button{font:600 15.5px Literata,Georgia,serif;min-height:44px;padding:6px 16px;border-radius:99px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sw button:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.brk{border-left:3px solid var(--car);padding:4px 0 4px 12px;margin:10px 0 12px;font-size:15.5px}
+.brk b{color:var(--car)}
+body[data-lv=ev] .ph,body[data-lv=ev] .ln,body[data-lv=ph] .ev,body[data-lv=ph] .ln,body[data-lv=ln] .ev,body[data-lv=ln] .ph{display:none}
+body[data-lv=ph] .ph.ln,body[data-lv=ln] .ph.ln{display:block}
+.walk{margin-top:26px;border-top:2px solid var(--ink);padding-top:12px}
+.strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.frame{flex:1 0 140px;scroll-snap-align:start;border:1px solid var(--rule);border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.frame svg{width:100px;height:100px}
+.frame .lab{font-size:14px;color:var(--mute);min-height:2.6em}
+.frame .t{font-weight:600;font-size:15px;min-height:2.6em}
+.frame svg.mini{width:46px;height:46px}
+.frame .bt{display:flex;gap:8px}
+.frame .bt button,.presets button{font:600 15px Literata,Georgia,serif;min-width:44px;min-height:44px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.presets button{padding:4px 14px}
+.frame.end{background:var(--pale)}
+.psq{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:24px;align-items:center;margin:8px 0 18px}
+.psq svg{width:100%;height:auto}
+.psq .sum{font-size:clamp(18px,2vw,22px);line-height:1.7}
+.psq .sum .tot{font-weight:600;color:var(--car)}
+@media(max-width:700px){.psq{grid-template-columns:1fr}}
+.verdict{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin:12px 0 4px}
+.arrow{color:var(--pru)}
+.bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.bridge>*{padding:10px 14px;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink)}
+.bridge>*+*{border-left:1px solid var(--rule)}
+.bridge .bl{font-size:13.5px;color:var(--pru);font-weight:600}
+.bridge b{font-weight:600;font-size:15.5px;line-height:1.3}
+.bridge .bs{font-size:14px;color:var(--mute)}
+.bridge a:hover b,.bridge a:focus-visible b{text-decoration:underline}
+.bridge a:focus-visible{outline:2px solid var(--pru);outline-offset:-2px}
+.bmid{background:var(--pale)}
+.lks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.lk{font-size:13.5px;text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:2px 10px;color:var(--pru);line-height:1.5}
+.lk:hover{border-color:var(--pru)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:16px}
+.step{border-top:2px solid var(--ink);padding-top:10px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tag{font-size:40px;line-height:1;font-weight:600;color:var(--pru)}
+.st{font-size:13.5px;font-weight:600;border-radius:99px;padding:1px 10px;border:1.5px solid currentColor}
+.st.p{color:light-dark(#2f7d32,#7cc47f)}.st.h{color:var(--pru)}.st.x{color:var(--car)}
+.lad{margin:22px 0 6px;max-width:980px}
+.lr{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 13em;gap:12px;align-items:center;padding:4px 0;font-size:14.5px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.lbar{height:16px;background:var(--car);opacity:.3;border-radius:2px}
+.lr.me{font-weight:600}.lr>span:last-child{white-space:nowrap}.lr.me .lbar{opacity:1}
+.okm{font-size:12.5px;color:light-dark(#2f7d32,#7cc47f);font-weight:600;white-space:nowrap}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bridge{grid-template-columns:minmax(0,1fr)}.bridge>*+*{border-left:0;border-top:1px solid var(--rule)}.lr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lr>span:last-child{white-space:normal}.lr .lbar{grid-column:1/-1;grid-row:2}}
+@media(max-width:900px){.plate{grid-template-columns:minmax(0,1fr)}.ideas{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:250px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.steps.one{grid-template-columns:minmax(0,1fr);max-width:980px}
+.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.steps.four{grid-template-columns:minmax(0,1fr)}}
+.rtab td{text-align:left;vertical-align:top}
+.st.c{color:light-dark(#0b4f8a,#8fc0ee)}
+</style>
+</head>
+<body data-lv="ph" data-rm="key">
+<section class="band"><div class="wrap">
+<h1>Removing the partners: the truncation ansatz, step by step</h1>
+<nav class="bridge" aria-label="Paper, this page and the code">
+<a href="manuscript.html#sec:truncation"><span class="bl">Paper ↑</span><b>Steele (2026), The Standard Model sector of Dynamic Theory beyond tree level</b><span class="bs">§5 The truncation ansatz · Supplementary Materials S5 · Preprints.org v2, web version</span></a>
+<div class="bmid"><span class="bl">This page</span><b>§5 as a hierarchy of checked chunks</b><span class="bs">Every chunk links up to the paper and down to the code · <a href="mass-axis.html">← §4, the mass axis</a> · <a href="colour.html">§3, the colour sector</a></span></div>
+<a href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129/01_code/sage"><span class="bl">Code ↓</span><b>github.com/dsteele3141/Dynamic-Theory-YM</b><span class="bs">Commit 1ec8129 · 01_code/sage (SageMath scripts, each with assertions) · outputs in 02_results</span></a>
+</nav>
+<div class="sw" role="group" aria-label="Explanation level"><span>Explain it for:</span><button type="button" data-v="ev" aria-pressed="false">Everyday</button><button type="button" data-v="ph" aria-pressed="true">Physics</button><button type="button" data-v="ln" aria-pressed="false">Code</button></div>
+<div class="sw rsw ph" role="group" aria-label="Term reminders"><span>Reminders <a href="#" class="r" style="pointer-events:none" tabindex="-1" aria-hidden="true">r</a>:</span><button type="button" data-m="off" aria-pressed="false">Off</button><button type="button" data-m="key" aria-pressed="true">Key terms</button><button type="button" data-m="all" aria-pressed="false">All</button></div>
+
+<p class="lead ev">§4 found that Dynamic Theory’s quarks come with an endless family of heavier copies, and that the copies ruin the strong force’s defining behaviour. Nothing already in the theory removes them. §5 removes them by an explicit assumption: only the real quark, stuck to the edge of the fifth direction, is a particle; the spread-out copies are not. This page shows what that assumption says, the least it needs, and why it does not break anything else in the theory. It is an assumption, chosen because it matches what is measured, not something the theory proves.</p>
+<p class="lead ph">§4 showed that the continuum of mass-axis partners<a href="#" class="r" data-t="partners" aria-label="Reminder: partners">r</a> destroys asymptotic freedom and that nothing in DT removes it. §5 adopts an ansatz: only the zero mode of each five-dimensional matter field is dynamical. Its minimal form is a constraint on the field, χ = 𝓜ψ = 0 with 𝓜 = −γ₅∂<sub>y</sub> + M, which adds no field; every tree-level vertex DT adopts preserves it, provided the native mass M is universal. A related form, a mirror field with the opposite edge condition, would cancel the continuum mode by mode if it had commuting statistics, which DT does not supply. With the ansatz, DT’s colour sector has QCD’s field content with six flavours and is asymptotically free, so §3’s identifications describe all of it. The ansatz is chosen, not derived.</p>
+<p class="lead ln">§5 has no Lean: its results are computed. Each is a SageMath script in <code>01_code/sage</code> whose assertions must all pass, with its output saved in <code>02_results</code>. The anchor of each chunk is the script section and the property it asserts. Re-run with <code>sage &lt;script&gt;.sage</code> and compare with the saved output.</p>
+</div></section>
+
+<section class="band pale" id="ansatz-band"><div class="wrap">
+<h2 class="ev">The whole section in one sentence</h2><h2 class="ph ln">Level 0: the ansatz</h2>
+<div class="steps one">
+<article class="step" id="ansatz"><div class="sh"><span class="tag">0</span><span class="st x">Assumed, not derived</span></div>
+<h3 class="ev">Only the quark stuck to the edge is a particle; the spread-out copies are not</h3><h3 class="ph ln">Only the zero mode of each five-dimensional matter field is dynamical</h3>
+<p class="ev">Of all the waves the equations allow along the fifth direction, keep only the one stuck to the edge, and treat the others as solutions the equations allow but nature does not use. The theory then has exactly the particles of the Standard Model, which is what experiments see, and its strong force behaves as the proved recipe requires. The price is honesty: this is a choice, not a result.</p>
+<p class="ph">In the picture of §4 (paper Fig. 1a) the ansatz keeps the blue wave, the zero mode e<sup>−My</sup>, and discards the orange ones. It adds no field and no interaction: it sets aside solutions the equations allow, as DT’s adoption of Dirac’s first-order equation sets aside other forms. It keeps exactly the Standard Model’s field content, which the data select. It is not u⁴ = 0, which every standing-wave partner satisfies in the mean; it selects the state bound to the edge. The heavy partners of the tree-level paper are then no longer a prediction, and since the construction<a href="#" class="r" data-t="construction" aria-label="Reminder: the construction">r</a> has no quarks, what follows concerns the running, not a construction of QCD.</p>
+<pre class="ln">fermionic_constraint_route.sage [D]          # ALL ASSERTIONS PASSED
+  every partner has &lt;p_4&gt; = 0 (standing wave, boundary terms to 1e−12):
+  u4 = 0 in the mean holds for ALL modes, so it cannot select the zero mode</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:trunc:statement">↑ Paper §5.1 Statement</a><a class="lk" href="supplement.html#sec:trunc">↑ Supplement S5</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/fermionic_constraint_route.sage#L153">↓ fermionic_constraint_route.sage:153</a></div>
+<details class="ph ln"><summary>Level 2: what the ansatz resembles, and what it is not</summary><ul>
+<li><b>Kaluza–Klein consistent truncation</b> keeps only zero modes, but classically: the heavy modes remain quantum states and still enter loops. The ansatz removes them as states.</li>
+<li><b>Domain-wall fermions</b><a href="#" class="r x" data-t="dwf" aria-label="Reminder: domain-wall fermions">r</a> remove the bulk modes from the quantum theory by Pauli–Villars fields, but there the fifth dimension is a regulator. The ansatz says that, for matter, DT’s physical mass axis behaves as a regulator dimension does.</li>
+<li><b>Not u⁴ = 0.</b> Every partner is a standing wave with ⟨p₄⟩ = 0, so “no motion along the axis” holds for all of them in the mean. Classical p₄ = 0 is m = M, the edge of the continuum; the zero mode is instead the edge-bound state (imaginary p₄ = iM). <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/fermionic_constraint_route.sage#L153">↓ fermionic_constraint_route.sage:153</a></li>
+</ul></details>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="steps"><div class="wrap">
+<h2 class="ev">Three steps</h2><h2 class="ph ln">Level 1: three steps</h2>
+<p class="ev">The least the assumption needs (card 1), why the rest of the theory leaves it intact (card 2), and a second way of writing it that shows the bookkeeping (card 3).</p>
+<p class="ph ln">The minimal form, a constraint on the field (card 1); its consistency with every coupling DT adopts (card 2); and the mirror-field form, with what DT does not supply for it (card 3).</p>
+<div class="steps one">
+
+<article class="step" id="constraint" data-tags="T3"><div class="sh"><span class="tag">1</span><span class="st c">Computed, exact</span></div>
+<h3 class="ev">The least it needs: one rule on the field, no new ingredient</h3><h3 class="ph ln">Minimal form: the constraint χ = 𝓜ψ = 0</h3>
+<p class="ev">The assumption can be written as one rule: along the fifth direction, the field must have the shape of the edge-stuck wave. That rule picks out exactly the real quark and nothing else, and it does not add any new particle. The quark still moves and gets its mass in four dimensions exactly as in the Standard Model.</p>
+<p class="ph">Let 𝓜 = −γ₅∂<sub>y</sub> + M be the mass-axis part of the Dirac operator. The constraint χ ≡ 𝓜ψ = 0 says the field’s dependence on y must be the bound profile e<sup>−My</sup>: its solutions are the left zero mode of a field of type <b>4</b> and the right zero mode of type <b>4′</b> (for which the sign of γ₅ in 𝓜 is reversed); the other solution, e<sup>+My</sup>, is not normalisable on the half-line. The four-dimensional quark keeps its dynamics, and its mass comes from Yukawa couplings between two fields. On the partners, with the canonical anticommutator as starting bracket, {χ, χ<sup>†</sup>} = 𝓜𝓜<sup>†</sup> = diag(m<sub>n</sub>²), with every eigenvalue ≥ M² &gt; 0: invertible, so the constraint generates no gauge symmetry and is well posed. A full Dirac–Bergmann analysis<a href="#" class="r x" data-t="dirac" aria-label="Reminder: Dirac–Bergmann analysis">r</a> from DT’s action, which would show it second class, is not given.</p>
+<pre class="ln">fermionic_constraint_route.sage              # ALL ASSERTIONS PASSED
+  [PASS] 5D Clifford algebra with gamma^4 = −i g5
+  [PASS] chi = Mop psi = 0 selects the zero modes: left exp(−My) (4), right exp(−My) (4')
+  [PASS] exp(+My) not normalisable on the half-line
+  [A]    {chi, chi^dag} = diag(m_n^2) on the partners, least eigenvalue &gt;= M^2</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:trunc:constraint">↑ Paper §5.2 Minimal form</a><a class="lk" href="supplement.html#sec:trunc:constraint">↑ Supplement S5.1 The constraint</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/fermionic_constraint_route.sage#L71">↓ fermionic_constraint_route.sage:71</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/fermionic_constraint_route.out.txt">↓ output</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>Conventions.</b> Weyl basis, γ⁴ = −iγ₅; the five gammas satisfy the Clifford algebra of signature (+,−,−,−,−); γ₅ = diag(−1,−1,1,1), upper = left-handed. For type <b>4′</b>, 𝓜′ = +γ₅∂<sub>y</sub> + M. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/fermionic_constraint_route.sage#L41">↓ fermionic_constraint_route.sage</a></li>
+<li><b>Why “well posed”, not “second class”.</b> The bracket is computed on the complement of the kernel of 𝓜, after the kernel is projected out, so it shows an imposed kernel projection with an invertible mode operator on its complement. Its gap M also rules out a fermionic gauge symmetry (no first-class part, no ghosts). <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/fermionic_constraint_route.sage#L71">↓ :71</a></li>
+<li><b>Masses still come from Yukawas.</b> A Dirac mass within one five-dimensional field would break the constraint (card 2); the Standard Model’s masses, from Yukawa couplings between a <b>4</b> and a <b>4′</b>, keep it when the two share M.</li>
+</ul></details>
+</article>
+
+<article class="step" id="consistency" data-tags="T3"><div class="sh"><span class="tag">2</span><span class="st c">Computed, tree level</span></div>
+<h3 class="ev">Nothing else in the theory undoes it</h3><h3 class="ph ln">The constraint is preserved by every vertex DT adopts</h3>
+<p class="ev">A rule like this is only useful if the theory’s forces don’t immediately break it. They don’t: the strong force, the weak force, light and gravity all leave the edge-stuck wave where it is, as long as every particle has the same value of one built-in mass. The few things that would break it are either absent from Dynamic Theory or far too weak to matter.</p>
+<p class="ph">For a coupling to a field that does not depend on y, 𝓜 commutes with the vertex whenever the vertex commutes with γ₅. That covers the kinetic term, every vector coupling (gluons, W, Z, photon) and gravity through a y-independent metric. A Yukawa coupling preserves it if and only if the two fields share the same M, so the truncation rests on one universal native mass. The couplings that would break it are A₄, a radion, a Dirac mass within one field, and the measure weight e<sup>−Ky</sup>; DT excludes the first three, and the last breaks it only at order K ~ H₀, a cosmological size. These are tree-level, vertex-by-vertex checks; closure under renormalisation and the radiative stability of a universal M are open. In the path integral, the delta function of the constraint with a measure of Senjanovic’s form, adopted rather than derived, removes the continuum with unit weight: a finite Grassmann model checks this.</p>
+<pre class="ln">fermionic_constraint_route.sage [B]          vertex                 constraint
+  4D kinetic; gluon, W, Z, photon           g0 g^mu                kept
+  gravity, y-independent metric             g0 g^mu sigma^nu rho   kept
+  mass-axis Hamiltonian, sqrt(g) x L         g0 Mop                 kept
+  Yukawa 4 x 4'                             g0                     kept iff M_A = M_B
+  A_4  /  radion  /  one-field Dirac mass   g0 g4 / g0 g4 d_y / g0 broken (excluded in DT)
+  measure weight exp(−K y)                  –                      broken at O(K)
+[C] Grassmann model, one zero mode + two partners:
+  integral = det K det K^dag x A_00  (partners and their couplings drop out)</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:trunc:constraint">↑ Paper §5.2</a><a class="lk" href="supplement.html#sec:trunc:constraint">↑ Supplement S5.1 “Consistency”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/fermionic_constraint_route.sage#L98">↓ fermionic_constraint_route.sage:98</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/fermionic_constraint_route.out.txt">↓ output</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>Why the vector couplings keep it.</b> 𝓜 contains γ₅; a vertex γ⁰γ<sup>μ</sup> (μ = 0…3) commutes with γ₅ and does not depend on y, so it maps the kernel of 𝓜 to itself. A₄ enters as γ⁰γ⁴, and γ⁴ anticommutes with γ₅, so it breaks it; DT sets A₄ = 0. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/fermionic_constraint_route.sage#L98">↓ :98</a></li>
+<li><b>Why universal M.</b> The Yukawa vertex maps a zero mode e<sup>−M<sub>A</sub>y</sup> into the kernel of 𝓜<sub>B</sub> only if M<sub>A</sub> = M<sub>B</sub>; this is the same condition as §4’s closure check (single-partner vertices vanish for one universal M). <a class="lk" href="mass-axis.html#no-escape">← §4 card 3</a></li>
+<li><b>The measure.</b> With one zero mode and two partners as Grassmann variables, any action coupling all three, and delta functions of Kψ<sub>c</sub> and ψ̄<sub>c</sub>K<sup>†</sup>, the Berezin integral is det K det K<sup>†</sup> × A₀₀ for two different coupling matrices with the same A₀₀. A Senjanovic measure supplies 1/(det K det K<sup>†</sup>). A finite illustration; the field theory needs a regularisation of the determinants that is not supplied. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/fermionic_constraint_route.sage#L126">↓ :126</a></li>
+</ul></details>
+</article>
+
+<article class="step" id="mirror" data-tags="T1 T2"><div class="sh"><span class="tag">3</span><span class="st c">Computed, exact</span></div>
+<h3 class="ev">Another way to write it: a mirror image that cancels the copies</h3><h3 class="ph ln">Related form: the mirror field, and what DT does not supply</h3>
+<p class="ev">The equations also allow a mirror-image field: the same heavy copies, but no edge-stuck quark. If the mirror counted with the opposite sign, each of its copies would cancel one of ours exactly, leaving only the real quark. Dynamic Theory supplies the mirror’s equations and forces, but not the opposite sign, so the page uses it only as a picture of the bookkeeping. Nothing depends on it.</p>
+<p class="ph">The second chiral edge condition, f<sub>L</sub>(0) = 0, gives partners f<sub>L</sub> = sin ky, f<sub>R</sub> = (M sin ky + k cos ky)/m with the same masses m² = M² + k², and on the half-line no zero mode. It is the image of the chosen field under CP₄ (charge conjugation times reflection of the mass axis), so every coupling the theory keeps (vector, chiral, Yukawa with universal M, y-independent metric) matches mode by mode; only couplings to A₄ and g<sub>μ4</sub>, which DT sets to zero, are odd. With commuting statistics the partition function would be det D<sub>H</sub>/det D<sub>O</sub>, cancelling the continuum as Pauli–Villars fields cancel the bulk modes of domain-wall fermions: the one-loop partner shift of 1/g² and the partners’ vacuum energy are exactly zero. DT gives the mirror its equations and couplings but not those statistics: charge conjugation, the reflection and CP₄ all preserve the anticommutator.</p>
+<pre class="ln">bulk_mode_cancellation.sage                  # 20 checks
+  [A] both towers solve the mode equations; f_R(0) = 0 vs f_L(0) = 0; k_n = n pi/L
+  [B] L = 20/M, modes 1..6: vector, left, right, Yukawa vertices identical to 1e−9
+  [C] 1/g^2 shift, Lambda = 50M:  LM = 10, 40, 160:  30.85, 124.58, 499.52 alone;  0 with mirror
+  [F] mirror n = (−1)^(n+1) x chosen n reflected (y → L−y, L ↔ R) to 1e−12
+charge_conjugation_route.sage                # 11 checks
+  C keeps the edge condition (swaps blocks); S flips it; CS = CP4: chosen → mirror
+  C, S unitary up to scale: anticommuting fields stay anticommuting</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:trunc:mirror">↑ Paper §5.3 The mirror field</a><a class="lk" href="supplement.html#sec:trunc:mirror">↑ Supplement S5.2</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/bulk_mode_cancellation.sage#L74">↓ bulk_mode_cancellation.sage:74</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/charge_conjugation_route.sage#L90">↓ charge_conjugation_route.sage:90</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>Two towers, one spectrum.</b> Both solve the mode equations with mass m and are quantised at k<sub>n</sub> = nπ/L; their zero modes are e<sup>−My</sup> at the edge and e<sup>M(y−L)</sup> at the far end, which leaves the spectrum as L → ∞. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/bulk_mode_cancellation.sage#L55">↓ bulk_mode_cancellation.sage:55</a></li>
+<li><b>Couplings match.</b> For modes 1–6 at L = 20/M the vector, left-only, right-only and Yukawa vertex matrices agree to 10<sup>−9</sup> (diagonal: vector 1, chiral ½); the √g coupling to the mass term is diag(m<sub>n</sub>) for both; ψ̄γ⁴ψ is odd. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/bulk_mode_cancellation.sage#L169">↓ :169</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/bulk_mode_cancellation.out.txt">↓ output</a></li>
+<li><b>The cancellation.</b> The 1/g² shift for Λ = 50M is 30.85, 124.58, 499.52 at LM = 10, 40, 160 for the chosen tower alone (growing with L, as in §4) and exactly zero with the mirror; likewise the vacuum energy. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/bulk_mode_cancellation.sage#L106">↓ :106</a></li>
+<li><b>With DT’s weight.</b> e<sup>−Ky</sup> leaves a residual −1.47, −1.65, −1.67 (times the logarithmic factor) for K/M = 10<sup>−1</sup>, 10<sup>−2</sup>, 10<sup>−3</sup>, independent of L: about one heavy flavour, against 25, 268, 2697 for the chosen tower alone, which grows as 1/K. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/bulk_mode_cancellation.sage#L124">↓ :124</a></li>
+<li><b>Symmetries.</b> On DT’s eight-component representation every C (a two-dimensional space of solutions) swaps the two blocks and keeps the edge projector (1 + iγ⁴)/2, so it maps a field to its lepton-doublet partner, not its mirror; every reflection S flips the edge projector; CS = CP₄ keeps each block and exchanges the projectors. None changes statistics. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/charge_conjugation_route.sage#L68">↓ charge_conjugation_route.sage:68</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/charge_conjugation_route.out.txt">↓ output</a></li>
+</ul></details>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="scope"><div class="wrap">
+<h2 class="ev">What this section does not show</h2><h2 class="ph ln">What §5 shows, and what it does not</h2>
+<ul class="ev" style="max-width:72ch">
+<li>It does not prove the copies are absent: it assumes it, and checks that the assumption is consistent with the rest of the theory.</li>
+<li>It would become a result if Dynamic Theory gave a reason for matter to sit only in the edge-stuck wave.</li>
+</ul>
+<ul class="ph ln" style="max-width:72ch">
+<li><b>An ansatz.</b> Chosen, not derived; it would become a result if DT gave a reason for matter to occupy only the edge-bound state.</li>
+<li><b>Tree level.</b> The consistency checks are vertex by vertex. Closure under renormalisation, the radiative stability of a universal M, and a full Dirac–Bergmann analysis are open.</li>
+<li><b>The measure is adopted.</b> Senjanovic’s form is adopted, not derived; the Grassmann check is finite-dimensional; the field theory needs a regularisation of the determinants that is not supplied.</li>
+<li><b>No result depends on the mirror field.</b> Its local gravitational counterterms, anomalies, phases and zero modes are not analysed.</li>
+<li><b>No quarks in the construction.</b> With the ansatz, DT’s colour sector has QCD’s field content and is asymptotically free; the construction of §3 then describes its gluon sector. QCD with quarks is not constructed.</li>
+</ul>
+</div></section>
+
+<section class="band pale" id="checked"><div class="wrap">
+<h2>How each sentence was checked</h2>
+<p class="ph ln" style="max-width:72ch"><b>The scripts.</b> All three pass on re-running (T1 20, T2 11, T3 17 assertions); outputs are in <code>02_results</code>.</p>
+<p class="ph ln" style="max-width:72ch"><b>Round trip.</b> An independent model (Codex) was given only the Physics sentences of cards 0–3, without the scripts, and wrote its own checks with its own gamma-matrix conventions: Clifford algebra and kernel of 𝓜, the bracket 𝓜𝓜<sup>†</sup> on the partners, which vertices preserve the kernel (and that the weight’s violation is linear in K), a Grassmann model with its own Berezin integration, and the mirror field’s profiles, vertices, symmetries and one-loop cancellation. All 76 checks passed. From its notes, two sentences were made more precise: type <b>4′</b> uses 𝓜 with the sign of γ₅ reversed, and the mirror’s Yukawa vertices match only for a universal M. It also noted, as the page says, that the measure is adopted, the bracket does not settle the full constraint algebra, and the cancellation needs identical partner operators and a statistics prescription that DT does not give.</p>
+</div></section>
+<script>
+const RT={"partners": "<b>Partners</b>: the solutions of the five-dimensional quark equation that spread over the whole mass axis, a continuum above the native mass M with m² = M² + k². Each is a full heavy colour-triplet flavour; together they destroy asymptotic freedom. <a href=\"https://dsteele3141.github.io/Dynamic-Theory-YM/webpages/mass-axis.html#partners\">§4, card 1</a>.", "construction": "<b>The construction</b>: a Lean 4 proof (Yang–Mills Group 2026) that four-dimensional lattice Yang–Mills theory (gluons only) has a continuum limit that reconstructs a non-free Wightman theory. §3 shows DT’s colour inputs match its hypotheses; <a href=\"https://dsteele3141.github.io/Dynamic-Theory-YM/webpages/construction.html\">what it proves</a>.", "dwf": "<b>Domain-wall fermions</b> (Kaplan 1992): a lattice method that puts a five-dimensional fermion in an extra, unphysical dimension, so that a chiral mode is bound to each wall. The unwanted bulk modes are removed by Pauli–Villars fields with the opposite statistics; the limit is the overlap operator.", "dirac": "<b>Dirac–Bergmann analysis</b>: the standard classification of constraints in a Hamiltonian theory. A constraint is first class if its brackets with all constraints vanish on the constraint surface (it then generates a gauge symmetry), second class if the matrix of brackets is invertible (it then removes degrees of freedom, with no gauge symmetry)."};
+let rpop=null;
+function rClose(){if(rpop){rpop.remove();rpop=null;}}
+document.addEventListener('click',e=>{const a=e.target.closest('a.r');
+  if(!a){if(rpop&&!e.target.closest('.rpop'))rClose();return;}
+  e.preventDefault();const d=RT[a.dataset.t];if(!d)return;rClose();
+  rpop=document.createElement('div');rpop.className='rpop';rpop.setAttribute('role','note');rpop.innerHTML=d;
+  document.body.appendChild(rpop);const b=a.getBoundingClientRect(),w=Math.min(340,window.innerWidth-24);
+  rpop.style.left=Math.max(12,Math.min(b.left+window.scrollX-20,window.scrollX+window.innerWidth-w-12))+'px';rpop.style.top=(b.bottom+window.scrollY+8)+'px';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')rClose();});
+const mbtns=[...document.querySelectorAll('.rsw button')];
+function setRm(v){document.body.dataset.rm=v;mbtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v));try{localStorage.setItem('mg-rm',v)}catch(e){};rClose();}
+mbtns.forEach(b=>b.addEventListener('click',()=>setRm(b.dataset.m)));
+const btns=[...document.querySelectorAll('.sw:not(.rsw) button')];
+function setLv(v){document.body.dataset.lv=v;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('mg-lv',v)}catch(e){}}
+btns.forEach(b=>b.addEventListener('click',()=>setLv(b.dataset.v)));
+try{const v=localStorage.getItem('mg-rm');if(v&&['off','key','all'].includes(v))setRm(v);const l=localStorage.getItem('mg-lv');if(l&&['ev','ph','ln'].includes(l))setLv(l)}catch(e){}
+</script>
+</body>
+</html>
