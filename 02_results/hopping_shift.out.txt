@@ -1,0 +1,9 @@
+# 01_code/lattice/hopping_shift.py (Dynamic-Theory-YM 1ec8129, sha256 6ee6a37027373a62...)
+# run 2026-12-12T12:54Z on the author's workstation, python 3.12.16 numpy 2.5.5
+plaquette spin trace, all 12 oriented planes: -8
+Delta beta = 48 nf kappa^4
+nf=1: shift at kappa=1/16 is 0.00073 (0.46% of 3/19); at beta=0 the truncated window is kappa < 0.239
+nf=2: shift at kappa=1/16 is 0.00146 (0.93% of 3/19); at beta=0 the truncated window is kappa < 0.201
+nf=3: shift at kappa=1/16 is 0.00220 (1.39% of 3/19); at beta=0 the truncated window is kappa < 0.182
+nf=6: shift at kappa=1/16 is 0.00439 (2.78% of 3/19); at beta=0 the truncated window is kappa < 0.153
+# exit 0

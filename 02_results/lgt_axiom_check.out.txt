@@ -1,0 +1,38 @@
+# lgt-su3 axiom check: lake build, then lake env lean AxiomCheckSU.lean
+# date: 2026-12-12T12:52Z  host: the author's workstation  lgt-su3 commit: 296561f  toolchain: leanprover/lean4:v4.30.0
+# public repo: lean/lgt-su3 at Dynamic-Theory-YM 1ec8129 (sources byte-identical, sha256 checked)
+# build: warning: MarkovSemigroups/Coupling/TVCoupling.lean:831:18: `MeasureTheory.lintegral_finset_sum` has been deprecated: Use `MeasureTheory.lintegral_finsetSum` instead
+# build: Build completed successfully (3660 jobs).
+# build exit: 0
+'su3_mass_gap_4d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'su3_mass_gap_4d_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'su_mass_gap_rate_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ym_mass_gap_rate_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sharesPlaquette_card_le_three_mul_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dobrushin_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'su3_gaugeReTr_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'su_mass_gap_exponential_decay_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'influenceCoeff_le_tanh_of_cylinder_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'influenceCoeff_le_of_cylinder_odds_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gibbsCondMeasure_cylinder_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sub_le_of_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'su3_mass_gap_4d_averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'su3_mass_gap_4d_of_lt_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SU3Averaged.su3_influence_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltBound.tilt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SU3Haar.su3_haar_reTr_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gen_covariance_decay_withLinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'suHaar_biInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'measurePreserving_gaugeTransform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'unitary_gauge_iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gaugeHiggsExpect_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'higgsHopping_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hopLink_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoppingShift.gamma_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoppingShift.gamma_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoppingShift.backtrack_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoppingShift.plaquette_spin_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoppingShift.boltzmannWeight_mul_hopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoppingShift.su3_mass_gap_heavy_quarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoppingShift.hopping_shift_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+# check exit: 0

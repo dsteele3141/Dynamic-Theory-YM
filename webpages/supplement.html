@@ -44,7 +44,7 @@ a.exl{font:600 12px system-ui,sans-serif;text-decoration:none;white-space:nowrap
 .abstract{background:var(--pale);padding:.6rem 1rem;border-radius:6px;margin:1rem 0}
 .cov{font:14px/1.5 system-ui,sans-serif}
 p.exp{margin:-.2rem 0 .6rem}
-a.cl{text-decoration:none}a.cl code{color:var(--link);border-bottom:1px solid var(--rule)}
+.upd{color:var(--mute);font-size:.9em}a.cl{text-decoration:none}a.cl code{color:var(--link);border-bottom:1px solid var(--rule)}
 footer{color:var(--mute);font-size:.85em;border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem}
 </style>
 <script>window.MathJax={tex:{tags:"none"},svg:{fontCache:"global"},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();})}};</script>
@@ -90,7 +90,7 @@ footer{color:var(--mute);font-size:.85em;border-top:1px solid var(--rule);margin
 </tr>
 <tr>
 <td style="text-align: left;">Bridge: <code>lake build</code> with <a class="cl" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/AxiomAudit.lean"><code>AxiomAudit</code></a></td>
-<td style="text-align: left;">exit 0; 397 declarations (242 <code>DTYM</code>, 155 <code>DTWilliams</code>) standard axioms; a planted <code>sorry</code> fails the build</td>
+<td style="text-align: left;">exit 0; 397 declarations (242 <code>DTYM</code>, 155 <code>DTWilliams</code>) standard axioms; a planted <code>sorry</code> fails the build <span class="upd">Rerun 12 December 2026: 397, PASS (<a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/main/02_results/bridge_axiom_audit_and_ci.out.txt">log</a>).</span></td>
 </tr>
 <tr>
 <td style="text-align: left;">Shared files</td>
@@ -102,7 +102,7 @@ footer{color:var(--mute);font-size:.85em;border-top:1px solid var(--rule);margin
 </tr>
 <tr>
 <td style="text-align: left;"><code>lgt</code> fork: <code>lake build</code>, <a class="cl" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/AxiomCheckSU.lean"><code>AxiomCheckSU.lean</code></a> (13 November)</td>
-<td style="text-align: left;">exit 0; 17 theorems standard axioms</td>
+<td style="text-align: left;">exit 0; 17 theorems standard axioms <span class="upd">Rerun 12 December 2026: the file now checks 31 theorems, all standard axioms (<a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/main/02_results/lgt_axiom_check.out.txt">output</a>).</span></td>
 </tr>
 </tbody>
 </table>
@@ -492,7 +492,7 @@ Z=\frac{\det D_H}{\det D_O},\]</span> which cancels the continuum mode by mode i
 <li><p>A tilted measure moves little  <a class="tag" href="#tag-G3">[G3]</a>: if <span class="math inline">\(F\)</span> and <span class="math inline">\(F+Y\)</span> exceed their means by at most <span class="math inline">\(K\)</span>, the laws with densities <span class="math inline">\(\propto e^{F}\)</span> and <span class="math inline">\(\propto e^{F+Y}\)</span> differ on every set by at most <span class="math inline">\(\tfrac12\sqrt{e^K\int Y^2}\)</span> (<a class="cl" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/MassGap/TiltBound.lean#L270"><code>TiltBound.tilt_bound</code></a>).</p></li>
 </ol>
 <p>Hence <span class="math inline">\(C(x,y)\le\tfrac12\sqrt{\tfrac32}\,b\,e^{9b}\)</span> and <span class="math inline">\(\alpha\le\tfrac{19}{2}\sqrt{\tfrac32}\,b\,e^{9b}\)</span>, which is below 1 for <span class="math inline">\(b&lt;1/19\)</span>.</p>
-<p id="s6-window" class="rh"><a class="pl" href="#s6-window" aria-label="Link to this paragraph">¶</a><strong>Window.</strong> Table <a href="#tab:window" class="xref">S4</a> lists the steps. All theorems use only the standard axioms (<a class="cl" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/AxiomCheckSU.lean"><code>AxiomCheckSU.lean</code></a>, 17 theorems; full build exit 0, 13 November 2026).</p>
+<p id="s6-window" class="rh"><a class="pl" href="#s6-window" aria-label="Link to this paragraph">¶</a><strong>Window.</strong> Table <a href="#tab:window" class="xref">S4</a> lists the steps. All theorems use only the standard axioms (<a class="cl" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/AxiomCheckSU.lean"><code>AxiomCheckSU.lean</code></a>, 17 theorems; full build exit 0, 13 November 2026). <span class="upd">Rerun 12 December 2026: the file now checks 31 theorems, all standard axioms (<a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/main/02_results/lgt_axiom_check.out.txt">output</a>).</span></p>
 <div id="tab:window">
 <table>
 <caption><b>Table S4.</b> Proved SU(3), <span class="math inline">\(d=4\)</span> strong-coupling window, in the <span class="math inline">\(\beta\)</span> of section <a href="#sec:conv" class="xref">S2</a>.</caption>
@@ -645,7 +645,7 @@ x,y\rangle\)</span> (<a class="cl" href="https://github.com/dsteele3141/Dynamic-
 <tr id="tag-L10">
 <td><a class="hn" href="#tag-L10">L10</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/AxiomAudit.lean"><code>AxiomAudit</code></a></td>
-<td style="text-align: left;">audit, 397 declarations</td>
+<td style="text-align: left;">audit, 397 declarations (<a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/main/02_results/bridge_axiom_audit_and_ci.out.txt">log</a>)</td>
 <td><a href="colour.html#endpoint">§3 One statement: DT’s colour sector meets the construction</a></td>
 </tr>
 <tr id="tag-S1">
@@ -783,7 +783,7 @@ x,y\rangle\)</span> (<a class="cl" href="https://github.com/dsteele3141/Dynamic-
 <tr id="tag-Q2">
 <td><a class="hn" href="#tag-Q2">Q2</a></td>
 <td style="text-align: left;"><a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lattice/hopping_shift.py"><code>lattice/hopping_shift.py</code></a></td>
-<td style="text-align: left;">spin trace <span class="math inline">\(-8\)</span>; <span class="math inline">\(\Delta\beta=48n_f\kappa^4\)</span></td>
+<td style="text-align: left;">spin trace <span class="math inline">\(-8\)</span>; <span class="math inline">\(\Delta\beta=48n_f\kappa^4\)</span> (<a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/main/02_results/hopping_shift.out.txt">output</a>)</td>
 <td class="todo">to come</td>
 </tr>
 <tr id="tag-Q3">

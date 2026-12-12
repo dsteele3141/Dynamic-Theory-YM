@@ -3,3 +3,4 @@ info: YangMillsBridge/AxiomAudit.lean:47:0: 'DTYM.Existence.dt_pure_colour_secto
 info: YangMillsBridge/AxiomAudit.lean:48:0: 'DTYM.Existence.su3_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: YangMillsBridge/AxiomAudit.lean:49:0: 'DTYM.Existence.centralU1_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
 2026-11-11 21:17  PASS 4275766 bridge build exit 0, axiom audit PASS, check_shared PASS (4s)
+2026-12-12 12:53  PASS (rerun on the author's workstation; bridge sources byte-identical to Dynamic-Theory-YM 1ec8129, sha256 checked; ym_core 3456e5e) lake build exit 0 (18145 jobs); AxiomAudit: "DT-YM AXIOM AUDIT: 397 declarations (242 DTYM, 155 DTWilliams)", "PASS (only propext, Classical.choice, Quot.sound; no sorryAx)"; shared Layer2/Layer3 files: 4, all identical to DT 12b6d98
