@@ -142,16 +142,20 @@ body[data-lv=ph] .ph.ln,body[data-lv=ln] .ph.ln{display:block}
 @media(max-width:600px){.fig{min-height:250px}body{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .ladders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:14px}.ladder h3{margin:0 0 8px;font-size:17px}.rung{border:1px solid var(--rule);border-radius:8px;padding:8px 10px}.rung p{margin:.3em 0}.rung.top{border-width:2px}.rung.here{border-color:var(--ink);border-width:2px}.rl{font:13px/1.35 system-ui,sans-serif;color:var(--mute);border-left:3px solid var(--ink);margin:4px 0 4px 18px;padding:4px 8px}.rl.dash{border-left-style:dashed}.rl .lean{color:var(--pru);font-weight:600}.rl .tb{font-style:italic}.ladders.two-l{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:900px){.ladders,.ladders.two-l{grid-template-columns:minmax(0,1fr)}}
+.srcfold>summary{cursor:pointer;color:var(--mute,#555);font-size:.95em;margin:.4em 0 .8em}
+body:not([data-lv=ev]) .srcfold>summary{display:none}
 </style>
 </head>
 <body data-lv="ph" data-rm="key">
 <section class="band"><div class="wrap">
 <h1>How far is Yang–Mills theory from a mass gap? Three steps, from the paper to its code</h1>
+<details class="srcfold" open><summary>Check the sources: the paper, its supplement and the code</summary>
 <nav class="bridge" aria-label="Paper, this page and the code">
 <a href="manuscript.html#sec:gap"><span class="bl">Paper ↑</span><b>Steele (2026), The Standard Model sector of Dynamic Theory beyond tree level</b><span class="bs">§8 The mass gap · Supplementary Materials S6 · Preprints.org v2, web version</span></a>
 <div class="bmid"><span class="bl">This page</span><b>§8 as a hierarchy of checked chunks</b><span class="bs">Every step links up to the paper and down to the code · <a href="electroweak.html">← §7, electroweak</a> · <a href="tests.html">§9, what can be tested →</a></span></div>
 <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129"><span class="bl">Code ↓</span><b>github.com/dsteele3141/Dynamic-Theory-YM</b><span class="bs">Commit 1ec8129 · lean/lgt-su3, lean/ym-gap, 01_code/lattice, 02_results</span></a>
 </nav>
+</details>
 <div class="sw" role="group" aria-label="Explanation level"><span>Explain it for:</span><button type="button" data-v="ev" aria-pressed="false">Everyday</button><button type="button" data-v="ph" aria-pressed="true">Physics</button><button type="button" data-v="ln" aria-pressed="false">Lean</button></div>
 <div class="sw rsw ph" role="group" aria-label="Term reminders"><span>Reminders <a href="#" class="r" style="pointer-events:none" tabindex="-1" aria-hidden="true">r</a>:</span><button type="button" data-m="off" aria-pressed="false">Off</button><button type="button" data-m="key" aria-pressed="true">Key terms</button><button type="button" data-m="all" aria-pressed="false">All</button></div>
 <p class="lead ev" style="max-width:72ch"><b>A puzzle to start.</b> If you know what one small square of a huge grid is doing, how much does that tell you about a square far away? Use the grid to study the strong force’s field on its own (the force that holds the centre of every atom together). The answer is expected to be “very little, and less the further apart they are”. Proving that for the real theory, without a grid, is part of a million-dollar problem. This page shows how far one paper gets.</p>
@@ -283,7 +287,7 @@ instance : HasGaugeTrace (SU n) n where rep := specialUnitaryGroupIncl n</pre>
 <p class="ph ln">§8 of the paper approaches the gap in three steps. Each card gives the step in one sentence, its status, and links up to the paper and down to the code.</p>
 <div class="steps">
 
-<article class="step" id="step-a" data-tags="G4"><div class="sh"><span class="tag">A</span><span class="st p">Proved</span></div>
+<article class="step" id="step-a" data-tags="G4"><div class="sh"><span class="tag">A</span><span class="st p"><span class="ev">Proved on a grid</span><span class="ph">Proved</span><span class="ln">Proved</span></span></div>
 <h3 class="ev">On a coarse grid, the fading is proved</h3><h3 class="ph ln">Clustering on the lattice at strong coupling</h3>
 <p class="ev">Our pictures use flat dials on squared paper. The proof uses the strong force’s more complicated kind of turn (called SU(3)) on a grid with four directions instead of two, of any size; the idea can be followed in two. If the rule is weak enough, the link between two squares fades at a fixed rate with distance, however big the grid.</p>
 <p class="ph">For SU(3) on a four-dimensional periodic lattice of any size (N &gt; 2 sites per side), if 0 &lt; β &lt; 3/19 (g² &gt; 38), the connected correlation of two plaquettes decays exponentially in their distance. The rate and constant do not depend on the size of the lattice.</p>
@@ -304,7 +308,7 @@ instance : HasGaugeTrace (SU n) n where rep := specialUnitaryGroupIncl n</pre>
 <p class="mute ph ln">The proof is below: “Step A, in one sentence” and the three ideas that carry it.</p>
 </article>
 
-<article class="step" id="step-b" data-tags="G5"><div class="sh"><span class="tag">B</span><span class="st h">Proved, if one estimate (H) holds</span></div>
+<article class="step" id="step-b" data-tags="G5"><div class="sh"><span class="tag">B</span><span class="st h"><span class="ev">Depends on one condition</span><span class="ph">Proved, if one estimate (H) holds</span><span class="ln">Proved, if one estimate (H) holds</span></span></div>
 <h3 class="ev">For the real, smooth theory: proved, if one estimate holds</h3><h3 class="ph ln">From the lattice to the continuum</h3>
 <p class="ev">The real theory has no grid: the squares shrink to nothing. The paper proves, by computer, that <i>if</i> the fading stays at least as fast per centimetre (not per square) as the squares are made smaller and smaller, then the real theory has a mass gap. That “if” is the open problem. Step A proves the fading only while the squares are coarse: making them smaller makes the rule stronger, and A then no longer applies.</p>
 <p class="ph">For every simple gauge group, take the constructed theory. Suppose that, in physical units, the connected correlation of two smeared clusters of observables a time R apart is at most K e<sup>−mR</sup>, uniformly in the lattice spacing and the volume (hypothesis H). Then the reconstructed theory has a mass gap: nothing but the vacuum below mass m.</p>
@@ -339,7 +343,7 @@ instance : HasGaugeTrace (SU n) n where rep := specialUnitaryGroupIncl n</pre>
 </ul></details>
 </article>
 
-<article class="step" id="step-c" data-tags="N1 N2 G6 G7 G8"><div class="sh"><span class="tag">C</span><span class="st x">Exploratory</span></div>
+<article class="step" id="step-c" data-tags="N1 N2 G6 G7 G8"><div class="sh"><span class="tag">C</span><span class="st x"><span class="ev">Clues from simulations</span><span class="ph">Exploratory</span><span class="ln">Exploratory</span></span></div>
 <h3 class="ev">Simulations point the right way, but prove nothing</h3><h3 class="ph ln">Towards the continuum: numerics</h3>
 <p class="ev">A glueball is a particle made from the strong force’s field alone. Computer simulations on finer and finer grids find the lightest glueball keeping a steady mass in real units, about 1.5–1.7 GeV (a GeV is a unit of energy, and so of mass, used for particles; a proton is about 1 GeV), which fits the missing estimate, though one mass cannot establish it. Averaging a fine grid into a coarse one gives a description whose rule seems weak enough for step A to apply. That averaging is approximate, so it is not a proof.</p>
 <p class="ph">Simulations cannot test H, but the measured decay rate is consistent with it. The ratio m<sub>G</sub>/√σ approaches the published continuum value as the spacing shrinks, and each value agrees with published results. Blocking the fine lattice to a coarse one at ℓ√σ ≈ 1.6 gives a fitted action inside the window (α = 0.70 ± 0.11 &lt; 1). The fit is a truncation, so this does not certify the window.</p>
@@ -365,10 +369,11 @@ instance : HasGaugeTrace (SU n) n where rep := specialUnitaryGroupIncl n</pre>
 
 <section class="band"><div class="wrap">
 <h2 class="ev">Step A on the grid: a change at p fades step by step</h2><h2 class="ph ln">Step A on the lattice: influence fading from one plaquette</h2>
+<p class="ev" style="max-width:72ch"><b>Try this first.</b> Leave the two menus alone and drag the slider at the bottom right (“Strength of the rule”). The big number at the top right is the most the link from the red square p to the blue square q can be. Slide left, to a weaker rule: the number shrinks and the red fades out sooner. Slide right, towards the strongest rule the proof allows: the number grows and the red reaches further. Beyond the right-hand end, the proof no longer applies.</p>
 <div class="plate">
   <div class="fig" id="figbox" aria-label="Lattice with influence fading from plaquette p"><svg id="lat" role="img"></svg></div>
   <div class="side">
-    <div><span class="mute">Bound on the correlation at the distance of q</span><div class="big" id="bnd">–</div></div>
+    <div><span class="mute"><span class="ev">The most the link from p to q can be</span><span class="ph">Bound on the correlation at the distance of q</span><span class="ln">Bound on the correlation at the distance of q</span></span><div class="big" id="bnd">–</div></div>
     <div class="row"><span>α (total sway on a link)</span><b id="alpha">–</b></div>
     <div class="row"><span>Decay rate, per lattice spacing</span><b id="rate">–</b></div>
     <div class="row"><span>Neighbouring links</span><b id="nb">–</b></div>
@@ -377,7 +382,7 @@ instance : HasGaugeTrace (SU n) n where rep := specialUnitaryGroupIncl n</pre>
       <div><label for="n">SU(3) influence estimate</label><select id="n"><option value="w">Worst case</option><option value="a" selected>Haar average (paper)</option></select></div>
       <div><label for="d">Dimension d</label><select id="d"><option>2</option><option>3</option><option selected>4</option></select></div>
     </div>
-    <div><label for="b">Coupling: <span id="bv"></span></label><input id="b" type="range" min="5" max="95" value="50"></div>
+    <div><label for="b"><span class="ev">Strength of the rule: </span><span class="ph">Coupling: </span><span class="ln">Coupling: </span><span id="bv"></span></label><input id="b" type="range" min="5" max="95" value="50"></div>
   </div>
 </div>
 <p class="mute ev" style="margin-top:10px">Each small circle is a dial sitting on one edge of the grid, and its needle shows its turn. The needles point almost at random because the rule is weak. The red square on the left is p, the blue one on the right is q. Stronger red marks dials that a change at p could still affect most, according to the guaranteed upper limit, which fades with every step. Move the slider to make the rule weaker or stronger.</p>
@@ -913,7 +918,7 @@ function setRm(v){document.body.dataset.rm=v;mbtns.forEach(b=>b.setAttribute('ar
 mbtns.forEach(b=>b.addEventListener('click',()=>setRm(b.dataset.m)));
 try{const v=localStorage.getItem('mg-rm');if(v&&['off','key','all'].includes(v))setRm(v)}catch(e){}
 const btns=[...document.querySelectorAll('.sw:not(.rsw) button')];
-function setLv(v){document.body.dataset.lv=v;draw();drawWalk();btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('mg-lv',v)}catch(e){}}
+function setLv(v){document.body.dataset.lv=v;document.querySelectorAll('.srcfold').forEach(d=>d.open=v!=='ev');draw();drawWalk();btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('mg-lv',v)}catch(e){}}
 btns.forEach(b=>b.addEventListener('click',()=>setLv(b.dataset.v)));
 try{const v=localStorage.getItem('mg-lv');if(v&&['ev','ph','ln'].includes(v))setLv(v)}catch(e){}
 update();
