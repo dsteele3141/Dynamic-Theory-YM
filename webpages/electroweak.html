@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electroweak sector explainer</title>
+<meta name="claude:search" content="A three-level explainer (everyday, physics, Lean) of section 7 of a physics preprint: the weak SU(2) field (beta0 = 19/6), anomaly-fixed hypercharges, the unique renormalisable Lagrangian with 19 parameters, the Higgs and Yukawa sector beyond tree level, and the Higgs on the lattice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference explainer for physicists, calm and exact
+   IDEA a scientific plate: one large figure of the lattice with callouts, numbered ideas beneath
+   PICTURE the lattice itself, links shaded by how much a change at plaquette p can reach them
+   COLOUR white ground, ink #10131a, carmine for p and influence, prussian for q and anchors
+   TYPE Literata display + Literata text, monospace only for Lean
+   LAYOUT title and statement across the top, figure full width with live readout at right; three ideas as columns, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--mute:light-dark(#4a5160,#a3aab8);--car:light-dark(#c1121f,#ff5a66);--pru:light-dark(#0b4f8a,#6fb3f2);--pale:light-dark(#f3f5f9,#171b23);--rule:light-dark(#d9dde5,#2a303c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0 0 8px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18.5px;color:var(--ink);max-width:72ch}
+.mute{color:var(--mute);font-size:14.5px}
+code,pre{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--pale);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin:8px 0 12px;overflow-x:auto;white-space:pre}
+.plate{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:stretch;margin-top:22px}
+.fig{position:relative;min-height:360px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Literata,Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.side{border-top:2px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:14px}
+.big{font-size:clamp(34px,4vw,46px);line-height:1;font-weight:600;color:var(--car);white-space:nowrap}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:4px 0;font-variant-numeric:tabular-nums}
+.row b{font-weight:600;white-space:nowrap}
+label{display:block;font-size:14.5px;color:var(--mute);margin-bottom:4px}
+select,input[type=range]{width:100%;font:16px Literata,Georgia,serif;min-height:44px}
+select{padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=range]{accent-color:var(--car)}
+select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.idea{border-top:2px solid var(--ink);padding-top:12px}
+body[data-lv=ev] .ideas{grid-template-columns:minmax(0,1fr)}
+.nb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin:10px 0}
+.nb svg{width:100%;height:auto}
+.nb .cap{font-size:14.5px;color:var(--mute);text-align:center;margin-top:2px}
+.nbctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:6px 0 4px}
+.nbctl input[type=range]{width:min(320px,100%);accent-color:var(--car)}
+.nbread{font-size:clamp(18px,2vw,22px);font-weight:600;margin:6px 0}
+@media(max-width:700px){.nb{grid-template-columns:1fr}}
+.num{font-size:40px;line-height:1;font-weight:600;color:var(--pru);display:block;margin-bottom:6px}
+.rm{font-size:13px;color:var(--pru);border:1px solid var(--pru);border-radius:99px;padding:0 7px;text-decoration:none;white-space:nowrap}
+.refr{border:1px solid var(--rule);border-radius:8px;padding:10px 16px;margin:14px 0;max-width:80ch}
+.refr summary{font-size:17px}
+.refr h3{font-size:17px;margin:18px 0 4px}
+.rtab table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin:6px 0}
+.rtab td,.rtab th{padding:3px 10px;border-bottom:1px solid var(--rule);text-align:right}
+.rtab th{color:var(--mute);font-weight:600}
+.r{font-size:11px;font-weight:700;vertical-align:super;line-height:0;color:var(--pru);text-decoration:none;border:1px solid var(--pru);border-radius:99px;padding:0 4px;margin-left:2px}
+.r:focus-visible{outline:2px solid var(--pru);outline-offset:1px}
+.rpop{position:absolute;z-index:20;max-width:340px;background:var(--bg);color:var(--ink);border:1.5px solid var(--pru);border-radius:8px;padding:10px 12px 8px;font-size:15px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.rpop a{font-size:14px}
+body[data-rm=off] a.r,body[data-rm=key] a.r.x{display:none}
+.rsw{margin-top:-8px}
+.rsw button{min-height:36px;padding:3px 13px;font-size:14px}
+.lmap{margin:18px 0 8px}
+.lmap svg{width:100%;height:auto}
+.lbox{cursor:pointer}
+.lbox:focus{outline:none}
+.lbox:focus-visible rect{stroke-width:3.5}
+.lpanel{border:1.5px solid var(--ink);border-radius:8px;padding:12px 16px;margin:10px 0;min-height:120px}
+.lpanel h3{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;margin:0 0 4px;word-break:break-all}
+.lpanel .loc{font-size:13.5px;color:var(--mute);margin-bottom:6px;word-break:break-all}
+.orient{border-left:3px solid var(--pru);padding:2px 0 2px 16px;margin:18px 0 8px;max-width:72ch}
+.orient h2{margin-top:0}
+.ok{text-decoration:none;display:inline-block;font-size:13.5px;color:var(--pru);border:1px solid var(--pru);border-radius:99px;padding:1px 10px;margin:0 0 10px}
+details{border-top:1px solid var(--rule);padding:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px;padding:4px 0}
+details li{margin:0 0 10px}
+ul{padding-left:20px;margin:8px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.pale{background:var(--pale)}
+a{color:var(--pru)}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px}
+.sw span{color:var(--mute);font-size:15px;margin-right:4px}
+.sw button{font:600 15.5px Literata,Georgia,serif;min-height:44px;padding:6px 16px;border-radius:99px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sw button:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.brk{border-left:3px solid var(--car);padding:4px 0 4px 12px;margin:10px 0 12px;font-size:15.5px}
+.brk b{color:var(--car)}
+body[data-lv=ev] .ph,body[data-lv=ev] .ln,body[data-lv=ph] .ev,body[data-lv=ph] .ln,body[data-lv=ln] .ev,body[data-lv=ln] .ph{display:none}
+body[data-lv=ph] .ph.ln,body[data-lv=ln] .ph.ln{display:block}
+.walk{margin-top:26px;border-top:2px solid var(--ink);padding-top:12px}
+.strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.frame{flex:1 0 140px;scroll-snap-align:start;border:1px solid var(--rule);border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.frame svg{width:100px;height:100px}
+.frame .lab{font-size:14px;color:var(--mute);min-height:2.6em}
+.frame .t{font-weight:600;font-size:15px;min-height:2.6em}
+.frame svg.mini{width:46px;height:46px}
+.frame .bt{display:flex;gap:8px}
+.frame .bt button,.presets button{font:600 15px Literata,Georgia,serif;min-width:44px;min-height:44px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.presets button{padding:4px 14px}
+.frame.end{background:var(--pale)}
+.psq{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:24px;align-items:center;margin:8px 0 18px}
+.psq svg{width:100%;height:auto}
+.psq .sum{font-size:clamp(18px,2vw,22px);line-height:1.7}
+.psq .sum .tot{font-weight:600;color:var(--car)}
+@media(max-width:700px){.psq{grid-template-columns:1fr}}
+.verdict{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin:12px 0 4px}
+.arrow{color:var(--pru)}
+.bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.bridge>*{padding:10px 14px;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink)}
+.bridge>*+*{border-left:1px solid var(--rule)}
+.bridge .bl{font-size:13.5px;color:var(--pru);font-weight:600}
+.bridge b{font-weight:600;font-size:15.5px;line-height:1.3}
+.bridge .bs{font-size:14px;color:var(--mute)}
+.bridge a:hover b,.bridge a:focus-visible b{text-decoration:underline}
+.bridge a:focus-visible{outline:2px solid var(--pru);outline-offset:-2px}
+.bmid{background:var(--pale)}
+.lks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.lk{font-size:13.5px;text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:2px 10px;color:var(--pru);line-height:1.5}
+.lk:hover{border-color:var(--pru)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:16px}
+.step{border-top:2px solid var(--ink);padding-top:10px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tag{font-size:40px;line-height:1;font-weight:600;color:var(--pru)}
+.st{font-size:13.5px;font-weight:600;border-radius:99px;padding:1px 10px;border:1.5px solid currentColor}
+.st.p{color:light-dark(#2f7d32,#7cc47f)}.st.h{color:var(--pru)}.st.x{color:var(--car)}
+.lad{margin:22px 0 6px;max-width:980px}
+.lr{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 13em;gap:12px;align-items:center;padding:4px 0;font-size:14.5px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.lbar{height:16px;background:var(--car);opacity:.3;border-radius:2px}
+.lr.me{font-weight:600}.lr>span:last-child{white-space:nowrap}.lr.me .lbar{opacity:1}
+.okm{font-size:12.5px;color:light-dark(#2f7d32,#7cc47f);font-weight:600;white-space:nowrap}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bridge{grid-template-columns:minmax(0,1fr)}.bridge>*+*{border-left:0;border-top:1px solid var(--rule)}.lr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lr>span:last-child{white-space:normal}.lr .lbar{grid-column:1/-1;grid-row:2}}
+@media(max-width:900px){.plate{grid-template-columns:minmax(0,1fr)}.ideas{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:250px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.steps.one{grid-template-columns:minmax(0,1fr);max-width:980px}
+.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.steps.four{grid-template-columns:minmax(0,1fr)}}
+.rtab td{text-align:left;vertical-align:top}
+.st.c{color:light-dark(#0b4f8a,#8fc0ee)}
+</style>
+</head>
+<body data-lv="ph" data-rm="key">
+<section class="band"><div class="wrap">
+<h1>Does the same reasoning reach the electroweak sector? Partly, step by step</h1>
+<nav class="bridge" aria-label="Paper, this page and the code">
+<a href="manuscript.html#sec:ew"><span class="bl">Paper ↑</span><b>Steele (2026), The Standard Model sector of Dynamic Theory beyond tree level</b><span class="bs">§7 The electroweak sector · Supplementary Materials S8 · Preprints.org v2, web version</span></a>
+<div class="bmid"><span class="bl">This page</span><b>§7 as a hierarchy of checked chunks</b><span class="bs">Every chunk links up to the paper and down to the code · <a href="quarks.html">← §6, quarks</a> · <a href="explainer.html">§8, the mass gap →</a></span></div>
+<a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean"><span class="bl">Code ↓</span><b>github.com/dsteele3141/Dynamic-Theory-YM</b><span class="bs">Commit 1ec8129 · Electroweak.lean, Renormalisable.lean (bridge) · SiteTerms, UnitaryGauge (lgt fork) · two Python scripts</span></a>
+</nav>
+<div class="sw" role="group" aria-label="Explanation level"><span>Explain it for:</span><button type="button" data-v="ev" aria-pressed="false">Everyday</button><button type="button" data-v="ph" aria-pressed="true">Physics</button><button type="button" data-v="ln" aria-pressed="false">Lean</button></div>
+<div class="sw rsw ph" role="group" aria-label="Term reminders"><span>Reminders <a href="#" class="r" style="pointer-events:none" tabindex="-1" aria-hidden="true">r</a>:</span><button type="button" data-m="off" aria-pressed="false">Off</button><button type="button" data-m="key" aria-pressed="true">Key terms</button><button type="button" data-m="all" aria-pressed="false">All</button></div>
+
+<p class="lead ev">Besides the strong force there is the electroweak force: the weak force, which makes some atoms decay, and electromagnetism, with the Higgs field that gives particles their mass. How far does the reasoning of the earlier sections reach here? Partly. The weak force’s carrier field can be taken exactly as far as the strong force’s. The rest cannot be built by the proved recipe, so this section checks that the pieces Dynamic Theory takes over from the Standard Model fit together, and finds that they force exactly the Standard Model’s equations.</p>
+<p class="lead ph">DT derives a global SU(2)<sub>L</sub> × U(1)<sub>Y</sub>, the left-handed doublet and its hypercharge |Y| = ½; the gauging of this symmetry, the Higgs doublet and the Yukawa couplings are adopted, as in the Standard Model. Chiral fermions and a Higgs field of variable length are outside every construction used here, so most of §7 is consistency calculations under DT’s adopted content. But the construction<a href="#" class="r" data-t="construction" aria-label="Reminder: the construction">r</a> applies to every compact simple group, so the pure weak SU(2) field can be taken as far as the colour SU(3); the construction’s worked example is SU(2) itself.</p>
+<p class="lead ln">Four Lean files and two scripts. In the bridge (against the construction’s normalisation): <code>Electroweak.lean</code> (weak field, hypercharge, anomalies) and <code>Renormalisable.lean</code> (selection rules). In the lgt fork: <code>SiteTerms.lean</code> and <code>UnitaryGauge.lean</code> (the Higgs on the lattice). Scripts in <code>01_code/sage</code>: <code>yukawa_higgs_partners.py</code> (37 checks) and <code>renormalisable_uniqueness.py</code> (29). Standard axioms only.</p>
+</div></section>
+
+<section class="band pale" id="verdict-band"><div class="wrap">
+<h2 class="ev">The whole section in one sentence</h2><h2 class="ph ln">Level 0: the verdict</h2>
+<div class="steps one">
+<article class="step" id="ew-verdict" data-tags="E1 E5"><div class="sh"><span class="tag">0</span><span class="st p">Proved in Lean, with computed parts</span></div>
+<h3 class="ev">The weak field goes as far as the strong one; the rest fits together as the Standard Model</h3><h3 class="ph ln">The weak SU(2) field is covered as colour is; DT’s content forces the Standard Model’s Lagrangian and running</h3>
+<p class="ev">The weak force’s carrier field is built by the same proved recipe, and with the heavy copies removed it weakens at short distances by exactly the Standard Model’s amount. The heavy copies would ruin it here too, so the assumption of §5 is needed in both places. And once Dynamic Theory’s particles are listed, the usual rules (no anomalies, no overly complicated terms) leave only the Standard Model’s equations, with its 19 adjustable numbers.</p>
+<p class="ph">The constructed SU(2) theory exists by the same theorem; its Casimir is 8 in the construction’s normalisation and, with DT’s twelve doublets and one Higgs doublet, β₀ = 19/6, the Standard Model value; each open partner level destroys weak asymptotic freedom, as it destroys colour’s. Anomaly cancellation fixes the quark hypercharges from the lepton ones and the colour number. Given that content, the adopted Higgs doublet and renormalisability, the Lagrangian is fixed up to 19 constants and a vacuum energy, as Lovelock’s theorem fixes Einstein’s equations up to G and Λ. In the Higgs and Yukawa sector the partners break the running in the same way, and the truncation returns the Standard Model’s. On the lattice, a Higgs doublet of fixed length keeps the clustering window of the pure gauge action.</p>
+<pre class="ln">theorem weak_existence : WilsonExistence SUtwo YM.Examples.SU2.simple 1
+theorem dt_weak_beta0 : b0w doublets higgsDoublets = 2 * (19/6) / (8 * π ^ 2) ∧ 0 &lt; b0w …
+theorem weak_af_iff_no_partner_level (levels) : 0 &lt; b0w (doubletsWithPartners levels) 1 ↔ levels = 0
+theorem sm_unique (fs : List (Fin 10)) (a b : ℕ) (hdim : 3 * fs.length + 2 * (a + b) ≤ 8) :
+    allowed fs a b = true ↔ (fs = [] ∧ a = b) ∨ ∃ i j, fs = [i, j] ∧ (i, j, a, b) ∈ yukawa</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:ew">↑ Paper §7</a><a class="lk" href="supplement.html#sec:ew">↑ Supplement S8</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L288">↓ Electroweak.lean:288</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Renormalisable.lean#L101">↓ Renormalisable.lean:101</a></div>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="steps"><div class="wrap">
+<h2 class="ev">Four steps</h2><h2 class="ph ln">Level 1: four results</h2>
+<p class="ev">The weak force’s carrier field (card 1), what Dynamic Theory’s particles force (card 2), the Higgs and the heavy copies (card 3), and the Higgs on a computer grid (card 4).</p>
+<p class="ph ln">The weak field and hypercharge (card 1, Lean), anomalies and the unique renormalisable Lagrangian (card 2, Lean and Python), the Higgs and Yukawa sector beyond tree level (card 3, computed, one loop), and the Higgs field on the lattice (card 4, Lean).</p>
+<div class="steps one">
+
+<article class="step" id="weak" data-tags="E1"><div class="sh"><span class="tag">1</span><span class="st p">Proved in Lean</span></div>
+<h3 class="ev">The weak field: the same story as the strong one</h3><h3 class="ph ln">The weak field: Casimir 8, β₀ = 19/6; hypercharge is never asymptotically free</h3>
+<p class="ev">The weak force has the same kind of carrier field as the strong force, just a smaller one, and the proved recipe covers it; it is in fact the recipe’s own worked example. With Dynamic Theory’s particles it weakens at short distances by the Standard Model’s amount, and one level of heavy copies would spoil that. The hypercharge part never weakens at short distances, whatever the particles, so the recipe cannot build it.</p>
+<p class="ph">The constructed SU(2) theory exists by the same theorem, and its adjoint Casimir<a href="#" class="r x" data-t="casimir" aria-label="Reminder: Casimir">r</a> is 8 in the construction’s normalisation, so along every constructed family the ratio β/ln(1/a) of its bare coupling tends to 11/3π² (eventually within any ε, uniformly over the lattice and period indices past the current step), the pure-gauge β₀ = 22/3. A left-handed doublet has −tr XY = 2⟨x, y⟩, and with n<sub>W</sub> Weyl doublets and n<sub>S</sub> complex scalar doublets b₀ = (11·8 − 4n<sub>W</sub> − 2n<sub>S</sub>)/48π² = 2β₀/8π², β₀ = 22/3 − n<sub>W</sub>/3 − n<sub>S</sub>/6, asymptotically free if and only if 2n<sub>W</sub> + n<sub>S</sub> &lt; 44. DT’s content after the truncation, four doublets per generation (three of quarks, one of leptons) and the adopted Higgs doublet, gives n<sub>W</sub> = 12, n<sub>S</sub> = 1, β₀ = 19/6. Each open partner level adds two Weyl doublets for each of the twelve, and weak asymptotic freedom holds if and only if no level is open. For hypercharge, b<sub>Y</sub> = ⅔ Σ<sub>Weyl</sub> Y² + ⅓ Σ<sub>scalar</sub> Y² ≥ 0 for any content (DT’s gives 41/6); the construction, which needs a simple group, does not cover it.</p>
+<pre class="ln">theorem su2_casimir : SUtwo.casimir = 8
+theorem su2_slope : 2 * Pert.Asymptotics.b0 SUtwo = 11 / (3 * π ^ 2)
+theorem weak_running (F : YM.Family SUtwo) (h : F.Makes) (hε : 0 &lt; ε) :
+    ∀ᶠ m in atTop, ∀ N p, m ≤ N → |F.path.β N p m / F.S.scale m − 11 / (3π²)| &lt; ε
+theorem doublet_index (x y : G.Color) : −(G.colorMat x * G.colorMat y).trace.re = 2 * ⟪x, y⟫
+def b0w (nW nS : ℕ) : ℝ := (11 * SUtwo.casimir − 2 * 2 * nW − 2 * nS) / (48 * π ^ 2)
+theorem b0w_pos_iff (nW nS) : 0 &lt; b0w nW nS ↔ 2 * nW + nS &lt; 44
+def doubletsWithPartners (levels) : ℕ := doublets + levels * (2 * doublets)
+theorem hyper_b_nonneg (yF : ι → ℝ) (yS : κ → ℝ) : 0 ≤ hyperB yF yS
+theorem dt_hyper_b : 2/3 * (3 * genY2 3 (1/6) (−2/3) (1/3) (−1/2) 1) + 1/3 * (2 * (1/2)^2) = 41/6</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:ew:weak">↑ Paper §7.1 The weak field</a><a class="lk" href="supplement.html#s8-weak-field-and-hypercharge">↑ Supplement S8 “Weak field and hypercharge”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L215">↓ Electroweak.lean:215</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>The construction’s own SU(2).</b> Coordinates on su(2) (dimension 3), the adjoint trace form tr(ad X)² = −8 on a unit generator, so the Casimir is 8 and 2b₀ = 11/3π². <code>weak_existence</code> is the construction’s SU(2) existence theorem; <code>weak_running</code> gives the slope along any constructed family. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L215">↓ Electroweak.lean:215</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L228">↓ :228</a></li>
+<li><b>The doublet and the coefficient.</b> −tr XY = 2⟨x, y⟩ (index 2 against Casimir 8, the standard ½ against 2); a Weyl doublet counts half a Dirac doublet, a complex scalar doublet a quarter. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L242">↓ Electroweak.lean:242</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L259">↓ :259</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L266">↓ :266</a></li>
+<li><b>DT’s content and the partners.</b> 3 generations × (3 + 1) doublets = 12, one Higgs doublet: β₀ = 22/3 − 4 − 1/6 = 19/6. With ℓ levels, n<sub>W</sub> = 12 + 24ℓ; ℓ = 1 already gives 2·36 + 1 = 73 ≥ 44. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L288">↓ Electroweak.lean:288</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L300">↓ :300</a> <a class="lk" href="quarks.html#running">← §6 card 1, the colour version</a></li>
+<li><b>Hypercharge.</b> b<sub>Y</sub> is a sum of squares, so never negative; per generation Σ Y² = 10/3, so DT’s content gives ⅔·3·10/3 + ⅓·2·¼ = 41/6. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L313">↓ Electroweak.lean:313</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L330">↓ :330</a></li>
+</ul></details>
+</article>
+
+<article class="step" id="lagrangian" data-tags="E1 E5"><div class="sh"><span class="tag">2</span><span class="st p">Proved in Lean, counted by script</span></div>
+<h3 class="ev">The particles fix the charges, and the charges fix the equations</h3><h3 class="ph ln">Anomalies fix the quark hypercharges; renormalisability fixes the Lagrangian</h3>
+<p class="ev">A theory with these forces only works if certain sums of the particles’ charges cancel. Given the electron-type charges and three colours, that forces the quark charges, including the up quark’s 2/3. Then, with the particles and charges fixed, the rule that no term may be too complicated leaves exactly the Standard Model’s terms: no other way of writing the equations survives. It is the same kind of result as the one that fixes Einstein’s equations for gravity.</p>
+<p class="ph">Take DT’s content per generation as left-handed Weyl fields and fix the lepton hypercharges, Y<sub>L</sub> = −½ and Y<sub>e<sup>c</sup></sub> = 1. The gauge, gravitational and cubic anomalies<a href="#" class="r x" data-t="anomaly" aria-label="Reminder: anomalies">r</a> cancel for N<sub>c</sub> colours if and only if Y<sub>Q</sub> = 1/(2N<sub>c</sub>) and the quark singlets have −½ − 1/(2N<sub>c</sub>) and ½ − 1/(2N<sub>c</sub>), so Q<sub>u</sub> = ⅔ for N<sub>c</sub> = 3; Witten’s global anomaly cancels if and only if N<sub>c</sub> is odd. With these hypercharges, the adopted Higgs doublet (Y = ½), the gauge principle, Lorentz invariance and renormalisability (mass dimension ≤ 4, which plays the part of second order in Lovelock’s theorem), an invariant monomial needs zero hypercharge, zero triality, an even number of doublets and even numbers of undotted and dotted spinors; these rules leave only the constant, |H|², |H|⁴ and the Yukawa contents Qu<sup>c</sup>H, Qd<sup>c</sup>H<sup>†</sup>, Le<sup>c</sup>H<sup>†</sup>. No fermion mass term survives: DT’s content is chiral. Counting invariants with group characters then gives three complex 3 × 3 Yukawa matrices (27 complex couplings, 54 counting their conjugates), the kinetic terms, three F² and three θ terms; the flavour rotations U(3)⁵ act with rank 41, and the physical parameters are 3 + 2 + 13 + 1 = 19, the Standard Model’s count, plus a vacuum energy. Weinberg’s LLHH passes the same rules at dimension 5, so renormalisability alone excludes it.</p>
+<pre class="ln">theorem anomaly_free_iff (Nc) (hN : 0 &lt; Nc) (yQ yu yd : ℝ) :
+    (anSU2 Nc yQ (−1/2) = 0 ∧ anSU3 yQ yu yd = 0 ∧ anGrav Nc yQ yu yd (−1/2) 1 = 0 ∧
+       anCubic Nc yQ yu yd (−1/2) 1 = 0) ↔
+    yQ = 1/(2Nc) ∧ ({yu, yd} = {−1/2 − 1/(2Nc), 1/2 − 1/(2Nc)})
+theorem witten_iff_odd (Nc) : Even (Nc + 1) ↔ Odd Nc
+def allowed (fs : List (Fin 10)) (a b : ℕ) : Bool   -- Y = 0, triality 0, even doublets, even spinors
+theorem no_mass_term (i j : Fin 10) : allowed [i, j] 0 0 = false
+theorem weinberg_allowed : allowed [L, L] 2 0 = true
+renormalisable_uniqueness.py                 # ALL 29 CHECKS PASSED
+  2456 monomials of dimension ≤ 4; invariants = the SM terms; U(3)^5 rank 41 (42 with θ shifts); 19</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:ew:anomaly">↑ Paper §7.2 Anomalies</a><a class="lk" href="manuscript.html#sec:ew:unique">↑ §7.4 The only renormalisable Lagrangian</a><a class="lk" href="supplement.html#s8-the-only-renormalisable-lagrangian">↑ Supplement S8</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L353">↓ Electroweak.lean:353</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Renormalisable.lean#L101">↓ Renormalisable.lean:101</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/renormalisable_uniqueness.out.txt">↓ output</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>The four conditions.</b> SU(2)²Y: N<sub>c</sub>Y<sub>Q</sub> + Y<sub>L</sub> = 0; SU(3)²Y: 2Y<sub>Q</sub> + Y<sub>u</sub> + Y<sub>d</sub> = 0; grav²Y and Y³: the sums of Y and Y³ over the generation, with multiplicities. The first gives Y<sub>Q</sub>, the second and cubic give the two singlets; SU(3)³ cancels by counting (two triplets, two antitriplets). <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L334">↓ Electroweak.lean:334</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L383">↓ :383</a></li>
+<li><b>Witten.</b> The number of doublets per generation is N<sub>c</sub> + 1, which must be even. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Electroweak.lean#L395">↓ Electroweak.lean:395</a></li>
+<li><b>Selection rules in Lean.</b> Each of the ten Weyl fields (Q, u<sup>c</sup>, d<sup>c</sup>, L, e<sup>c</sup> and conjugates) is encoded by 6Y, triality, doublet or singlet and spinor type, with hypercharges proved anomaly-free; <code>sm_unique</code> holds for every fermion list and Higgs powers with dimension ≤ 4. The derivative and field-strength terms are not in the Lean file. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Renormalisable.lean#L64">↓ Renormalisable.lean:64</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Renormalisable.lean#L94">↓ :94</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Renormalisable.lean#L127">↓ :127</a></li>
+<li><b>The count.</b> Weights from Gelfand–Tsetlin patterns, invariants by the Weyl-character formula over SU(3) × SU(2) × SL(2, ℂ), symmetric powers for bosons and exterior powers for fermions; three generations as distinct fields. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/renormalisable_uniqueness.py#L171">↓ renormalisable_uniqueness.py:171</a></li>
+<li><b>The parameters.</b> U(3)⁵ (45 generators) acts on the Yukawas with rank 41 at five random points, leaving B, L<sub>e</sub>, L<sub>μ</sub>, L<sub>τ</sub> unbroken: 13 Yukawa parameters. The anomalous θ shifts raise the rank to 42, removing θ₂; plus θ̄: 14. With 3 gauge couplings and 2 Higgs parameters, 19. Derivative terms are counted up to integration by parts; θ<sub>Y</sub> is taken as unphysical. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/renormalisable_uniqueness.py#L251">↓ renormalisable_uniqueness.py:251</a></li>
+</ul></details>
+</article>
+
+<article class="step" id="higgs-yukawa" data-tags="E4"><div class="sh"><span class="tag">3</span><span class="st c">Computed, one loop</span></div>
+<h3 class="ev">The Higgs and the heavy copies: the same problem, the same cure</h3><h3 class="ph ln">The Higgs and Yukawa sector beyond tree level</h3>
+<p class="ev">The Higgs field joins each heavy copy only to copies of the same level, never to a real quark, so the copies do not change how the Higgs is made or decays. But in the running of the couplings they behave exactly as in the strong force: a coupling blows up just above the copies’ mass. With the copies removed, Dynamic Theory reproduces the Standard Model’s running, including the familiar result that the Higgs self-coupling turns negative at very high energy.</p>
+<p class="ph">DT’s Yukawa coupling joins two five-dimensional fields of one common native mass through a Higgs field that does not depend on y, and the two profiles it joins obey the same operator with the same edge condition, so the coupling is diagonal in partner level: no Yukawa joins a zero mode to a partner. Each level is a vector-like doublet and singlet of mass m<sub>n</sub>, mixed by v only between the left-handed doublet and the right-handed singlet; the determinant of each level’s mass matrix is m<sub>n</sub>², independent of v, so by the low-energy theorem the partners add nothing at leading order to gg → h or h → γγ. Summed over the tower, the open levels grow linearly in Q above M: a coupling reaches 4π within a factor of about 150 above M for LM = 1, and at M itself on the half-line. Below M the tower shifts the T parameter, a bound weaker than that from α<sub>s</sub>. With the truncation, DT’s content and its anomaly-fixed hypercharges give the Standard Model’s one-loop running: Y<sub>H</sub> = ½ follows from the top Yukawa, and 16π² dy<sub>t</sub>/d ln Q = y<sub>t</sub>(9/2 y<sub>t</sub>² − 8g₃² − 9/4 g₂² − 17/12 g′²).</p>
+<pre class="ln">yukawa_higgs_partners.py                     # ALL 37 CHECKS PASSED
+  § 1  doublet L and singlet R profiles: same operator −∂² + M², same Robin condition
+       f'(0) = −M f(0): one orthonormal set, Yukawa overlap = δ in level
+  § 2  one level: mass matrix [[m, a], [0, m]], det = m² independent of v
+  § 4  truncated: b = (−7, −19/6, 41/6), y_t gauge terms (8, 9/4, 17/12), 9/2 = 3/2 + N_c
+  § 5  untruncated: first coupling at 4π at Q/M = 87, 8.9, 1.97, 1.04 (M = 1e4 GeV; LM = 1 … 1e4)
+  § 6  T &lt; 0.2: M &gt; 0.54, 1.8, 18 TeV for LM = 10, 100, 1e4</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:ew:yukawa">↑ Paper §7.3 The Higgs and Yukawa sector</a><a class="lk" href="supplement.html#s8-higgs-and-yukawa-sector-beyond-tree-level">↑ Supplement S8</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/yukawa_higgs_partners.py#L40">↓ yukawa_higgs_partners.py:40</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/yukawa_higgs_partners.out.txt">↓ output</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>Profiles.</b> The doublet keeps ψ<sub>L</sub> at the edge (f<sub>R</sub>(0) = 0), the singlet ψ<sub>R</sub> (native mass of opposite sign, f<sub>L</sub>(0) = 0); both zero modes are √(2M)e<sup>−My</sup>, and the partners are f<sub>k</sub> = cos ky − (M/k) sin ky, m² = M² + k² (completeness checked by Parseval). The overlap is non-zero for M₁ ≠ M₂: one universal M matters again. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/yukawa_higgs_partners.py#L40">↓ :40</a> <a class="lk" href="truncation.html#consistency">← §5 card 2</a></li>
+<li><b>One level.</b> Basis (D<sub>uL</sub>, S<sub>L</sub>), (D<sub>uR</sub>, S<sub>R</sub>): mass matrix [[m, a], [0, m]], a = y<sub>t</sub>v/√2; det = m², so Σ (∂m<sub>i</sub>/∂v)/m<sub>i</sub> = 0 and the heavy-fermion amplitude vanishes up to O(m<sub>h</sub>²/m²) (below 10<sup>−3</sup> of the top’s at 1 TeV). <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/yukawa_higgs_partners.py#L84">↓ :84</a></li>
+<li><b>Higgs self-energy of a level.</b> Mass terms drop by chirality; each open level counts like the top (3y<sub>t</sub>² in γ<sub>H</sub>) for Q ≫ m, as (2/15)Q²/m² for Q ≪ m; the tower gives N(Q) ≈ 0.540 (L/π)Q. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/yukawa_higgs_partners.py#L112">↓ :112</a></li>
+<li><b>Truncated running.</b> General one-loop formulas with DT’s content: gauge b = (−7, −19/6, 41/6); y<sub>t</sub> as above; λ with 24λ², +12λy<sub>t</sub>², −6y<sub>t</sub>⁴, −λ(9g₂² + 3g′²) and gauge terms. From indicative MS-bar values at m<sub>t</sub>, y<sub>t</sub> stays perturbative to M<sub>Pl</sub> and λ &lt; 0 above 8 × 10⁷ GeV at one loop, the Standard Model’s metastability. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/yukawa_higgs_partners.py#L140">↓ :140</a></li>
+<li><b>Untruncated.</b> Each open level adds (8, 8, 40/3) to b, 3y<sub>t</sub>² to γ<sub>H</sub> and −6y<sub>t</sub>⁴ to β<sub>λ</sub>; where λ(M) &gt; 0 it turns negative first. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/yukawa_higgs_partners.py#L200">↓ :200</a></li>
+<li><b>T parameter.</b> Lavoura–Silva form for vector-like quarks, checked against the top–bottom value and two closed forms; one level gives T = 0.0128 at 1 TeV, the tower T ≃ k<sub>T</sub>L/2M. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/yukawa_higgs_partners.py#L234">↓ :234</a></li>
+</ul></details>
+</article>
+
+<article class="step" id="lattice-higgs" data-tags="E2 E3"><div class="sh"><span class="tag">4</span><span class="st p">Proved in Lean, fixed length</span></div>
+<h3 class="ev">On a computer grid, a Higgs of fixed size changes nothing</h3><h3 class="ph ln">The Higgs on the lattice: unitary gauge, and single-link terms keep the window</h3>
+<p class="ev">On a grid, the Higgs field can be absorbed into the force carriers by a change of viewpoint that loses nothing. What is left is an extra term on each link of the grid separately, and a term that touches only one link cannot pass influence from one link to another. So the proved result of §8 holds with the Higgs added, however strongly it couples, provided the Higgs field’s size is fixed.</p>
+<p class="ph">The lattice SU(2) theory with a Higgs doublet of fixed length (an element of S³ ≅ SU(2) with Haar measure) has W, Z and Higgs states that are gauge-invariant composites (Fradkin–Shenker, Fröhlich–Morchio–Strocchi). In unitary gauge, an exact change of variables on a finite lattice with a compact group, the Higgs hopping term −κ Σ Re tr(φ<sub>x</sub><sup>−1</sup>U<sub>ℓ</sub>φ<sub>x+μ̂</sub>) becomes the single-link sum −κ Σ<sub>ℓ</sub> Re tr U<sub>ℓ</sub>, and the gauge–Higgs expectation of a gauge-invariant observable equals the pure-link expectation with these terms. Single-link terms add nothing to the Dobrushin influences, so the decay bound of the pure gauge action holds for the gauge–Higgs model for every hopping parameter. A Higgs field of variable length is not covered, and a lattice definition of the chiral weak interaction is a known open problem.</p>
+<pre class="ln">theorem suHaar_biInvariant : HaarBiInvariant (SU n)
+theorem higgsHopping_unitary (κ) (U) : higgsHopping n κ U 1 = ∑ l, hopLink n κ l U
+theorem gaugeHiggsExpect_unitary (hG : HaarBiInvariant G) (hS : IsGaugeInvariant S) (κ)
+    (hf : IsJointGaugeInvariant f) :
+    gaugeHiggsExpect n S κ f = genExpect G d N (fun U => exp (−(S U + ∑ l, hopLink n κ l U))) (f · 1)
+theorem potInfl_withLinks … : potInfl (suppWithLinks supp link) (Sum.elim osc oscL) x y = potInfl supp osc x y
+theorem gen_covariance_decay_withLinks … (hrow, hcol : Dobrushin bounds for Φ, α &lt; 1) :
+    connected correlations under exp(−ΣΦ − ΣΨ) obey the bound for Φ   -- Ψ single-link, any size</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:ew:higgs">↑ Paper §7.5 The Higgs field on the lattice</a><a class="lk" href="supplement.html#s8-unitary-gauge">↑ Supplement S8 “Unitary gauge”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/UnitaryGauge.lean#L169">↓ UnitaryGauge.lean:169</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/SiteTerms.lean#L72">↓ SiteTerms.lean:72</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>Haar is two-sided.</b> The Haar probability measure on SU(n) is left- and right-invariant (right-invariance from uniqueness of Haar probability measures), so gauge transformations preserve the product Haar measure on links. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/UnitaryGauge.lean#L195">↓ UnitaryGauge.lean:195</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/UnitaryGauge.lean#L65">↓ :65</a></li>
+<li><b>The Higgs integral drops out.</b> For a jointly gauge-invariant integrand, integrating the Higgs field last gives the value at φ = 1. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/UnitaryGauge.lean#L118">↓ UnitaryGauge.lean:118</a></li>
+<li><b>Hopping is gauge invariant and single-link at φ = 1.</b> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/UnitaryGauge.lean#L134">↓ UnitaryGauge.lean:134</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/UnitaryGauge.lean#L153">↓ :153</a></li>
+<li><b>Single-link terms keep the influences.</b> Adding one singleton support per new term leaves every off-diagonal influence unchanged, so the Dobrushin row and column bounds, and the decay bound, carry over for any continuous single-link terms of finite oscillation. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/SiteTerms.lean#L59">↓ SiteTerms.lean:59</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/lean/lgt-su3/LGT/General/SiteTerms.lean#L72">↓ :72</a> <a class="lk" href="explainer.html">← §8</a></li>
+</ul></details>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="scope"><div class="wrap">
+<h2 class="ev">What this section does not show</h2><h2 class="ph ln">What §7 shows, and what it does not</h2>
+<ul class="ev" style="max-width:72ch">
+<li>It does not build the whole electroweak theory: only the weak force’s carrier field is covered by the proved recipe.</li>
+<li>The gauging, the Higgs field and its couplings are taken over from the Standard Model, not derived.</li>
+</ul>
+<ul class="ph ln" style="max-width:72ch">
+<li><b>Adopted, not derived.</b> The gauging of SU(2)<sub>L</sub> × U(1)<sub>Y</sub>, the Higgs doublet and the Yukawa couplings are adopted; DT derives the global symmetry, the doublet and |Y| = ½.</li>
+<li><b>Outside every construction.</b> Hypercharge (not simple), chiral fermions, and a Higgs field of variable length. A gauge-invariant lattice definition of a chiral gauge theory is not established; the truncation ansatz read for the weak field would be a statement of exactly the mirror mode’s decoupling.</li>
+<li><b>One loop.</b> The Higgs and Yukawa results are one loop, leading logarithm, in the model of §4; the matching at M uses one-loop running from m<sub>t</sub>.</li>
+<li><b>Selection rules.</b> The Lean file covers the non-derivative terms; derivative and field-strength terms are counted by script, up to integration by parts; θ<sub>Y</sub> is taken as unphysical.</li>
+</ul>
+</div></section>
+
+<section class="band pale" id="checked"><div class="wrap">
+<h2>How each sentence was checked</h2>
+<p class="ph ln" style="max-width:72ch"><b>Lean and scripts.</b> All four Lean files build with standard axioms only (the bridge audit covers <code>Electroweak.lean</code> and <code>Renormalisable.lean</code>); both scripts pass on re-running (E4 37, E5 29 checks).</p>
+<p class="ph ln" style="max-width:72ch"><b>Round trip.</b> An independent model (Codex) was given only the Physics sentences of cards 1–3 and a vocabulary of definitions. <i>Lean:</i> it wrote its own statements for card 1 and the anomaly theorem, and Lean glue proved them from the originals (compiled 12 December 2026, standard axioms only): Casimir 8, the slope normalisation, the doublet trace form (real part), its b₀ and β₀, asymptotic freedom iff 2n<sub>W</sub> + n<sub>S</sub> &lt; 44, DT’s content with β₀ = 19/6, the partner levels, b<sub>Y</sub> ≥ 0 and 41/6, the anomaly equivalence, Q<sub>u</sub> = ⅔ and the Witten condition. Its slope statement (a limit at fixed lattice index) differs from the construction’s (uniform past the current step), so the sentence now says which limit is meant. <i>Python:</i> it enumerated the monomials of dimension ≤ 4 with its own encoding (exactly the stated list, no mass term, LLHH at dimension 5), checked the anomalies, built the one-level mass matrix (determinant independent of v), and derived b = (−7, −19/6, 41/6) and the top-Yukawa coefficients 9/2, 8, 9/4, 17/12 from the general one-loop formulas: 14 of 14 passed. It also noted that “54 complex Yukawa couplings” counts conjugates (27 independent), now stated, and noted for the paper. Card 4 was not re-derived blind.</p>
+</div></section>
+<script>
+const RT={"construction": "<b>The construction</b>: a Lean 4 proof (Yang–Mills Group 2026) that four-dimensional lattice Yang–Mills theory for any compact simple group has a continuum limit that reconstructs a non-free Wightman theory; its worked example is SU(2). <a href=\"https://dsteele3141.github.io/Dynamic-Theory-YM/webpages/construction.html\">What it proves</a>.", "casimir": "<b>Casimir and index</b>: for a representation R of the gauge group, tr(T<sup>a</sup>T<sup>b</sup>) = T<sub>R</sub>δ<sup>ab</sup> defines its index; the adjoint’s is the Casimir C<sub>A</sub>. For SU(2) in the usual normalisation T<sub>F</sub> = ½ and C<sub>A</sub> = 2; the construction’s normalisation multiplies both by 4.", "anomaly": "<b>Anomaly</b>: a classical symmetry broken by quantum effects. For a gauge symmetry it would make the theory inconsistent, so the sums over all left-handed fermions of Y, Y³ and Y times each non-abelian index must vanish. Witten’s global anomaly needs an even number of SU(2) doublets."};
+let rpop=null;
+function rClose(){if(rpop){rpop.remove();rpop=null;}}
+document.addEventListener('click',e=>{const a=e.target.closest('a.r');
+  if(!a){if(rpop&&!e.target.closest('.rpop'))rClose();return;}
+  e.preventDefault();const d=RT[a.dataset.t];if(!d)return;rClose();
+  rpop=document.createElement('div');rpop.className='rpop';rpop.setAttribute('role','note');rpop.innerHTML=d;
+  document.body.appendChild(rpop);const b=a.getBoundingClientRect(),w=Math.min(340,window.innerWidth-24);
+  rpop.style.left=Math.max(12,Math.min(b.left+window.scrollX-20,window.scrollX+window.innerWidth-w-12))+'px';rpop.style.top=(b.bottom+window.scrollY+8)+'px';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')rClose();});
+const mbtns=[...document.querySelectorAll('.rsw button')];
+function setRm(v){document.body.dataset.rm=v;mbtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v));try{localStorage.setItem('mg-rm',v)}catch(e){};rClose();}
+mbtns.forEach(b=>b.addEventListener('click',()=>setRm(b.dataset.m)));
+const btns=[...document.querySelectorAll('.sw:not(.rsw) button')];
+function setLv(v){document.body.dataset.lv=v;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('mg-lv',v)}catch(e){}}
+btns.forEach(b=>b.addEventListener('click',()=>setLv(b.dataset.v)));
+try{const v=localStorage.getItem('mg-rm');if(v&&['off','key','all'].includes(v))setRm(v);const l=localStorage.getItem('mg-lv');if(l&&['ev','ph','ln'].includes(l))setLv(l)}catch(e){}
+</script>
+</body>
+</html>
