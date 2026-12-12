@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mass axis and asymptotic freedom explainer</title>
+<meta name="claude:search" content="A three-level explainer (everyday, physics, code) of section 4 of a physics preprint: Dynamic Theory's five-dimensional quarks have a continuum of partners that destroys asymptotic freedom at one loop; each step tied to a checked SageMath or Python script.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference explainer for physicists, calm and exact
+   IDEA a scientific plate: one large figure of the lattice with callouts, numbered ideas beneath
+   PICTURE the lattice itself, links shaded by how much a change at plaquette p can reach them
+   COLOUR white ground, ink #10131a, carmine for p and influence, prussian for q and anchors
+   TYPE Literata display + Literata text, monospace only for Lean
+   LAYOUT title and statement across the top, figure full width with live readout at right; three ideas as columns, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--mute:light-dark(#4a5160,#a3aab8);--car:light-dark(#c1121f,#ff5a66);--pru:light-dark(#0b4f8a,#6fb3f2);--pale:light-dark(#f3f5f9,#171b23);--rule:light-dark(#d9dde5,#2a303c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0 0 8px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18.5px;color:var(--ink);max-width:72ch}
+.mute{color:var(--mute);font-size:14.5px}
+code,pre{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--pale);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin:8px 0 12px;overflow-x:auto;white-space:pre}
+.plate{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:stretch;margin-top:22px}
+.fig{position:relative;min-height:360px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Literata,Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.side{border-top:2px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:14px}
+.big{font-size:clamp(34px,4vw,46px);line-height:1;font-weight:600;color:var(--car);white-space:nowrap}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:4px 0;font-variant-numeric:tabular-nums}
+.row b{font-weight:600;white-space:nowrap}
+label{display:block;font-size:14.5px;color:var(--mute);margin-bottom:4px}
+select,input[type=range]{width:100%;font:16px Literata,Georgia,serif;min-height:44px}
+select{padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=range]{accent-color:var(--car)}
+select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.idea{border-top:2px solid var(--ink);padding-top:12px}
+body[data-lv=ev] .ideas{grid-template-columns:minmax(0,1fr)}
+.nb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin:10px 0}
+.nb svg{width:100%;height:auto}
+.nb .cap{font-size:14.5px;color:var(--mute);text-align:center;margin-top:2px}
+.nbctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:6px 0 4px}
+.nbctl input[type=range]{width:min(320px,100%);accent-color:var(--car)}
+.nbread{font-size:clamp(18px,2vw,22px);font-weight:600;margin:6px 0}
+@media(max-width:700px){.nb{grid-template-columns:1fr}}
+.num{font-size:40px;line-height:1;font-weight:600;color:var(--pru);display:block;margin-bottom:6px}
+.rm{font-size:13px;color:var(--pru);border:1px solid var(--pru);border-radius:99px;padding:0 7px;text-decoration:none;white-space:nowrap}
+.refr{border:1px solid var(--rule);border-radius:8px;padding:10px 16px;margin:14px 0;max-width:80ch}
+.refr summary{font-size:17px}
+.refr h3{font-size:17px;margin:18px 0 4px}
+.rtab table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin:6px 0}
+.rtab td,.rtab th{padding:3px 10px;border-bottom:1px solid var(--rule);text-align:right}
+.rtab th{color:var(--mute);font-weight:600}
+.r{font-size:11px;font-weight:700;vertical-align:super;line-height:0;color:var(--pru);text-decoration:none;border:1px solid var(--pru);border-radius:99px;padding:0 4px;margin-left:2px}
+.r:focus-visible{outline:2px solid var(--pru);outline-offset:1px}
+.rpop{position:absolute;z-index:20;max-width:340px;background:var(--bg);color:var(--ink);border:1.5px solid var(--pru);border-radius:8px;padding:10px 12px 8px;font-size:15px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.rpop a{font-size:14px}
+body[data-rm=off] a.r,body[data-rm=key] a.r.x{display:none}
+.rsw{margin-top:-8px}
+.rsw button{min-height:36px;padding:3px 13px;font-size:14px}
+.lmap{margin:18px 0 8px}
+.lmap svg{width:100%;height:auto}
+.lbox{cursor:pointer}
+.lbox:focus{outline:none}
+.lbox:focus-visible rect{stroke-width:3.5}
+.lpanel{border:1.5px solid var(--ink);border-radius:8px;padding:12px 16px;margin:10px 0;min-height:120px}
+.lpanel h3{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;margin:0 0 4px;word-break:break-all}
+.lpanel .loc{font-size:13.5px;color:var(--mute);margin-bottom:6px;word-break:break-all}
+.orient{border-left:3px solid var(--pru);padding:2px 0 2px 16px;margin:18px 0 8px;max-width:72ch}
+.orient h2{margin-top:0}
+.ok{text-decoration:none;display:inline-block;font-size:13.5px;color:var(--pru);border:1px solid var(--pru);border-radius:99px;padding:1px 10px;margin:0 0 10px}
+details{border-top:1px solid var(--rule);padding:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px;padding:4px 0}
+details li{margin:0 0 10px}
+ul{padding-left:20px;margin:8px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.pale{background:var(--pale)}
+a{color:var(--pru)}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px}
+.sw span{color:var(--mute);font-size:15px;margin-right:4px}
+.sw button{font:600 15.5px Literata,Georgia,serif;min-height:44px;padding:6px 16px;border-radius:99px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sw button:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.brk{border-left:3px solid var(--car);padding:4px 0 4px 12px;margin:10px 0 12px;font-size:15.5px}
+.brk b{color:var(--car)}
+body[data-lv=ev] .ph,body[data-lv=ev] .ln,body[data-lv=ph] .ev,body[data-lv=ph] .ln,body[data-lv=ln] .ev,body[data-lv=ln] .ph{display:none}
+body[data-lv=ph] .ph.ln,body[data-lv=ln] .ph.ln{display:block}
+.walk{margin-top:26px;border-top:2px solid var(--ink);padding-top:12px}
+.strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.frame{flex:1 0 140px;scroll-snap-align:start;border:1px solid var(--rule);border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.frame svg{width:100px;height:100px}
+.frame .lab{font-size:14px;color:var(--mute);min-height:2.6em}
+.frame .t{font-weight:600;font-size:15px;min-height:2.6em}
+.frame svg.mini{width:46px;height:46px}
+.frame .bt{display:flex;gap:8px}
+.frame .bt button,.presets button{font:600 15px Literata,Georgia,serif;min-width:44px;min-height:44px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.presets button{padding:4px 14px}
+.frame.end{background:var(--pale)}
+.psq{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:24px;align-items:center;margin:8px 0 18px}
+.psq svg{width:100%;height:auto}
+.psq .sum{font-size:clamp(18px,2vw,22px);line-height:1.7}
+.psq .sum .tot{font-weight:600;color:var(--car)}
+@media(max-width:700px){.psq{grid-template-columns:1fr}}
+.verdict{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin:12px 0 4px}
+.arrow{color:var(--pru)}
+.bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.bridge>*{padding:10px 14px;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink)}
+.bridge>*+*{border-left:1px solid var(--rule)}
+.bridge .bl{font-size:13.5px;color:var(--pru);font-weight:600}
+.bridge b{font-weight:600;font-size:15.5px;line-height:1.3}
+.bridge .bs{font-size:14px;color:var(--mute)}
+.bridge a:hover b,.bridge a:focus-visible b{text-decoration:underline}
+.bridge a:focus-visible{outline:2px solid var(--pru);outline-offset:-2px}
+.bmid{background:var(--pale)}
+.lks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.lk{font-size:13.5px;text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:2px 10px;color:var(--pru);line-height:1.5}
+.lk:hover{border-color:var(--pru)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:16px}
+.step{border-top:2px solid var(--ink);padding-top:10px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tag{font-size:40px;line-height:1;font-weight:600;color:var(--pru)}
+.st{font-size:13.5px;font-weight:600;border-radius:99px;padding:1px 10px;border:1.5px solid currentColor}
+.st.p{color:light-dark(#2f7d32,#7cc47f)}.st.h{color:var(--pru)}.st.x{color:var(--car)}
+.lad{margin:22px 0 6px;max-width:980px}
+.lr{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 13em;gap:12px;align-items:center;padding:4px 0;font-size:14.5px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.lbar{height:16px;background:var(--car);opacity:.3;border-radius:2px}
+.lr.me{font-weight:600}.lr>span:last-child{white-space:nowrap}.lr.me .lbar{opacity:1}
+.okm{font-size:12.5px;color:light-dark(#2f7d32,#7cc47f);font-weight:600;white-space:nowrap}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bridge{grid-template-columns:minmax(0,1fr)}.bridge>*+*{border-left:0;border-top:1px solid var(--rule)}.lr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lr>span:last-child{white-space:normal}.lr .lbar{grid-column:1/-1;grid-row:2}}
+@media(max-width:900px){.plate{grid-template-columns:minmax(0,1fr)}.ideas{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:250px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.steps.one{grid-template-columns:minmax(0,1fr);max-width:980px}
+.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.steps.four{grid-template-columns:minmax(0,1fr)}}
+.rtab td{text-align:left;vertical-align:top}
+.st.c{color:light-dark(#0b4f8a,#8fc0ee)}
+</style>
+</head>
+<body data-lv="ph" data-rm="key">
+<section class="band"><div class="wrap">
+<h1>Is DT’s colour sector the theory that was constructed? Not as it stands: the mass axis, step by step</h1>
+<nav class="bridge" aria-label="Paper, this page and the code">
+<a href="manuscript.html#sec:partners"><span class="bl">Paper ↑</span><b>Steele (2026), The Standard Model sector of Dynamic Theory beyond tree level</b><span class="bs">§4 The mass axis and asymptotic freedom · Supplementary Materials S4 · Preprints.org v2, web version</span></a>
+<div class="bmid"><span class="bl">This page</span><b>§4 as a hierarchy of checked chunks</b><span class="bs">Every chunk links up to the paper and down to the code · <a href="colour.html">← §3, the colour sector</a></span></div>
+<a href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129/01_code/sage"><span class="bl">Code ↓</span><b>github.com/dsteele3141/Dynamic-Theory-YM</b><span class="bs">Commit 1ec8129 · 01_code/sage (SageMath and Python scripts, each with assertions) · outputs in 02_results</span></a>
+</nav>
+<div class="sw" role="group" aria-label="Explanation level"><span>Explain it for:</span><button type="button" data-v="ev" aria-pressed="false">Everyday</button><button type="button" data-v="ph" aria-pressed="true">Physics</button><button type="button" data-v="ln" aria-pressed="false">Code</button></div>
+<div class="sw rsw ph" role="group" aria-label="Term reminders"><span>Reminders <a href="#" class="r" style="pointer-events:none" tabindex="-1" aria-hidden="true">r</a>:</span><button type="button" data-m="off" aria-pressed="false">Off</button><button type="button" data-m="key" aria-pressed="true">Key terms</button><button type="button" data-m="all" aria-pressed="false">All</button></div>
+
+<p class="lead ev">§3 showed that Dynamic Theory’s ingredients match a recipe for the strong force that has been proved to work. §4 asks the harder question: is Dynamic Theory’s strong force, taken as a whole, that recipe? It is not. Dynamic Theory’s quarks live in five dimensions, and the fifth direction gives each quark an endless family of heavier copies. Each copy weakens the strong force’s defining behaviour a little; together they destroy it. This page shows how, and why nothing already in Dynamic Theory stops it. §5 then removes the copies by an explicit assumption.</p>
+<p class="lead ph">The construction<a href="#" class="r" data-t="construction" aria-label="Reminder: the construction">r</a> is four-dimensional and contains only gluons; DT’s quarks are five-dimensional Dirac fields on the mass axis y ≥ 0. Along that axis each quark has one chiral zero mode<a href="#" class="r" data-t="zeromode" aria-label="Reminder: zero mode">r</a>, the four-dimensional quark, and above the native mass M a continuum of partners. Each partner is one more heavy colour-triplet flavour, and their number grows with the length of the axis. Summed at one loop, they destroy asymptotic freedom<a href="#" class="r" data-t="af" aria-label="Reminder: asymptotic freedom">r</a> above M and drive the low-energy coupling to zero. So DT’s colour sector, untruncated, is not the constructed theory. §4 identifies exactly what must be removed: the continuum above M.</p>
+<p class="lead ln">§4 has no Lean: its results are computed. Each is a SageMath or Python script in <code>01_code/sage</code> whose assertions must all pass, with its output saved in <code>02_results</code>. The anchor of each chunk is the script section and the property it asserts; the check is re-running it. Re-run with <code>sage &lt;script&gt;.sage</code> or <code>python3 &lt;script&gt;.py</code> and compare with the saved output.</p>
+</div></section>
+
+<section class="band pale" id="verdict"><div class="wrap">
+<h2 class="ev">The whole section in one sentence</h2><h2 class="ph ln">Level 0: the verdict</h2>
+<div class="steps one">
+<article class="step" id="not-constructed" data-tags="M4"><div class="sh"><span class="tag">0</span><span class="st c">Computed, one loop</span></div>
+<h3 class="ev">With its heavy copies, Dynamic Theory’s strong force is not the proven one</h3><h3 class="ph ln">Untruncated, DT’s colour sector loses asymptotic freedom above M</h3>
+<p class="ev">The strong force gets weaker at short distances; that is the behaviour the proved recipe has. Every extra heavy quark pulls the other way once there is enough energy to make it. Dynamic Theory supplies so many heavy copies that above a certain energy they win, and at low energies the force is driven towards zero. Nothing already in the theory removes them, so they must be removed by an explicit assumption, which the next section makes.</p>
+<p class="ph">Summing the one-loop vacuum polarisation of the partner tower, at density L/π per unit of fifth momentum, for the twelve colour-triplet fields of three generations, the coupling runs linearly in energy above M, so asymptotic freedom is lost; below M a dimension-six term grows with L. If the bare kinetic coefficient is positive and nothing is tuned to cancel the partner term, the low-energy coupling is bounded by a quantity that tends to zero as L → ∞, the one-loop triviality argument familiar from QED’s Landau pole. This is a severe problem for the untruncated theory, not a theorem about every ultraviolet completion of it.</p>
+<figure style="margin:1rem 0;max-width:860px"><img src="https://dsteele3141.github.io/Dynamic-Theory-YM/webpages/figures/mass_axis.png" alt="(a) The zero mode e^(−My) bound to the edge and three partner standing waves along y; (b) 1/g² against momentum, with and without the partner term" style="width:100%;height:auto;border:1px solid var(--rule)"><figcaption class="mute" style="font-size:.9em">Paper Fig. 1 (schematic). (a) The zero mode (blue) is bound to the edge y = 0; the partners (orange) are standing waves over the whole axis. (b) One-loop 1/g² against momentum: standard running (solid) and with the partner term (dashed). Above M the partner term grows linearly and asymptotic freedom is lost.</figcaption></figure>
+<pre class="ln">partner_5d_running.py                       # 37 checks, ALL PASSED
+  § 3  discrete Dirichlet tower = (L/π) S − Δ(M)/2     to 1e−6 (LM = 20, 80, 320)
+  § 4  M = 0:   S = 3Q/512        (linear running)
+       Q ≪ M:   S = Q²/(240 π M)  (each partner decouples; L-fold sum does not)
+  § 7  g²(M_Z) ≤ 4.2e−13 (Λ = 2 TeV, M = 1 TeV, water cut); bound ∝ 1/L</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:partners">↑ Paper §4</a><a class="lk" href="supplement.html#s4-five-dimensional-running">↑ Supplement S4 “Five-dimensional running”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_5d_running.py#L73">↓ partner_5d_running.py:73</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/partner_5d_running.out.txt">↓ output</a></div>
+<details class="ph ln"><summary>Level 2: why a contest, and why the partners win</summary><ul>
+<li><b>A contest.</b> At one loop β₀ = 11 − ⅔ n<sub>f</sub> for SU(3): gluons antiscreen colour charge, quarks screen it. With the Standard Model’s six flavours the gluons win; with more than sixteen they lose. One heavy flavour stops screening below its mass, so it is harmless at low energy. <code>D(Q², m²)</code>: slope 1/12π² in ln Q, Uehling limit Q²/120π²m² <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_5d_running.py#L58">↓ partner_5d_running.py:58</a></li>
+<li><b>But a continuum of them.</b> The axis supplies L/π partners per unit of fifth momentum k, with masses √(M² + k²). Above M ever more of them are active, and the vacuum polarisation grows linearly in Q, as for Kaluza–Klein towers<a href="#" class="r x" data-t="kk" aria-label="Reminder: Kaluza–Klein tower">r</a>. On DT’s half-line, L → ∞.</li>
+<li><b>Regulator.</b> A spectral cutoff on the tower (modes with m<sub>k</sub> &lt; Λ) changes S(Λ) by the factor 0.86 and the bound by 1.2: order one. It is not a local five-dimensional regulator, and a full matching to an effective theory is not attempted. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_5d_running.py#L155">↓ partner_5d_running.py:155</a></li>
+</ul></details>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="steps"><div class="wrap">
+<h2 class="ev">Four steps</h2><h2 class="ph ln">Level 1: four steps</h2>
+<p class="ev">The argument has four parts: what the heavy copies are, what they do to the force, why nothing in the theory removes them, and what measurements say.</p>
+<p class="ph ln">The partners (card 1), their effect on the running (card 2), why nothing in DT removes them (card 3), and the bound from the measured running (card 4).</p>
+<div class="steps four">
+
+<article class="step" id="partners" data-tags="M1 M2"><div class="sh"><span class="tag">1</span><span class="st c">Computed, exact</span></div>
+<h3 class="ev">One quark, and a continuum of heavier copies</h3><h3 class="ph ln">The spectrum: one zero mode, then a continuum of full flavours</h3>
+<p class="ev">Picture a string tied down at one end. Dynamic Theory’s quark is a wave stuck to the end of the fifth direction, fading quickly away from it. Above a certain mass M the same equation also allows waves that spread along the whole direction, a continuous range of them. Each one is a complete extra quark: the force carrier treats it exactly like a real quark, but can only make them in pairs.</p>
+<p class="ph">The profiles of a mode of four-dimensional mass m obey (∂<sub>y</sub> + M)f<sub>L</sub> = m f<sub>R</sub> and (−∂<sub>y</sub> + M)f<sub>R</sub> = m f<sub>L</sub>. With the chiral edge condition f<sub>R</sub>(0) = 0 there is one zero mode, f<sub>L</sub> = e<sup>−My</sup>, no other normalisable state below M, and a continuum f<sub>R</sub> = sin ky, f<sub>L</sub> = (M sin ky − k cos ky)/m, m² = M² + k². On an interval [0, L] (L → ∞ for DT’s half-line) the partners sit at k<sub>n</sub> = nπ/L and are exactly orthogonal to each other and to the zero mode. A gluon independent of y therefore couples to each partner with full strength, creates them only in pairs, and cannot turn a quark into one.</p>
+<pre class="ln">heavy_massaxis_partners.sage                 # [A] spectrum, [B] couplings
+  [PASS] m = 0: f_L = exp(−M y), normalisable; f_R = 0
+  [PASS] the only m &lt; M solution with f_R(0) = 0 is sinh: no bound state
+  [PASS] ∫ f_L⁰ f_Lᵏ dy = 0: no single partner from a zero mode
+partner_running.sage                         # [A] modes on [0, L]
+  partner modes orthonormal to 1e−8; zero mode ⟂ each partner</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:partners">↑ Paper §4</a><a class="lk" href="supplement.html#s4-spectrum">↑ Supplement S4 “Spectrum”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/heavy_massaxis_partners.sage#L51">↓ heavy_massaxis_partners.sage:51</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_running.sage#L63">↓ partner_running.sage:63</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>No bound state below M.</b> For m &lt; M the f<sub>R</sub> equation has solutions e<sup>±√(M²−m²) y</sup>; the only combination with f<sub>R</sub>(0) = 0 is sinh, which diverges. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/heavy_massaxis_partners.sage#L51">↓ heavy_massaxis_partners.sage:51</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/heavy_massaxis_partners.out.txt">↓ output</a></li>
+<li><b>Orthogonality, exactly.</b> The partners are Dirichlet eigenfunctions of −∂<sub>y</sub>² + M², so mutually orthogonal; the zero mode is orthogonal to each by one integration by parts, ∫<sub>0</sub><sup>L</sup> e<sup>−My</sup>(−∂<sub>y</sub> + M)f<sub>R</sub> dy = [−e<sup>−My</sup>f<sub>R</sub>]<sub>0</sub><sup>L</sup> = 0. Checked numerically to 10<sup>−8</sup>. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_running.sage#L63">↓ partner_running.sage:63</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/partner_running.out.txt">↓ output</a></li>
+<li><b>Only the density matters.</b> The condition at y = L is one self-adjoint choice among several; every result depends on L only through the density of levels, L/π, which is the same for each choice as L → ∞. A particle physicist may picture a Kaluza–Klein tower for each quark; a relativist, the spectrum of a wave equation on a half-line with one bound state.</li>
+</ul></details>
+</article>
+
+<article class="step" id="running" data-tags="M4"><div class="sh"><span class="tag">2</span><span class="st c">Computed, one loop</span></div>
+<h3 class="ev">Together, the copies win the tug of war</h3><h3 class="ph ln">The tower’s running: linear above M, and a triviality bound</h3>
+<p class="ev">Add up the effect of all the copies. Above the mass M the force strengthens steadily with energy instead of weakening. Below M each copy alone is negligible, but there are so many that the total is not. And if the force’s starting strength is positive, as it must be, the copies push its everyday strength towards zero.</p>
+<p class="ph">Between Euclidean momenta Q₀ &lt; Q, 1/g²(Q) − 1/g²(Q₀) = −(12L/π)[S(Q) − S(Q₀)], with S(Q) = (1/4π)∫₀¹dx x(1−x)[√(M² + x(1−x)Q²) − M]. Well above M, S ≈ 3Q/512 − M/24π (exactly 3Q/512 at M = 0): the coupling runs linearly in energy and asymptotic freedom is lost. Below M the sum is a dimension-six term −L(Q² − Q₀²)/20π²M. At one loop, 1/g²(Q₀) = T(Λ) + (12L/π)[S(Λ) − S(Q₀)]; if the bare coefficient T(Λ) is positive and no counterterm or ultraviolet matching term cancels the partner term, then g²(Q₀) ≤ π/{12L[S(Λ) − S(Q₀)]}, which tends to zero as L → ∞, for any M. Where the loop term dominates, fixed-order perturbation theory is least reliable: this is a bound, not a computed value of g.</p>
+<pre class="ln">partner_5d_running.py
+  § 2  ∫₀^∞ ln[(a²+k²)/(b²+k²)] dk = π(a − b);  S closed form = double integral
+  § 3  Dirichlet tower → continuum:  (L/π) S − Δ(M)/2   to 1e−6
+  § 4  S = 3Q/512 (M = 0);   S = Q²/(240 π M) (Q ≪ M)
+  § 7  g²(Q₀) ≤ 1 / {(12L/π)[S(Λ) − S(Q₀)]};  ∝ 1/L
+  § 9  same bound with the gluon term in the bulk, weighted bulk or edge</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:partners">↑ Paper §4, Fig. 1</a><a class="lk" href="supplement.html#s4-five-dimensional-running">↑ Supplement S4 “Five-dimensional running”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_5d_running.py#L89">↓ limits: partner_5d_running.py:89</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_5d_running.py#L145">↓ bound: :145</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>Reduced to one integral.</b> S is first a double integral over k and the Feynman parameter; the k integral is done in closed form by ∫₀^∞ ln[(a² + k²)/(b² + k²)] dk = π(a − b). The reduced S agrees with the double integral to 10<sup>−8</sup>. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_5d_running.py#L65">↓ partner_5d_running.py:65</a></li>
+<li><b>Tower and continuum agree.</b> The explicit Dirichlet tower equals (L/π)S − Δ(Q², M²)/2 to 10<sup>−6</sup> at LM = 20, 80, 320. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_5d_running.py#L73">↓ :73</a></li>
+<li><b>Local and non-local parts.</b> The dimension-six term below M is local, so a bulk counterterm could shift it. The linear running above M is not local, no counterterm can remove it, and it is the robust signature of the tower: the test of paper §9 and card 4.</li>
+<li><b>Where the gluon’s kinetic term sits does not help.</b> Gauge invariance puts the gluon in the quark’s covariant derivative at every y, so it couples to the bulk quark everywhere whether its own term ¼T F² is in DT’s weighted bulk or at the edge. An unweighted bulk term makes the constant gauge profile non-normalisable on the half-line, g = 0 already at tree level: a separate, classical problem. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_5d_running.py#L176">↓ :176</a></li>
+<li><b>An earlier, cruder count</b> (sharp thresholds, each partner a four-dimensional flavour) gave the same qualitative result: asymptotic freedom lost at μ*/M = 3.297, 1.048, 1.0005 for LM = 1, 10, 100. It misses the L-enhanced term below M. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_running.sage#L80">↓ partner_running.sage:80</a></li>
+</ul></details>
+</article>
+
+<article class="step" id="no-escape" data-tags="M3"><div class="sh"><span class="tag">3</span><span class="st c">Computed, exact</span></div>
+<h3 class="ev">Nothing already in the theory removes them</h3><h3 class="ph ln">No escape inside DT: the weight, the value of M, and u⁴ = 0</h3>
+<p class="ev">Three things in Dynamic Theory might have saved it. A built-in weighting along the fifth direction turns out to cancel out. The theory does not say how heavy the copies are, so their mass cannot be pushed out of reach. And the theory’s conservation of mass cannot simply forbid the copies, because the force carrier keeps making them in pairs.</p>
+<p class="ph">DT’s measure weight e<sup>−Ky</sup> is removed from the matter action by rescaling the field, χ = e<sup>−Ky/2</sup>ψ, which leaves the density of partners unchanged and shifts the chiral masses by K/2 ≈ 7 × 10<sup>−43</sup> GeV. DT does not fix M: its own candidate scales are excluded (M = m<sub>f</sub>, or ħH₀/c² ~ 10<sup>−33</sup> eV), and reading M from physical densities spans 10<sup>−96</sup> to 10<sup>27</sup> eV. Nor does u⁴ = 0 remove them: with one universal M no vertex turns zero modes into a single partner, but gauge bosons create partners in pairs, so only partner parity is conserved, and “no partners” cannot be a condition on states, which must commute with the Hamiltonian, as Gauss’s law does. It can only be a condition on the field: §5’s truncation.</p>
+<pre class="ln">u4_constraint_closure.sage                   # ALL ASSERTIONS PASSED
+  [A] single-partner vertices vanish for one universal M
+      (gauge, chiral weak, Yukawa);  zero-mode Yukawa 1/(M_A+M_B) survives
+  [B] diagonal pair vertex ⟨n|n⟩ &gt; 0: pair creation allowed
+partner_5d_running.py § 5   χ = w^½ ψ unitary L²(w dy) → L²(dy); shift K/2
+heavy_massaxis_partners.sage [C]  candidate scales for M</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:partners">↑ Paper §4 “Nothing else in DT removes the partners”</a><a class="lk" href="supplement.html#s4-closure-under-u-4-0">↑ Supplement S4 “Closure under u⁴ = 0”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/u4_constraint_closure.sage#L46">↓ u4_constraint_closure.sage:46</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/u4_constraint_closure.out.txt">↓ output</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>The weight cancels.</b> The gluon vertex carries the same weight as the quark kinetic term, so χ = w<sup>1/2</sup>ψ removes it from every term of the matter action: w ψ̄Aψ = χ̄Aχ and w ψ̄∂<sub>y</sub>ψ = χ̄(∂<sub>y</sub> + K/2)χ. The Jacobian is a constant. The weight enters only the gluon’s kinetic coefficient, through ∫w dy = 1/K. This assumes w enters DT’s action and measure only as written. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_5d_running.py#L101">↓ partner_5d_running.py:101</a></li>
+<li><b>M is not fixed.</b> Williams’ unit mass term read in Compton units gives M = m<sub>f</sub>, putting charged partners below M<sub>Z</sub>/2, excluded by the Z width and LEP if they carry the electroweak charges. DT’s own density scale gives M = ħH₀/c² ~ 10<sup>−33</sup> eV, also excluded. At the critical density M ~ 8 × 10<sup>17</sup> GeV, near the Planck scale, which the paper regards as a coincidence. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/heavy_massaxis_partners.sage#L88">↓ heavy_massaxis_partners.sage:88</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/heavy_massaxis_partners.out.txt">↓ output</a></li>
+<li><b>DT’s own scales make it worse.</b> Cutting the axis at a physical density, x⁴ = γ/a₀, gives L = 2.7 × 10<sup>−5</sup> m (water) or 6.3 × 10<sup>9</sup> m (nuclear); with α<sub>s</sub>(M<sub>Z</sub>) = 0.118 and M = 1 TeV the coupling then diverges within 10<sup>−8</sup> GeV of M<sub>Z</sub>. These use the counterterm-sensitive low-energy term: diagnostics, not exclusions. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/partner_5d_running.py#L112">↓ partner_5d_running.py:112</a></li>
+<li><b>Closure.</b> Single-partner vertices vanish for one universal M: gauge ∫f<sub>L</sub>⁰f<sub>L</sub>ᵏ = 0, chiral weak likewise, Yukawa ∫e<sup>−M<sub>A</sub>y</sup>f<sub>B</sub>ᵏ = 0 iff M<sub>A</sub> = M<sub>B</sub>; the zero-mode overlap ∫e<sup>−(M<sub>A</sub>+M<sub>B</sub>)y</sup>dy = 1/(M<sub>A</sub> + M<sub>B</sub>) (unnormalised profiles) survives, so fermion masses do. The diagonal gauge vertex ⟨n|n⟩ = 1 creates partner pairs. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/u4_constraint_closure.sage#L67">↓ u4_constraint_closure.sage:67</a></li>
+</ul></details>
+</article>
+
+<article class="step" id="data-bound" data-tags="M5"><div class="sh"><span class="tag">4</span><span class="st c">Computed from data</span></div>
+<h3 class="ev">Measurements push the copies far out of reach</h3><h3 class="ph ln">Bound from the measured running: M &gt; 0.89 TeV, rising with the axis length</h3>
+<p class="ev">The strength of the strong force has been measured at the Large Hadron Collider up to about 2 TeV, and it follows the standard prediction. If the copies existed at those energies, the measurements would show it. So the copies, if they exist, must be heavier, and the longer the fifth direction, the heavier they must be.</p>
+<p class="ph">Fitting the partner term to ATLAS measurements of α<sub>s</sub>(Q) at ten scales from 651 to 2094 GeV (13 TeV transverse energy–energy correlations), with two-loop Standard Model running and α<sub>s</sub>(M<sub>Z</sub>) profiled, gives 95% lower bounds M &gt; 0.89, 2.3, 4.8, 8.7 and 16 TeV at LM = 1, 3, 10, 30 and 100, growing as √(LM) for long axes. Only for LM ≲ 2.7 does the bound rest on the robust linear running; above, it rests on the dimension-six term and inherits its counterterm assumption. At DT’s physical lengths it is enormous: M &gt; 3.6 × 10<sup>17</sup> GeV with L set by the density of water.</p>
+<pre class="ln">alphas_running_bound.py                      # 37 checks, ALL PASSED
+  § 4  SM: chi2 = 10.76 (10 points + prior), alpha_s(M_Z) = 0.1182
+  § 5  injected M = 800 GeV, LM = 10: SM rejected (Δchi2 = 503); scan recovers 800 GeV
+  § 6  LM = 1: M &gt; 887 GeV [linear];  LM = 100: M &gt; 1.6e4 GeV [dimension-6]
+  § 7  water: M &gt; 3.6e17 GeV;  nuclear: M &gt; 8.3e31 GeV</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:tests">↑ Paper §9 “What can be tested?”</a><a class="lk" href="supplement.html#s4-bound-from-the-measured-running">↑ Supplement S4 “Bound from the measured running”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/alphas_running_bound.py#L182">↓ alphas_running_bound.py:182</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/alphas_running_bound.out.txt">↓ output</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>Data and errors.</b> ATLAS TEEC at 13 TeV (MMHT 2014 extraction); experimental errors uncorrelated, scale, PDF, non-perturbative and modelling errors each fully correlated across Q, asymmetric errors symmetrised to the larger side. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/alphas_running_bound.py#L66">↓ alphas_running_bound.py:66</a></li>
+<li><b>The Standard Model fits.</b> Two loops, n<sub>f</sub> = 5 below m<sub>t</sub> and 6 above, α<sub>s</sub>(M<sub>Z</sub>) under a Gaussian prior 0.1180 ± 0.0009: χ² = 10.8 at α<sub>s</sub>(M<sub>Z</sub>) = 0.1182. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/alphas_running_bound.py#L154">↓ :154</a></li>
+<li><b>The method can find a signal.</b> Pseudo-data with M = 800 GeV, LM = 10 reject the Standard Model (Δχ² = 503) and a scan recovers 800 GeV. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/alphas_running_bound.py#L170">↓ :170</a></li>
+<li><b>Caveats.</b> The ATLAS values assume Standard Model running, including parton evolution; a refit with the partners in the DGLAP evolution is not attempted. The asymmetric (ATEEC) extraction gives bounds 0.6 times as strong. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/alphas_running_bound.py#L210">↓ :210</a></li>
+</ul></details>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="scope"><div class="wrap">
+<h2 class="ev">What this section does not show</h2><h2 class="ph ln">What §4 shows, and what it does not</h2>
+<ul class="ev" style="max-width:72ch">
+<li>It is a calculation at the simplest level of approximation, not a proof covering every possible version of the theory.</li>
+<li>It does not say Dynamic Theory is wrong: it says exactly what must be removed for its strong force to be the proven one. §5 removes it by an explicit assumption.</li>
+</ul>
+<ul class="ph ln" style="max-width:72ch">
+<li><b>One loop.</b> The running and the bound are one-loop results with a spectral cutoff on the tower, not a local five-dimensional regulator; the bound applies where fixed-order perturbation theory is least reliable.</li>
+<li><b>Assumptions of the bound.</b> A positive bare kinetic coefficient, no counterterm tuned to cancel the partner term, no ultraviolet matching term reorganising the kinetic coefficient, and w entering DT’s action and measure only as written.</li>
+<li><b>What the checks test.</b> The scripts test the one-loop tower formula, its asymptotics and the algebra of the rescaling; they do not test the model’s physical assumptions.</li>
+<li><b>Not a no-go theorem.</b> A severe problem for the untruncated theory, not a theorem about every ultraviolet completion of it. Charged matter only at the edge, or a gauge field with a non-trivial profile in y, would not be the DT action analysed here.</li>
+<li><b>What follows.</b> §5 adopts the truncation ansatz (keep the zero mode, drop the continuum); only then do §3’s identifications describe all of DT’s colour sector.</li>
+</ul>
+</div></section>
+
+<section class="band pale" id="checked"><div class="wrap">
+<h2>How each sentence was checked</h2>
+<p class="ph ln" style="max-width:72ch"><b>The scripts.</b> All five pass on re-running (M1 11, M2 7, M3 6, M4 37, M5 37 assertions); outputs are in <code>02_results</code>.</p>
+<p class="ph ln" style="max-width:72ch"><b>Round trip.</b> An independent model (Codex) was given only the Physics sentences of cards 0–3, without the scripts, and wrote its own numerical checks of every quantitative claim; they were run on the author’s workstation. 40 of 41 passed. The failure was a real imprecision: the paper’s “above M, S = 3Q/512” holds exactly only at M = 0; for Q ≫ M, S = 3Q/512 − M/24π + …, and at Q = 2M it is less than half of 3Q/512. The sentence on this page is corrected; the paper’s will be at its next version. Card 4 (a fit to data) was not re-derived blind; its injection test checks the method.</p>
+<div id="rt-results" class="rtab ph ln"><table>
+<tr><th style="text-align:left">Card</th><th style="text-align:left">Result</th></tr>
+<tr><td>1 Spectrum, orthogonality, couplings</td><td>All checks pass (zero mode, partner profiles, no other state below M, orthonormality on [0, L], no single partner from a flat gluon)</td></tr>
+<tr><td>2 Running and bound</td><td>Pass, including the discrete tower = (L/π)S − half a flavour of mass M + an exponentially small remainder, the dimension-six term, and the bound ∝ 1/L. One failure: “S = 3Q/512 above M” taken literally (corrected above)</td></tr>
+<tr><td>3 No escape</td><td>All checks pass (the weight cancels in the matter bilinears with a mass shift K/2; single-partner vertices vanish for one universal M and not otherwise; the zero-mode Yukawa overlap)</td></tr>
+<tr><td>0 Verdict</td><td>Follows from cards 1–2</td></tr>
+</table></div>
+</div></section>
+<script>
+const RT={"construction": "<b>The construction</b>: a Lean 4 proof (Yang–Mills Group 2026) that four-dimensional lattice Yang–Mills theory (gluons only) has a continuum limit that reconstructs a non-free Wightman theory. §3 shows DT’s colour inputs match its hypotheses; <a href=\"https://dsteele3141.github.io/Dynamic-Theory-YM/webpages/construction.html\">what it proves</a>.", "zeromode": "<b>Zero mode</b>: a solution of the five-dimensional equation with four-dimensional mass m = 0. Here it is f<sub>L</sub> = e<sup>−My</sup>, bound to the edge y = 0 over a distance 1/M: the ordinary, chiral, four-dimensional quark.", "af": "<b>Asymptotic freedom</b>: the strong coupling falls, logarithmically, at short distances. At one loop g²(μ) ≈ 8π²/(β₀ ln(μ/Λ)), β₀ = 11 − ⅔ n<sub>f</sub> for SU(3): gluons antiscreen (the 11), each quark flavour screens (the −⅔). Lost if n<sub>f</sub> &gt; 16.", "kk": "<b>Kaluza–Klein tower</b>: in a compact extra dimension of size R, each field appears in four dimensions as a tower of copies with masses spaced by about 1/R. Above the first masses the number of active copies grows with energy, so couplings run as a power of the energy, not its logarithm (Dienes, Dudas and Gherghetta 1998)."};
+let rpop=null;
+function rClose(){if(rpop){rpop.remove();rpop=null;}}
+document.addEventListener('click',e=>{const a=e.target.closest('a.r');
+  if(!a){if(rpop&&!e.target.closest('.rpop'))rClose();return;}
+  e.preventDefault();const d=RT[a.dataset.t];if(!d)return;rClose();
+  rpop=document.createElement('div');rpop.className='rpop';rpop.setAttribute('role','note');rpop.innerHTML=d;
+  document.body.appendChild(rpop);const b=a.getBoundingClientRect(),w=Math.min(340,window.innerWidth-24);
+  rpop.style.left=Math.max(12,Math.min(b.left+window.scrollX-20,window.scrollX+window.innerWidth-w-12))+'px';rpop.style.top=(b.bottom+window.scrollY+8)+'px';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')rClose();});
+const mbtns=[...document.querySelectorAll('.rsw button')];
+function setRm(v){document.body.dataset.rm=v;mbtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v));try{localStorage.setItem('mg-rm',v)}catch(e){};rClose();}
+mbtns.forEach(b=>b.addEventListener('click',()=>setRm(b.dataset.m)));
+const btns=[...document.querySelectorAll('.sw:not(.rsw) button')];
+function setLv(v){document.body.dataset.lv=v;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('mg-lv',v)}catch(e){}}
+btns.forEach(b=>b.addEventListener('click',()=>setLv(b.dataset.v)));
+try{const v=localStorage.getItem('mg-rm');if(v&&['off','key','all'].includes(v))setRm(v);const l=localStorage.getItem('mg-lv');if(l&&['ev','ph','ln'].includes(l))setLv(l)}catch(e){}
+</script>
+</body>
+</html>
