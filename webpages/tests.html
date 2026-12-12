@@ -142,6 +142,8 @@ body[data-lv=ph] .ph.ln,body[data-lv=ln] .ph.ln{display:block}
 @media(max-width:600px){.fig{min-height:250px}body{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .ladders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:14px}.ladder h3{margin:0 0 8px;font-size:17px}.rung{border:1px solid var(--rule);border-radius:8px;padding:8px 10px}.rung p{margin:.3em 0}.rung.top{border-width:2px}.rung.here{border-color:var(--ink);border-width:2px}.rl{font:13px/1.35 system-ui,sans-serif;color:var(--mute);border-left:3px solid var(--ink);margin:4px 0 4px 18px;padding:4px 8px}.rl.dash{border-left-style:dashed}.rl .lean{color:var(--pru);font-weight:600}.rl .tb{font-style:italic}.ladders.two-l{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:900px){.ladders,.ladders.two-l{grid-template-columns:minmax(0,1fr)}}
+.srcfold>summary{cursor:pointer;color:var(--mute,#555);font-size:.95em;margin:.4em 0 .8em}
+body:not([data-lv=ev]) .srcfold>summary{display:none}
 .steps.one{grid-template-columns:minmax(0,1fr);max-width:980px}
 .steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:900px){.steps.four{grid-template-columns:minmax(0,1fr)}}
@@ -152,14 +154,17 @@ body[data-lv=ph] .ph.ln,body[data-lv=ln] .ph.ln{display:block}
 <body data-lv="ph" data-rm="key">
 <section class="band"><div class="wrap">
 <h1>Where do these results meet experiment?</h1>
+<div class="sw" role="group" aria-label="Explanation level"><span>Explain it for:</span><button type="button" data-v="ev" aria-pressed="false">Everyday</button><button type="button" data-v="ph" aria-pressed="true">Physics</button><button type="button" data-v="ln" aria-pressed="false">Lean</button></div>
+<details class="srcfold" open><summary>Check the sources: the paper, its supplement and the code</summary>
 <nav class="bridge" aria-label="Paper, this page and the code">
 <a href="manuscript.html#sec:tests"><span class="bl">Paper ↑</span><b>Steele (2026), The Standard Model sector of Dynamic Theory beyond tree level</b><span class="bs">§9 What can be tested? · Supplementary Materials S4 · Preprints.org v2, web version</span></a>
 <div class="bmid"><span class="bl">This page</span><b>§9, a map onto the cards that carry it</b><span class="bs">§9 collects results explained elsewhere · <a href="explainer.html">← §8, the mass gap</a> · <a href="colour.html">back to §3 →</a></span></div>
 <a href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/alphas_running_bound.py"><span class="bl">Code ↓</span><b>github.com/dsteele3141/Dynamic-Theory-YM</b><span class="bs">Commit 1ec8129 · alphas_running_bound.py and its output; the other results link to their own pages</span></a>
 </nav>
-<div class="sw" role="group" aria-label="Explanation level"><span>Explain it for:</span><button type="button" data-v="ev" aria-pressed="false">Everyday</button><button type="button" data-v="ph" aria-pressed="true">Physics</button><button type="button" data-v="ln" aria-pressed="false">Lean</button></div>
+</details>
 <div class="sw rsw ph" role="group" aria-label="Term reminders"><span>Reminders <a href="#" class="r" style="pointer-events:none" tabindex="-1" aria-hidden="true">r</a>:</span><button type="button" data-m="off" aria-pressed="false">Off</button><button type="button" data-m="key" aria-pressed="true">Key terms</button><button type="button" data-m="all" aria-pressed="false">All</button></div>
 
+<div class="ev" id="before-you-start" style="max-width:72ch;border-left:4px solid var(--rule);padding:.2em 0 .2em 1em;margin:0 0 1.2em"><p class="lead" style="margin-top:0"><b>Before you start.</b> <i>Dynamic Theory</i> is a proposed theory of physics, first set out by Pharis Williams, that this paper builds on. Besides the three directions of space and one of time, it has a fifth direction that measures mass; our everyday world sits at its edge. <i>Quarks</i> are the building blocks inside protons and neutrons, and the <i>strong force</i> holds them together; it has the unusual habit of getting weaker when quarks are probed at very short distances (very high energies). The <i>Standard Model</i> is physicists’ well-tested theory of all known particles and three of the four forces. A program called Lean checks that the proofs have no gaps. New to Yang–Mills theory and the mass gap? <a href="explainer.html#what-is-ym">Start with this short introduction</a>.</p></div>
 <p class="lead ev">A theory earns trust when it says something experiments can check. Here the check is how the strong force changes strength with energy, which the Large Hadron Collider has measured. The heavy copies of §4 would change that pattern; the measurements show no such change, so the copies, if they exist, must be very heavy. The rest of the section lists what Dynamic Theory shares with the standard theory and what could one day tell them apart.</p>
 <p class="lead ph">§9 adds one new computation, a fit of the partner running to ATLAS’s α<sub>s</sub>(Q), and otherwise gathers results proved or computed in §3–§8. This page maps each of its claims to the card that explains it, so nothing here is checked twice. Claims that rest on other papers are marked as such.</p>
 <p class="lead ln">No Lean of its own. One script, <code>01_code/sage/alphas_running_bound.py</code> (37 checks, output saved); every other claim links to the card, Lean file or script that carries it.</p>
@@ -168,9 +173,9 @@ body[data-lv=ph] .ph.ln,body[data-lv=ln] .ph.ln{display:block}
 <section class="band pale" id="tests-verdict-band"><div class="wrap">
 <h2 class="ev">The whole section in one sentence</h2><h2 class="ph ln">Level 0: the verdict</h2>
 <div class="steps one">
-<article class="step" id="tests-verdict"><div class="sh"><span class="tag">0</span><span class="st c">Computed</span></div>
+<article class="step" id="tests-verdict"><div class="sh"><span class="tag">0</span><span class="st c"><span class="ev">Calculated from measurements</span><span class="ph">Computed</span><span class="ln">Computed</span></span></div>
 <h3 class="ev">Measured running rules out light partners; everything else agrees with QCD</h3><h3 class="ph ln">The measured running of α<sub>s</sub> puts a lower bound on the partner mass and selects the truncated theory</h3>
-<p class="ev">The strong force’s measured weakening at high energy follows the standard theory up to the highest energies probed. Heavy copies lighter than about a trillion electronvolts would have shown up. With the copies removed, the theory predicts what QCD predicts, which shows it is consistent but cannot tell the two apart.</p>
+<p class="ev">The strong force’s measured weakening at high energy follows the standard theory up to the highest energies probed. Under the study’s assumptions, copies lighter than about a trillion electronvolts (roughly a thousand times a proton’s mass) would have shown up. With the copies removed, the theory predicts what QCD predicts, which shows it is consistent but cannot tell the two apart.</p>
 <p class="ph">If partners are present, 1/g² falls linearly above their mass M. Fitting that running to ATLAS’s α<sub>s</sub>(Q) gives M &gt; 0.89 TeV for an axis about one partner level long (LM = 1), growing as √(LM) for longer axes; the Standard Model alone fits well, so the data select the truncated theory, whose colour predictions are QCD’s.</p>
 <div class="lks"><a class="lk" href="manuscript.html#sec:tests">↑ Paper §9</a><a class="lk" href="supplement.html#sec:partners">↑ Supplement S4</a><a class="lk" href="mass-axis.html#data-bound">→ the data-bound card (§4 page)</a></div>
 </article>
@@ -180,9 +185,9 @@ body[data-lv=ph] .ph.ln,body[data-lv=ln] .ph.ln{display:block}
 <h2 class="ev">The pieces</h2><h2 class="ph ln">Level 1: the three claims of §9</h2>
 <div class="steps">
 
-<article class="step" id="alphas-bound" data-tags="M5"><div class="sh"><span class="tag">1</span><span class="st c">Computed</span></div>
+<article class="step" id="alphas-bound" data-tags="M5"><div class="sh"><span class="tag">1</span><span class="st c"><span class="ev">Calculated from measurements</span><span class="ph">Computed</span><span class="ln">Computed</span></span></div>
 <h3 class="ev">How heavy the copies must be</h3><h3 class="ph ln">The partner mass bound from ATLAS α<sub>s</sub>(Q)</h3>
-<p class="ev">The collider measured the strong force’s strength at ten energies. The copies would make it weaken more slowly than standard; it doesn’t, so the copies must be heavier than the energies probed.</p>
+<p class="ev">The collider measured the strong force’s strength at ten energies. The copies would make it weaken more slowly than standard; it doesn’t, so the copies must be heavier than the energies probed. A lower limit is like knowing someone is taller than a doorway: you still don’t know their height, and here not even whether the copies exist.</p>
 <p class="ph">The partner running, summed level by level, is fitted to ATLAS’s α<sub>s</sub>(Q) at ten scales from 0.65 to 2.1 TeV, with α<sub>s</sub>(M<sub>Z</sub>) held to the world average (95% lower bounds). The ATLAS values assume Standard Model running, so this is a reinterpretation, not a refit of the jet data. A partner signal injected into pseudo-data is recovered, so the test has power.</p>
 <table class="rtab ph ln"><tr><th>LM</th><th>M &gt;</th><th>set by</th></tr>
 <tr><td>1</td><td>0.89 TeV</td><td>linear running (robust)</td></tr>
@@ -191,9 +196,9 @@ body[data-lv=ph] .ph.ln,body[data-lv=ln] .ph.ln{display:block}
 <div class="lks"><a class="lk" href="mass-axis.html#data-bound">→ full card, §4 page</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/sage/alphas_running_bound.py#L160">↓ alphas_running_bound.py:160</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/alphas_running_bound.out.txt">↓ output</a></div>
 </article>
 
-<article class="step" id="shared-with-qcd"><div class="sh"><span class="tag">2</span><span class="st p">Proved and computed elsewhere</span></div>
+<article class="step" id="shared-with-qcd"><div class="sh"><span class="tag">2</span><span class="st p"><span class="ev">Shown on other pages</span><span class="ph">Proved and computed elsewhere</span><span class="ln">Proved and computed elsewhere</span></span></div>
 <h3 class="ev">What it shares with the standard theory</h3><h3 class="ph ln">With the ansatz, DT’s colour predictions are QCD’s</h3>
-<p class="ev">With the copies removed, the theory gives the standard numbers: the same rate at which the strong force weakens, the same mass of the lightest glueball relative to the force between quarks, and no extra heavy quarks. These show it is consistent; they cannot show it is better.</p>
+<p class="ev">With the copies removed, the theory gives the standard numbers: the same rate at which the strong force weakens, the same mass of the lightest glueball relative to the force between quarks, and no extra heavy quarks. When two theories give the same answer, checking that answer cannot tell you which is right.</p>
 <p class="ph">Three predictions, each explained on its own page: β₀ = 7 for six flavours; the glueball scale m<sub>G</sub>/√σ ≈ 3.4 (lattice, continuum value 3.405(21)); no heavy colour-triplet partners. They test DT’s consistency rather than distinguish it from QCD.</p>
 <ul class="ph ln">
 <li><b>β₀ = 7.</b> Twelve colour-triplet fields, one chiral zero mode each, pair into six Dirac flavours. <a class="lk" href="quarks.html#running">→ §6 page, running</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Quarks.lean#L84">↓ Quarks.lean:84</a></li>
@@ -234,7 +239,7 @@ const mbtns=[...document.querySelectorAll('.rsw button')];
 function setRm(v){document.body.dataset.rm=v;mbtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v));try{localStorage.setItem('mg-rm',v)}catch(e){};rClose();}
 mbtns.forEach(b=>b.addEventListener('click',()=>setRm(b.dataset.m)));
 const btns=[...document.querySelectorAll('.sw:not(.rsw) button')];
-function setLv(v){document.body.dataset.lv=v;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('mg-lv',v)}catch(e){}}
+function setLv(v){document.body.dataset.lv=v;document.querySelectorAll('.srcfold').forEach(d=>d.open=v!=='ev');btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('mg-lv',v)}catch(e){}}
 btns.forEach(b=>b.addEventListener('click',()=>setLv(b.dataset.v)));
 try{const v=localStorage.getItem('mg-rm');if(v&&['off','key','all'].includes(v))setRm(v);const l=localStorage.getItem('mg-lv');if(l&&['ev','ph','ln'].includes(l))setLv(l)}catch(e){}
 </script>
