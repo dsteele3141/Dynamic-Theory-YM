@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour sector explainer</title>
+<meta name="claude:search" content="A three-level explainer (everyday, physics, Lean) of section 3 of a physics preprint: four machine-checked identifications showing that Dynamic Theory's colour sector meets the hypotheses of a Lean construction of Yang–Mills theory, and the consequences (asymptotic freedom, trace anomaly, free photon).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference explainer for physicists, calm and exact
+   IDEA a scientific plate: one large figure of the lattice with callouts, numbered ideas beneath
+   PICTURE the lattice itself, links shaded by how much a change at plaquette p can reach them
+   COLOUR white ground, ink #10131a, carmine for p and influence, prussian for q and anchors
+   TYPE Literata display + Literata text, monospace only for Lean
+   LAYOUT title and statement across the top, figure full width with live readout at right; three ideas as columns, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--mute:light-dark(#4a5160,#a3aab8);--car:light-dark(#c1121f,#ff5a66);--pru:light-dark(#0b4f8a,#6fb3f2);--pale:light-dark(#f3f5f9,#171b23);--rule:light-dark(#d9dde5,#2a303c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0 0 8px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18.5px;color:var(--ink);max-width:72ch}
+.mute{color:var(--mute);font-size:14.5px}
+code,pre{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--pale);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin:8px 0 12px;overflow-x:auto;white-space:pre}
+.plate{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:stretch;margin-top:22px}
+.fig{position:relative;min-height:360px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Literata,Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.side{border-top:2px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:14px}
+.big{font-size:clamp(34px,4vw,46px);line-height:1;font-weight:600;color:var(--car);white-space:nowrap}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:4px 0;font-variant-numeric:tabular-nums}
+.row b{font-weight:600;white-space:nowrap}
+label{display:block;font-size:14.5px;color:var(--mute);margin-bottom:4px}
+select,input[type=range]{width:100%;font:16px Literata,Georgia,serif;min-height:44px}
+select{padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=range]{accent-color:var(--car)}
+select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.idea{border-top:2px solid var(--ink);padding-top:12px}
+body[data-lv=ev] .ideas{grid-template-columns:minmax(0,1fr)}
+.nb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin:10px 0}
+.nb svg{width:100%;height:auto}
+.nb .cap{font-size:14.5px;color:var(--mute);text-align:center;margin-top:2px}
+.nbctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:6px 0 4px}
+.nbctl input[type=range]{width:min(320px,100%);accent-color:var(--car)}
+.nbread{font-size:clamp(18px,2vw,22px);font-weight:600;margin:6px 0}
+@media(max-width:700px){.nb{grid-template-columns:1fr}}
+.num{font-size:40px;line-height:1;font-weight:600;color:var(--pru);display:block;margin-bottom:6px}
+.rm{font-size:13px;color:var(--pru);border:1px solid var(--pru);border-radius:99px;padding:0 7px;text-decoration:none;white-space:nowrap}
+.refr{border:1px solid var(--rule);border-radius:8px;padding:10px 16px;margin:14px 0;max-width:80ch}
+.refr summary{font-size:17px}
+.refr h3{font-size:17px;margin:18px 0 4px}
+.rtab table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin:6px 0}
+.rtab td,.rtab th{padding:3px 10px;border-bottom:1px solid var(--rule);text-align:right}
+.rtab th{color:var(--mute);font-weight:600}
+.r{font-size:11px;font-weight:700;vertical-align:super;line-height:0;color:var(--pru);text-decoration:none;border:1px solid var(--pru);border-radius:99px;padding:0 4px;margin-left:2px}
+.r:focus-visible{outline:2px solid var(--pru);outline-offset:1px}
+.rpop{position:absolute;z-index:20;max-width:340px;background:var(--bg);color:var(--ink);border:1.5px solid var(--pru);border-radius:8px;padding:10px 12px 8px;font-size:15px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.rpop a{font-size:14px}
+body[data-rm=off] a.r,body[data-rm=key] a.r.x{display:none}
+.rsw{margin-top:-8px}
+.rsw button{min-height:36px;padding:3px 13px;font-size:14px}
+.lmap{margin:18px 0 8px}
+.lmap svg{width:100%;height:auto}
+.lbox{cursor:pointer}
+.lbox:focus{outline:none}
+.lbox:focus-visible rect{stroke-width:3.5}
+.lpanel{border:1.5px solid var(--ink);border-radius:8px;padding:12px 16px;margin:10px 0;min-height:120px}
+.lpanel h3{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;margin:0 0 4px;word-break:break-all}
+.lpanel .loc{font-size:13.5px;color:var(--mute);margin-bottom:6px;word-break:break-all}
+.orient{border-left:3px solid var(--pru);padding:2px 0 2px 16px;margin:18px 0 8px;max-width:72ch}
+.orient h2{margin-top:0}
+.ok{text-decoration:none;display:inline-block;font-size:13.5px;color:var(--pru);border:1px solid var(--pru);border-radius:99px;padding:1px 10px;margin:0 0 10px}
+details{border-top:1px solid var(--rule);padding:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px;padding:4px 0}
+details li{margin:0 0 10px}
+ul{padding-left:20px;margin:8px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.pale{background:var(--pale)}
+a{color:var(--pru)}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px}
+.sw span{color:var(--mute);font-size:15px;margin-right:4px}
+.sw button{font:600 15.5px Literata,Georgia,serif;min-height:44px;padding:6px 16px;border-radius:99px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sw button:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.brk{border-left:3px solid var(--car);padding:4px 0 4px 12px;margin:10px 0 12px;font-size:15.5px}
+.brk b{color:var(--car)}
+body[data-lv=ev] .ph,body[data-lv=ev] .ln,body[data-lv=ph] .ev,body[data-lv=ph] .ln,body[data-lv=ln] .ev,body[data-lv=ln] .ph{display:none}
+body[data-lv=ph] .ph.ln,body[data-lv=ln] .ph.ln{display:block}
+.walk{margin-top:26px;border-top:2px solid var(--ink);padding-top:12px}
+.strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.frame{flex:1 0 140px;scroll-snap-align:start;border:1px solid var(--rule);border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.frame svg{width:100px;height:100px}
+.frame .lab{font-size:14px;color:var(--mute);min-height:2.6em}
+.frame .t{font-weight:600;font-size:15px;min-height:2.6em}
+.frame svg.mini{width:46px;height:46px}
+.frame .bt{display:flex;gap:8px}
+.frame .bt button,.presets button{font:600 15px Literata,Georgia,serif;min-width:44px;min-height:44px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.presets button{padding:4px 14px}
+.frame.end{background:var(--pale)}
+.psq{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:24px;align-items:center;margin:8px 0 18px}
+.psq svg{width:100%;height:auto}
+.psq .sum{font-size:clamp(18px,2vw,22px);line-height:1.7}
+.psq .sum .tot{font-weight:600;color:var(--car)}
+@media(max-width:700px){.psq{grid-template-columns:1fr}}
+.verdict{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin:12px 0 4px}
+.arrow{color:var(--pru)}
+.bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.bridge>*{padding:10px 14px;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink)}
+.bridge>*+*{border-left:1px solid var(--rule)}
+.bridge .bl{font-size:13.5px;color:var(--pru);font-weight:600}
+.bridge b{font-weight:600;font-size:15.5px;line-height:1.3}
+.bridge .bs{font-size:14px;color:var(--mute)}
+.bridge a:hover b,.bridge a:focus-visible b{text-decoration:underline}
+.bridge a:focus-visible{outline:2px solid var(--pru);outline-offset:-2px}
+.bmid{background:var(--pale)}
+.lks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.lk{font-size:13.5px;text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:2px 10px;color:var(--pru);line-height:1.5}
+.lk:hover{border-color:var(--pru)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:16px}
+.step{border-top:2px solid var(--ink);padding-top:10px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.tag{font-size:40px;line-height:1;font-weight:600;color:var(--pru)}
+.st{font-size:13.5px;font-weight:600;border-radius:99px;padding:1px 10px;border:1.5px solid currentColor}
+.st.p{color:light-dark(#2f7d32,#7cc47f)}.st.h{color:var(--pru)}.st.x{color:var(--car)}
+.lad{margin:22px 0 6px;max-width:980px}
+.lr{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 13em;gap:12px;align-items:center;padding:4px 0;font-size:14.5px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.lbar{height:16px;background:var(--car);opacity:.3;border-radius:2px}
+.lr.me{font-weight:600}.lr>span:last-child{white-space:nowrap}.lr.me .lbar{opacity:1}
+.okm{font-size:12.5px;color:light-dark(#2f7d32,#7cc47f);font-weight:600;white-space:nowrap}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bridge{grid-template-columns:minmax(0,1fr)}.bridge>*+*{border-left:0;border-top:1px solid var(--rule)}.lr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lr>span:last-child{white-space:normal}.lr .lbar{grid-column:1/-1;grid-row:2}}
+@media(max-width:900px){.plate{grid-template-columns:minmax(0,1fr)}.ideas{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:250px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.steps.one{grid-template-columns:minmax(0,1fr);max-width:980px}
+.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.steps.four{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-lv="ph" data-rm="key">
+<section class="band"><div class="wrap">
+<h1>Does Dynamic Theory’s strong force fit a constructed Yang–Mills theory? Four checks, from the paper to its code</h1>
+<nav class="bridge" aria-label="Paper, this page and the code">
+<a href="manuscript.html#sec:bridge"><span class="bl">Paper ↑</span><b>Steele (2026), The Standard Model sector of Dynamic Theory beyond tree level</b><span class="bs">§3 A constructed colour sector · Supplementary Materials S3 · Preprints.org v2, web version</span></a>
+<div class="bmid"><span class="bl">This page</span><b>§3 as a hierarchy of checked chunks</b><span class="bs">Every chunk links up to the paper and down to the code · <a href="explainer.html">§8, the mass gap →</a></span></div>
+<a href="https://github.com/dsteele3141/Dynamic-Theory-YM/tree/1ec8129/01_code/lean/bridge"><span class="bl">Code ↓</span><b>github.com/dsteele3141/Dynamic-Theory-YM</b><span class="bs">Commit 1ec8129 · 01_code/lean/bridge (Lean), its scripts/ (SageMath, Python)</span></a>
+</nav>
+<div class="sw" role="group" aria-label="Explanation level"><span>Explain it for:</span><button type="button" data-v="ev" aria-pressed="false">Everyday</button><button type="button" data-v="ph" aria-pressed="true">Physics</button><button type="button" data-v="ln" aria-pressed="false">Lean</button></div>
+<div class="sw rsw ph" role="group" aria-label="Term reminders"><span>Reminders <a href="#" class="r" style="pointer-events:none" tabindex="-1" aria-hidden="true">r</a>:</span><button type="button" data-m="off" aria-pressed="false">Off</button><button type="button" data-m="key" aria-pressed="true">Key terms</button><button type="button" data-m="all" aria-pressed="false">All</button></div>
+
+<p class="lead ev">A team of mathematicians has proved, with a computer checking every step, that one particular recipe for the strong force (the force that holds atomic nuclei together) gives a working quantum theory. The recipe needs four ingredients: a symmetry, a stage of space and time, a force-carrying field, and a strength setting. This part of the paper checks that Dynamic Theory’s four ingredients are exactly the recipe’s. If they are, everything proved about the recipe is proved about Dynamic Theory’s strong force too, without proving it again.</p>
+<p class="lead ph">Dynamic Theory (DT)<a href="#" class="r" data-t="dt" aria-label="Reminder: Dynamic Theory">r</a> supplies a colour symmetry and adopts the Yang–Mills action. Separately, a Lean construction<a href="#" class="r" data-t="construction" aria-label="Reminder: the construction">r</a> proves that lattice Yang–Mills theory with the Wilson action<a href="#" class="r" data-t="wilson" aria-label="Reminder: Wilson action">r</a> has a continuum limit that reconstructs a Wightman theory<a href="#" class="r" data-t="wightman" aria-label="Reminder: Wightman theory">r</a>. §3 of the paper connects the two: four identifications, each a Lean theorem, show that DT’s inputs match the construction’s hypotheses, given the adopted ones. Theorems about the construction then become theorems about DT’s colour sector. They show that the inputs match, not that DT derives them.</p>
+<p class="lead ln">§3 rests on the Lean bridge in <code>01_code/lean/bridge</code>, which imports DT’s own Lean files and the construction’s public interface. Its endpoint is <code>DTYM.Existence.dt_pure_colour_sector</code>, built from four identification theorems: <code>dt_colour_symmetry_eq_SUthree</code>, <code>lorentz_transport</code>, <code>edge_curvature_ND</code> and <code>beta_unique</code>. Below each card is the abridged statement; follow the link for the full one. New to Lean? The <a href="explainer.html">§8 page</a> has a short introduction for mathematicians.</p>
+</div></section>
+
+<section class="band pale" id="top-statement"><div class="wrap">
+<h2 class="ev">The whole section in one sentence</h2><h2 class="ph ln">Level 0: the whole section in one statement</h2>
+<div class="steps one">
+<article class="step" id="endpoint" data-tags="L7 L1 L10"><div class="sh"><span class="tag">0</span><span class="st p">Proved</span></div>
+<h3 class="ev">Dynamic Theory’s strong force fits a recipe already proved to work</h3><h3 class="ph ln">One statement: DT’s colour sector meets the construction</h3>
+<p class="ev">Put together, the four checks give one result. Dynamic Theory’s symmetry is the recipe’s, its stage is the recipe’s, and the recipe’s proofs then give a quantum theory of the strong force that obeys the standard rules for such theories and is not trivial: at short distances it behaves as the strong force should, getting weaker the closer you look.</p>
+<p class="ph">From one witness of the construction, a single statement: DT’s colour symmetry is exactly the gauge group the construction uses, SU(3)<a href="#" class="r" data-t="su3" aria-label="Reminder: SU(3)">r</a>; DT’s metric at the edge is the construction’s Minkowski square; the construction’s lattice family runs with g² = 6/β → 0 as the spacing a → 0, with g² ln(1/a) converging; and for every sequence of volumes, a further subsequence gives one reconstructed Wightman theory with the construction’s properties (an operator product expansion, contact terms, and a short-distance limit of the stress-tensor trace, 24/π⁴, which shows the theory is not free).</p>
+<pre class="ln">theorem dt_pure_colour_sector :
+  -- colour symmetry = the construction's SU(3)
+  (∀ U, (U ∈ unitary B ∧ (∀ j, Commute (Γ j) U) ∧ (U 0 0).det = 1)
+          ↔ ∃ g ∈ SUthree.imageGroup, U = scalar (Fin 4) g) ∧
+  -- metric at the edge y = 0 = Minkowski square
+  (∀ x, minkowskiSquare (toYM x) = Q5 (x 0) (x 1) (x 2) (x 3) 0) ∧
+  ∃ C : YM.Family su3.core, C.Makes ∧ WilsonRegularity (wilsonFamily C) ∧
+    (∃ slope &gt; 0, ∀ p, (6/β)·log(1/a) → 6/slope ∧ 6/β → 0) ∧
+    ∀ p, StrictMono p → ∃ q, StrictMono q ∧ ∃ T : Hierarchy …,
+      T.Properties (p ∘ q) ∧ T.Contacts ∧ T.theory.Axioms ∧
+      r⁸ (log 1/r)² · traceTwo r → 24/π⁴   (r → 0⁺)</pre>
+<a class="ok ph" href="#checked">Built from cards 1–2 ↓</a>
+<div class="lks"><a class="lk" href="manuscript.html#sec:bridge:cons">↑ Paper §3.3 “Consequences”</a><a class="lk" href="supplement.html#s3-endpoint">↑ Supplement S3 “Endpoint”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Existence.lean#L135">↓ the statement in full: Existence.lean:135</a></div>
+<p class="ph mute"><b>What the construction is.</b> The construction (Yang–Mills Group 2026, a Lean 4 project) takes a compact simple gauge group G and the Wilson action S<sub>W</sub> = Σ (1 − Re tr U<sub>p</sub>/N) with weight e<sup>−βS<sub>W</sub></sup> on a lattice of spacing a. It proves that a family of such theories, with β running as a → 0, has a continuum limit along subsequences, and that the limit reconstructs a Wightman theory on four-dimensional Minkowski space. The paper uses it only through its public interface, at a pinned version (Supplement S1). Its Wightman axioms are the standard ones; on the Euclidean<a href="#" class="r x" data-t="euclid" aria-label="Reminder: Euclidean">r</a> side it exports the outcome of Osterwalder–Schrader reconstruction<a href="#" class="r x" data-t="os" aria-label="Reminder: Osterwalder–Schrader reconstruction">r</a> rather than the axioms themselves.</p>
+<details class="ph ln"><summary>Level 2: what the statement rests on</summary><ul>
+<li><b>SU(3) is a gauge group the construction accepts.</b> The construction’s theorems need a compact <i>simple</i> group; Lean checks that SU(3) is one in its interface, so the theorems apply. Its Lie algebra has dimension 8, which turns the construction’s trace coefficient 3·dim/π⁴ into 24/π⁴. <code>simple</code>, <code>su3Theory</code>, <code>su3Constructed</code>, <code>su3_finrank</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/SU3.lean#L278">↓ SU3.lean:278</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/ConcreteSU3.lean#L25">↓ ConcreteSU3.lean:25</a></li>
+<li><b>The four identifications</b> below supply the first two parts (symmetry and metric) and the normalisation g² = 6/β that turns the construction’s running into DT’s.</li>
+<li><b>No hidden assumptions.</b> An audit scans every declaration of the bridge and of DT’s shared files (397 in all), collects the axioms each one depends on, through the construction, Mathlib and Lean’s core, and makes the build fail if any uses <code>sorry</code> or an axiom other than Lean’s three standard ones. The construction’s own reference statement with <code>sorry</code> is not imported. <code>AxiomAudit</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/AxiomAudit.lean">↓ AxiomAudit.lean</a></li>
+<li><b>The construction’s stronger result is kept.</b> The statement builds on the construction’s <code>constructed</code> theorem, which retains its certificate, rather than its weaker public existence statement.</li>
+</ul></details>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="ingredients"><div class="wrap">
+<h2 class="ev">Four ingredients, four checks</h2><h2 class="ph ln">Level 1: the four identifications</h2>
+<p class="ev">Each card checks one ingredient. Each check is a theorem the computer has verified.</p>
+<p class="ph ln">The paper puts it plainly: the construction is a recipe with four ingredients, a gauge group, a spacetime with its symmetry, a gauge field and a normalisation of the coupling. Each identification checks that DT’s ingredient is the recipe’s. Each is a Lean theorem, with standard axioms only, about the formal objects of DT and of the construction.</p>
+<div class="steps four">
+
+<article class="step" id="colour-group" data-tags="L2"><div class="sh"><span class="tag">1</span><span class="st p">Proved</span></div>
+<h3 class="ev">The same symmetry</h3><h3 class="ph ln">Colour group: DT’s symmetry is SU(3)</h3>
+<p class="ev">Dynamic Theory’s matter is built from three copies of one basic four-part object. The changes that leave its rules untouched turn out to be exactly “mix the three copies with a rotation”. Add one choice (no overall twist shared by all three), and that is precisely the strong force’s symmetry.</p>
+<p class="ph">The unitary maps that commute with DT’s Clifford algebra<a href="#" class="r" data-t="clifford" aria-label="Reminder: Clifford algebra">r</a> on a three-block field are exactly 𝟙<sub>4</sub> ⊗ U(3), and with unit colour determinant they are exactly SU(3). Unit determinant is imposed, not derived: it excludes the central U(1)<a href="#" class="r x" data-t="centralu1" aria-label="Reminder: central U(1)">r</a>, as in the Standard Model, where the common phase of the colour triplet acts as baryon number and is not gauged. That the symmetry is gauged, and that N = 3, are adopted. The theorem holds for N blocks, for every N.</p>
+<pre class="ln">theorem dt_colour_symmetry_eq_SUthree (U : B) :
+  (U ∈ unitary B ∧ (∀ j, Commute (Γ j) U)
+     ∧ (U 0 0).det = 1) ↔
+  ∃ g ∈ SUthree.imageGroup,
+     U = Matrix.scalar (Fin 4) g
+-- B: 12×12 = 4×4 blocks of 3×3 matrices
+-- Γ j: DT's five Clifford generators, γ_j ⊗ 𝟙₃</pre>
+<a class="ok ph" href="#checked">Round trip passed ↓</a>
+<div class="lks"><a class="lk" href="manuscript.html#sec:bridge:ids">↑ Paper §3.2 “Colour group”</a><a class="lk" href="supplement.html#s3-colour-group">↑ Supplement S3 “Colour group”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/ColourLink.lean#L18">↓ the theorem: ColourLink.lean:18</a></div>
+<details class="ph ln"><summary>Level 2: four facts behind it</summary><ul>
+<li><b>Every N.</b> For a field of n copies, the unitary maps commuting with every Γ<sub>j</sub> are exactly 𝟙<sub>4</sub> ⊗ V with V ∈ U(n): the commutant<a href="#" class="r x" data-t="commutant" aria-label="Reminder: commutant">r</a> of the Clifford algebra is the colour matrices. <code>symmetry_group_N</code>, <code>commutant</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q14_ColourCommutant.lean#L169">↓ T_Q14_ColourCommutant.lean:169</a></li>
+<li><b>The overall phase is excluded by choice, and the choice matters.</b> U = 𝟙<sub>4</sub> ⊗ (i·𝟙<sub>3</sub>) is unitary and commutes with every Γ<sub>j</sub>, but its colour determinant is i³ = −i, so it is not in SU(3). <code>centralU1_excluded</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Existence.lean#L105">↓ Existence.lean:105</a></li>
+<li><b>Complex-linear, not only real-linear.</b> A real-linear map that commutes with the five iγ<sub>j</sub> is automatically complex-linear, so the result covers real-linear symmetries too. <code>real_commutant_complex_linear</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q14_ColourCommutant.lean#L230">↓ :230</a></li>
+<li><b>Why iγ<sub>j</sub> and not γ<sub>j</sub>.</b> Commuting with the γ<sub>j</sub> alone is not enough: the antilinear map ψ ↦ γ<sup>0</sup>γ<sup>1</sup>γ<sup>3</sup>ψ̄ commutes with them and is not a colour rotation. <code>gamma_only_insufficient</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q14_ColourCommutant.lean#L268">↓ :268</a></li>
+</ul></details>
+</article>
+
+<article class="step" id="spacetime" data-tags="L5"><div class="sh"><span class="tag">2</span><span class="st p">Proved</span></div>
+<h3 class="ev">The same stage</h3><h3 class="ph ln">Metric and Lorentz group: DT’s edge is the construction’s Minkowski space</h3>
+<p class="ev">Dynamic Theory has five directions; the fifth measures mass, and our world is its edge. At the edge, its way of measuring distance in space and time is exactly the recipe’s, once time is listed last, as the recipe lists it, instead of first. The same moves (turning, and moving at constant speed) leave both unchanged. List the directions in the wrong order and the check fails; the computer confirms that too.</p>
+<p class="ph">DT’s five-dimensional quadratic form at the edge y = 0, with coordinates reordered from time-first to time-last, is the construction’s Minkowski square, and the forward light cones agree. A linear map of DT’s coordinates preserves its form and forward cone, with unit determinant, if and only if it is a proper orthochronous Lorentz transformation<a href="#" class="r" data-t="lorentz" aria-label="Reminder: proper orthochronous Lorentz group">r</a> of the construction. The naive identification without reordering fails.</p>
+<pre class="ln">theorem minkowskiSquare_toYM (x : DTCoord) :
+  minkowskiSquare (toYM x) =
+    Q5 (x 0) (x 1) (x 2) (x 3) 0
+
+theorem lorentz_transport (L : DTCoord →ₗ[ℝ] DTCoord) :
+  (det L = 1 ∧ (∀ x, dtForm (L x) = dtForm x)
+     ∧ (∀ x, L x ∈ dtCone ↔ x ∈ dtCone)) ↔
+  (det (conjYM L) = 1
+     ∧ (∀ y, minkowskiSquare (conjYM L y) = minkowskiSquare y)
+     ∧ (∀ y, conjYM L y ∈ forwardCone ↔ y ∈ forwardCone))
+-- toYM: reorder (t,x,y,z) → (x,y,z,t)</pre>
+<a class="ok ph" href="#checked">Round trip passed ↓</a>
+<div class="lks"><a class="lk" href="manuscript.html#sec:bridge:ids">↑ Paper §3.2 “Metric and Lorentz group”</a><a class="lk" href="supplement.html#s3-metric-and-lorentz-group">↑ Supplement S3 “Metric and Lorentz group”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Lorentz.lean#L71">↓ Lorentz group: Lorentz.lean:71</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Spacetime.lean#L70">↓ metric: Spacetime.lean:70</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>Form and cone.</b> DT’s form at y = 0 equals the construction’s Minkowski square of the reordered point, and a point is in the construction’s forward cone exactly when √(x₁² + x₂² + x₃²) ≤ x₀ in DT’s coordinates. <code>minkowskiSquare_toYM</code>, <code>forwardCone_toYM</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Spacetime.lean#L70">↓ Spacetime.lean:70</a></li>
+<li><b>The lattice metric too.</b> The same reordering preserves the Euclidean length, which the lattice uses. <code>euclidean_toYM</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Spacetime.lean#L88">↓ :88</a></li>
+<li><b>A check that the check can fail.</b> Matching coordinates slot by slot, without reordering, gets the metric wrong: DT’s unit time vector would come out spacelike. <code>naive_map_wrong</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Spacetime.lean#L97">↓ :97</a></li>
+</ul></details>
+</article>
+
+<article class="step" id="edge-field" data-tags="L4"><div class="sh"><span class="tag">3</span><span class="st p">Proved</span></div>
+<h3 class="ev">The same force-carrier, and nothing extra</h3><h3 class="ph ln">Gauge field at the edge: four-dimensional, with massless gluons and no extra scalar</h3>
+<p class="ev">The strong force is carried by a field. In Dynamic Theory that field could, in principle, point along the mass direction or change along it. The paper chooses that it does neither. With that choice the field at the edge behaves exactly like the recipe’s four-dimensional one, its carriers (gluons) are massless, as observed, and no extra light particle appears.</p>
+<p class="ph">For any five-dimensional connection with A₄ = 0 at the edge and A<sub>μ</sub> obeying the Neumann condition<a href="#" class="r" data-t="neumann" aria-label="Reminder: Neumann and Dirichlet conditions">r</a> there, the mixed curvature<a href="#" class="r x" data-t="curvature" aria-label="Reminder: curvature">r</a> F<sub>μ4</sub> vanishes on the edge, the boundary term of the variation vanishes, and a gauge transformation preserves A₄ = 0 if and only if it does not depend on y at the edge. With the field independent of y, as adopted, F<sub>μ4</sub> = 0 everywhere and the covariant derivative along the mass axis is the ordinary one. The Neumann vector has a massless mode and the Dirichlet scalar has none<a href="#" class="r" data-t="zeromode" aria-label="Reminder: zero mode">r</a>, so the theory has massless gluons and no light colour-octet scalar.</p>
+<pre class="ln">theorem edge_curvature_ND (B : Connection 5)
+    (hBy : Differentiable ℝ (B 4))
+    (hD : ∀ w, w 4 = 0 → B 4 w = 0)      -- Dirichlet A₄
+    (z : Coord 5) (hz : z 4 = 0) (μ : Fin 4)
+    (hN : ∂_4 (B μ) z = 0) :               -- Neumann A_μ
+  curvature B μ 4 z = 0                   -- F_μ4 = 0</pre>
+<a class="ok ph" href="#checked">Round trip passed ↓</a>
+<div class="lks"><a class="lk" href="manuscript.html#sec:bridge:ids">↑ Paper §3.2 “Gauge field at the edge”</a><a class="lk" href="supplement.html#s3-gauge-field-at-the-edge">↑ Supplement S3 “Gauge field at the edge”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q16_GaugeRestriction.lean#L369">↓ the theorem: T_Q16_GaugeRestriction.lean:369</a></div>
+<details class="ph ln"><summary>Level 2: the pieces</summary><ul>
+<li><b>The boundary term vanishes</b> for both consistent pairings: Neumann A<sub>μ</sub> with Dirichlet A₄ (F<sub>μ4</sub> = 0), or the reverse (the variations δA<sub>μ</sub> vanish on the edge). <code>edge_term_vanishes</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q16_GaugeRestriction.lean#L384">↓ :384</a></li>
+<li><b>Residual gauge freedom.</b> A gauge transformation keeps A₄ = 0 at an edge point exactly when ∂<sub>y</sub>g = 0 there. <code>gauge_preserves_dirichlet_iff</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q16_GaugeRestriction.lean#L394">↓ :394</a></li>
+<li><b>Massless gluons, no light scalar.</b> A mode with f″ = 0 and f′(0) = 0 (Neumann) is constant: a massless four-dimensional vector. One with f″ = 0, f(0) = 0 (Dirichlet) that stays bounded on the half-line is zero: no massless A₄. <code>zero_mode_neumann</code>, <code>zero_mode_dirichlet_bounded</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q16_GaugeRestriction.lean#L424">↓ :424</a></li>
+<li><b>With the field independent of y.</b> The five-dimensional curvature is the pulled-back four-dimensional one, the covariant derivative along y is the ordinary derivative and stays gauge covariant, and the coupling does not depend on the matter field’s mass. <code>curvature_pullback_y</code>, <code>covD_y</code>, <code>noflux_preserved</code>, <code>coupling_universal</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q16_GaugeRestriction.lean#L141">↓ :141</a></li>
+</ul></details>
+</article>
+
+<article class="step" id="coupling" data-tags="L6 L3 S1 S3"><div class="sh"><span class="tag">4</span><span class="st p">Proved, one step checked numerically</span></div>
+<h3 class="ev">The same strength setting</h3><h3 class="ph ln">Coupling: β = 6/g², and no other</h3>
+<p class="ev">The recipe works on a grid and has a strength knob, β. Dynamic Theory has its own coupling strength, g. Matching the two allows exactly one setting, β = 6/g². One step in the match, how a tiny grid square stands in for the smooth field, is standard physics that the computer does not prove; a separate program checks it with numbers instead.</p>
+<p class="ph">The plaquette obeys 1 − Re tr e<sup>X</sup>/N = −tr X²/(2N) + R with |R| ≤ (tr X²)²/(24N) for every anti-Hermitian<a href="#" class="r x" data-t="antiherm" aria-label="Reminder: anti-Hermitian">r</a> X. With the classical continuum step U<sub>p</sub> = exp(a²𝔉<sub>μν</sub> + O(a³)), matching the Wilson weight to DT’s action density in its normalisation gives β = 2N/g² = 6/g² (N = 3), and no other coefficient. The expansion and the uniqueness of the coefficient are proved; the classical continuum step is the standard one, checked numerically but not proved. The quantum running gives the same coefficient (card 5).</p>
+<pre class="ln">theorem plaquette_term (X : Mat n) (hX : Xᴴ = -X) :
+  0 ≤ s ∧ |(1 - Re tr (exp X) / N) - s / (2N)|
+            ≤ s² / (24 N)
+-- s = -Re tr (X * X),  N = n + 1
+
+theorem beta_unique (g β s : ℝ) (hg : g ≠ 0) (hs : s ≠ 0)
+    (h : β * (s / (2N)) = s / g ^ 2) :
+  β = 2N / g ^ 2                -- = 6 / g² for SU(3)</pre>
+<a class="ok ph" href="#checked">Round trip passed ↓</a>
+<div class="lks"><a class="lk" href="manuscript.html#sec:bridge:ids">↑ Paper §3.2 “Coupling”, eq. (2)</a><a class="lk" href="supplement.html#s3-wilson-coupling">↑ Supplement S3 “Wilson coupling”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/WilsonPrescription.lean#L133">↓ expansion: WilsonPrescription.lean:133</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/WilsonPrescription.lean#L194">↓ uniqueness: :194</a></div>
+<details class="ph ln"><summary>Level 2: the pieces, and two numerical checks</summary><ul>
+<li><b>The match, with an explicit error.</b> For anti-Hermitian 𝔉 and X = a²𝔉, with β = 2N/g², the Wilson term β(1 − Re tr e<sup>X</sup>/N) equals DT’s density a⁴(−(1/g²) Re tr 𝔉²) up to an explicit O(a⁸) bound. <code>wilson_beta_matching</code>, <code>su3_beta</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/WilsonPrescription.lean#L165">↓ :165</a></li>
+<li><b>Normalisation.</b> Generators T<sub>a</sub> = λ<sub>a</sub>/2 with tr T<sub>a</sub>T<sub>b</sub> = δ<sub>ab</sub>/2, the conversion between DT’s and the construction’s conventions, and DT’s action density −¼F<sup>a</sup>F<sup>a</sup> in those terms. <code>trace_T_mul_T</code>, <code>action_density</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/Layer3/Lean/T_Q15_ColourNormalisation.lean#L72">↓ T_Q15_ColourNormalisation.lean:72</a></li>
+<li><b>An admissible observable.</b> DT’s action density on the lattice is continuous, gauge invariant and local, as the construction requires of its observables. <code>actionDensity_admissible</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/Observables.lean#L97">↓ Observables.lean:97</a></li>
+<li><b>The expansion, checked independently (SageMath).</b> For random anti-Hermitian matrices the remainder never exceeds the bound (largest ratio R/bound 0.50, no violations), and the relative difference falls as a⁴: 2.6 × 10⁻³ at a = 0.5, 2.6 × 10⁻⁷ at a = 0.05. <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/scripts/wilson_expansion_check.sage">↓ wilson_expansion_check.sage</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/wilson_expansion_check.out.txt">↓ output</a></li>
+<li><b>The unproved step, checked numerically (Python).</b> For a random smooth SU(3) connection, the relative error of log U<sub>p</sub> against a²𝔉 halves each time a halves (ratio 2.0), and the error of the Wilson term against DT’s density falls fourfold (ratio 4.0): the expected orders a and a². <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/scripts/plaquette_continuum_check.py">↓ plaquette_continuum_check.py</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/plaquette_continuum_check.out.txt">↓ output</a></li>
+</ul></details>
+</article>
+</div>
+</div></section>
+
+<section class="band pale" id="consequences"><div class="wrap">
+<h2 class="ev">What follows for Dynamic Theory</h2><h2 class="ph ln">Level 1: consequences</h2>
+<p class="ev">Once the ingredients match, two known features of the strong force carry over to Dynamic Theory, with numbers the computer has checked.</p>
+<p class="ph ln">Each consequence has three parts, kept apart: what the construction proves (the running family and the form of its short-distance relations), what is group theory (the SU(3) coefficients, computed in Lean), and what is a change of normalisation (to DT’s g, by β = 6/g²). The coefficients are the standard perturbative ones; what is new is that they hold in a constructed theory connected to DT’s definitions.</p>
+<div class="steps">
+
+<article class="step" id="asymptotic-freedom" data-tags="L8"><div class="sh"><span class="tag">5</span><span class="st p">Proved</span></div>
+<h3 class="ev">The force weakens at short distances</h3><h3 class="ph ln">Asymptotic freedom in DT’s normalisation</h3>
+<p class="ev">In the recipe, the strength of the force changes with distance: the closer you look, the weaker it gets (a discovery that won the 2004 Nobel Prize). Translated into Dynamic Theory’s terms, it weakens at exactly the textbook rate. Run the other way, demanding the textbook rate fixes the “6” in β = 6/g², without the step the computer does not prove.</p>
+<p class="ph">The adjoint Casimir<a href="#" class="r x" data-t="casimir" aria-label="Reminder: Casimir">r</a> of SU(3), computed in Lean in the construction’s normalisation, fixes the slope of the running coupling. In DT’s normalisation the bare coupling of the constructed family obeys g²(a) ln(1/a) → 8π²/11, that is α<sub>s</sub>(a) ln(1/a) → 2π/11: the standard one-loop asymptotic freedom<a href="#" class="r" data-t="af" aria-label="Reminder: asymptotic freedom">r</a> of pure SU(3), β₀ = 11. Conversely, if g² = k/β runs with this universal coefficient then k = 6, which fixes β = 6/g² without the classical continuum step.</p>
+<pre class="ln">theorem dt_su3_one_loop (C : YM.Family su3.core)
+    (h : C.Makes) (p : ℕ) :
+  Tendsto (fun N ↦ (6 / β N p) * log (1 / a N))
+      atTop (𝓝 (8 * π ^ 2 / 11)) ∧
+  Tendsto (fun N ↦ 6 / β N p) atTop (𝓝 0)
+
+theorem beta_normalisation_unique … (c : ℝ)
+    (hc : (c / β N p) * log (1 / a N) → 8π²/11) :
+  c = 6</pre>
+<a class="ok ph" href="#checked">Round trip passed ↓</a>
+<div class="lks"><a class="lk" href="manuscript.html#sec:bridge:cons">↑ Paper §3.3 “Asymptotic freedom”, eq. (3)</a><a class="lk" href="supplement.html#s3-running-and-trace-anomaly">↑ Supplement S3 “Running and trace anomaly”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/OneLoop.lean#L124">↓ the theorem: OneLoop.lean:124</a></div>
+<details class="ph ln"><summary>Level 2: the arithmetic</summary><ul>
+<li><b>Casimir and slope.</b> C<sub>A</sub> = 18 in the construction’s normalisation (= 2N²), so its running slope is 2b₀ = 33/(4π²): β/ln(1/a) → 33/(4π²). <code>su3_casimir</code>, <code>su3_slope</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/OneLoop.lean#L110">↓ :110</a></li>
+<li><b>In DT’s terms.</b> With g² = 6/β, g² ln(1/a) → 6 · 4π²/33 = 8π²/11, and α<sub>s</sub> = g²/4π gives 2π/11. <code>dt_su3_one_loop</code></li>
+<li><b>The 6 from the running alone.</b> Any c with (c/β) ln(1/a) → 8π²/11 must be 6. <code>beta_normalisation_unique</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/OneLoop.lean#L162">↓ :162</a></li>
+</ul></details>
+</article>
+
+<article class="step" id="trace-anomaly" data-tags="L8 S2"><div class="sh"><span class="tag">6</span><span class="st p">Proved, in the construction’s scheme</span></div>
+<h3 class="ev">Dynamic Theory’s own energy carries the quantum signature</h3><h3 class="ph ln">Trace anomaly: DT’s action density carries it</h3>
+<p class="ev">Without quantum effects this theory has no built-in length scale. Quantum effects give it one, and that shows up as a particular quantity (the “trace”) being non-zero where it would otherwise vanish. The recipe proves this happens. The paper shows that the field the recipe measures it with is Dynamic Theory’s own energy density, and computes the size of the effect for the strong force.</p>
+<p class="ph">The construction’s short-distance test compares the trace Θ of the reconstructed stress tensor<a href="#" class="r x" data-t="stress" aria-label="Reminder: stress tensor">r</a> with a free field. For DT’s colour group this comparison field is ¼ Σ<sub>a</sub>F<sup>a</sup>F<sup>a</sup>, DT’s action density, whose free two-point function is 24/(π⁴|x−y|⁸) for SU(3). The construction’s renormalisation-group comparison, Θ → 4d₂ · ¼F<sup>a</sup>F<sup>a</sup>, has d₂ = −33/(16π²) for SU(3) in its normalisation, and 4d₂ = −2b₀, minus its running slope. Converted with β = 6/g², this is the one-loop trace anomaly<a href="#" class="r" data-t="anomaly" aria-label="Reminder: trace anomaly">r</a> Θ = (β(g)/2g) F<sup>a</sup>F<sup>a</sup>.</p>
+<pre class="ln">theorem square4_su3 :
+  square4 SUthree = (1/4) • ∑ i, ∑ j, pair i j i j
+
+theorem dt_free_density_correlator (hx : x 0 ≠ x 1) :
+  ⟨(¼F²)(x₀) (¼F²)(x₁)⟩_free
+    = 24 / π ^ 4 * ‖x 0 - x 1‖⁻⁸
+
+theorem su3_four_d2 :
+  4 * d2 SUthree = -(2 * b0 SUthree)</pre>
+<a class="ok ph" href="#checked">Round trip passed ↓</a>
+<div class="lks"><a class="lk" href="manuscript.html#sec:bridge:cons">↑ Paper §3.3 “Trace anomaly”</a><a class="lk" href="supplement.html#s3-running-and-trace-anomaly">↑ Supplement S3 “Running and trace anomaly”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/TraceField.lean#L40">↓ the theorems: TraceField.lean:40</a></div>
+<p class="ph mute">The anomaly relation itself is proved inside the construction, at the level of its short-distance limit and in its scheme. The paper does not claim the full operator identity for the renormalised composite operator, with its mixing and contact terms, beyond what the construction proves. Its contribution is the SU(3) coefficient and the identification of the comparison field with DT’s density.</p>
+<details class="ph ln"><summary>Level 2: the pieces, and a numerical check</summary><ul>
+<li><b>The comparison field is DT’s density</b>, by definition-unfolding (<code>rfl</code>). <code>square4_su3</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/TraceField.lean#L40">↓ :40</a></li>
+<li><b>Its free correlator</b>, 3 · dim/π⁴ · |x−y|⁻⁸ with dim su(3) = 8. <code>dt_free_density_correlator</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/TraceField.lean#L46">↓ :46</a></li>
+<li><b>The coefficient.</b> d₂ = −b₀/2 = −33/(16π²), so 4d₂ = −2b₀. <code>su3_d2</code>, <code>su3_four_d2</code> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/TraceField.lean#L56">↓ :56</a></li>
+<li><b>The Wick contraction<a href="#" class="r x" data-t="wick" aria-label="Reminder: Wick contraction">r</a>, checked independently (SageMath).</b> ⟨F<sup>a</sup>F<sup>a</sup>(x) F<sup>b</sup>F<sup>b</sup>(0)⟩<sub>free</sub> = 48 · dim/(π⁴x⁸); with the factor ¼ squared, 3 · dim/(π⁴x⁸) = 24/(π⁴x⁸) for SU(3). <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/scripts/free_F2_normalisation.sage">↓ free_F2_normalisation.sage</a> <a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/02_results/free_F2_normalisation.out.txt">↓ output</a></li>
+</ul></details>
+</article>
+
+<article class="step" id="free-photon" data-tags="L9"><div class="sh"><span class="tag">7</span><span class="st h">Routine, Lean-checked</span></div>
+<h3 class="ev">The same machinery gives a free photon</h3><h3 class="ph ln">The free photon, Euclidean level</h3>
+<p class="ev">The same tools give light without charges (a free photon), but only in the mathematically simpler “imaginary time” version, not yet as a full quantum theory in real time.</p>
+<p class="ph">The construction’s free comparison model holds for any gauge group, simple or not. For U(1) it gives a reflection-positive<a href="#" class="r x" data-t="rp" aria-label="Reminder: reflection positivity">r</a> Euclidean free photon with ⟨(¼F²)(x)(¼F²)(y)⟩ = 3/(π⁴|x−y|⁸). The result is Euclidean only: the construction reconstructs a Wightman theory inside its interacting argument, and the paper does not extend that to the free photon.</p>
+<pre class="ln">theorem dt_free_photon_hierarchy :
+  (Maxwell.Free.Model (frames Uone)).Hierarchy
+
+theorem dt_free_photon_correlator (hx : x 0 ≠ x 1) :
+  ⟨(¼F²)(x₀) (¼F²)(x₁)⟩ = 3 / π ^ 4 * ‖x 0 - x 1‖⁻⁸</pre>
+<div class="lks"><a class="lk" href="manuscript.html#sec:bridge:cons">↑ Paper §3.3, last paragraph</a><a class="lk" href="supplement.html#s3-free-photon">↑ Supplement S3 “Free photon”</a><a class="lk" href="https://github.com/dsteele3141/Dynamic-Theory-YM/blob/1ec8129/01_code/lean/bridge/YangMillsBridge/FreePhoton.lean#L90">↓ FreePhoton.lean:90</a></div>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="scope"><div class="wrap">
+<h2 class="ev">What these checks do not show</h2><h2 class="ph ln">What §3 shows, and what it does not</h2>
+<ul class="ev" style="max-width:72ch">
+<li>They show Dynamic Theory’s ingredients <i>match</i> the recipe’s. Some ingredients are chosen, not derived from Dynamic Theory: that the symmetry acts as a force, that there are three copies, and that there is no overall twist.</li>
+<li>One step (how a grid square stands in for the smooth field) is checked by numbers, not proved.</li>
+<li>Nothing here proves the mass gap, the famous open problem. That is the subject of <a href="explainer.html">§8</a>.</li>
+</ul>
+<ul class="ph ln" style="max-width:72ch">
+<li><b>Matches, not derivations.</b> The identifications show that DT’s inputs match the construction’s hypotheses, given the adopted ones. Adopted: the Yang–Mills action and its normalisation, that the colour symmetry is gauged, N = 3, unit colour determinant, and the gauge field’s independence of y with A₄ = 0 (paper §2).</li>
+<li><b>One step is numerical.</b> The classical continuum step U<sub>p</sub> = exp(a²𝔉 + O(a³)) is checked numerically, not proved; the quantum running fixes the same coefficient without it.</li>
+<li><b>Scope of the consequences.</b> The trace anomaly holds at the level of the construction’s short-distance limit and in its scheme; the free photon is Euclidean only.</li>
+<li><b>Not the mass gap.</b> The construction gives a theory but not its spectrum; how far it is from a mass gap is <a href="explainer.html">§8</a>.</li>
+<li><b>What Lean certifies.</b> The formal statements, from the definitions, with standard axioms only. Whether the construction’s definitions mean what their names say is compared with the textbook axioms in Supplement S1.</li>
+</ul>
+</div></section>
+
+<section class="band pale" id="checked"><div class="wrap">
+<h2>How each sentence was checked</h2>
+<p class="ph ln" style="max-width:72ch">Each card’s Physics sentence was given, without its Lean statement, to an independent model (Codex), which wrote a Lean statement from the sentence alone. Lean then checked that the blind statement and the anchor each follow from the other with short glue. A sentence that fails is rewritten.</p>
+<p class="ev" style="max-width:72ch">Each Physics sentence was turned back into computer code by a different AI that never saw the original code; the computer then checked that the two say the same thing.</p>
+<div id="rt-results" class="rtab ph ln"><table>
+<tr><th style="text-align:left">Card</th><th style="text-align:left">Result</th></tr>
+<tr><td style="text-align:left">1 Colour group</td><td style="text-align:left">Equivalent to the anchor</td></tr>
+<tr><td style="text-align:left">2 Metric, cones, Lorentz group</td><td style="text-align:left">Equivalent; the blind version used the construction’s own Lorentz group</td></tr>
+<tr><td style="text-align:left">3 Gauge field at the edge</td><td style="text-align:left">Proved, slightly stronger: no smoothness of A₄ is needed. The zero-mode statements were proved on the half-line y ≥ 0, more carefully than the anchors</td></tr>
+<tr><td style="text-align:left">4 Coupling</td><td style="text-align:left">Expansion: anchor ⇒ blind, blind ⇒ the anchor’s bound. β: equivalent</td></tr>
+<tr><td style="text-align:left">5 Asymptotic freedom</td><td style="text-align:left">Equivalent, both directions of the card</td></tr>
+<tr><td style="text-align:left">6 Trace anomaly</td><td style="text-align:left">Equivalent: d₂, 4d₂ = −2b₀, and the correlator</td></tr>
+</table>
+<p class="mute">0 and 7 were not round-tripped separately: card 0 combines cards 1 and 2 with the construction’s output, and card 7 is routine. Every glue proof compiles with Lean’s three standard axioms only.</p></div>
+</div></section>
+<script>
+const RT={"dt": "<b>Dynamic Theory (DT)</b>: the theory the paper is about. It works in five dimensions: four of spacetime and a fifth, y ≥ 0, that measures mass. Our four-dimensional world is the edge y = 0. Its colour symmetry is derived; its gauge dynamics are adopted from the Standard Model (paper §2).", "construction": "<b>The construction</b>: a Lean 4 proof (Yang–Mills Group 2026) that lattice Yang–Mills theory with the Wilson action, for any compact simple gauge group, has a continuum limit along subsequences, that the limit reconstructs a Wightman theory in four dimensions, and that it is not free.", "wilson": "<b>Lattice gauge theory and the Wilson action</b>: a group element U on each link of a four-dimensional grid of spacing a. U<sub>p</sub> is the ordered product of the four links round a unit square (plaquette). The Wilson action sums 1 − Re tr U<sub>p</sub>/N over plaquettes; configurations are weighted by e<sup>−βS<sub>W</sub></sup>, so large β means weak coupling.", "wightman": "<b>A Wightman theory</b> is a relativistic quantum field theory satisfying the standard axioms: a Hilbert space with a unique vacuum, fields smeared with test functions, Poincaré covariance, positive energy, and locality (fields at spacelike separation commute).", "euclid": "<b>Euclidean</b>: time replaced by imaginary time, t → −iτ, so spacetime has an ordinary positive distance. Lattice and constructive work is done there, then continued back to real time.", "os": "<b>Osterwalder–Schrader reconstruction</b>: Euclidean correlation functions that are symmetric, covariant and reflection-positive can be continued back to a Wightman theory in Minkowski space.", "su3": "<b>SU(3)</b>: 3×3 complex matrices U with U†U = 1 and det U = 1, the gauge group of the strong force. <b>U(3)</b> drops the determinant condition: it is SU(3) together with the overall phases e<sup>iθ</sup>·𝟙.", "clifford": "<b>DT’s Clifford algebra</b>: five 4×4 matrices γ<sub>j</sub> with γ<sub>i</sub>γ<sub>j</sub> + γ<sub>j</sub>γ<sub>i</sub> = 2η<sub>ij</sub>, acting on DT’s four-component spinor. A symmetry that commutes with all of them acts on colour without mixing in spin.", "commutant": "<b>Commutant</b>: the set of all matrices that commute with every matrix in a given set.", "centralu1": "<b>The central U(1)</b>: the overall phases e<sup>iθ</sup>·𝟙 in U(3). They commute with everything. In the Standard Model the corresponding symmetry is baryon number, which is not gauged.", "lorentz": "<b>The proper orthochronous Lorentz group</b>: linear maps of spacetime with determinant 1 that preserve t² − x² − y² − z² and do not reverse the direction of time, i.e. rotations and boosts.", "neumann": "<b>Boundary conditions at the edge y = 0.</b> Neumann: the field’s derivative along y vanishes there. Dirichlet: the field itself vanishes there.", "curvature": "<b>Curvature (field strength)</b>: F<sub>ab</sub> = ∂<sub>a</sub>A<sub>b</sub> − ∂<sub>b</sub>A<sub>a</sub> + [A<sub>a</sub>, A<sub>b</sub>] for a gauge field A. F<sub>μ4</sub> is the mixed component, one index in spacetime and one along the mass axis.", "zeromode": "<b>Zero mode</b>: a solution that does not vary along y, so in four dimensions it carries no mass. A field with a zero mode gives a massless particle; a field without one gives only massive ones.", "antiherm": "<b>Anti-Hermitian</b>: a matrix X with X† = −X. The Lie algebra of SU(N) is the traceless anti-Hermitian matrices, and U = e<sup>X</sup> is then unitary.", "casimir": "<b>Adjoint Casimir C<sub>A</sub></b>: a group-theory number measuring how strongly gluons couple to each other. It is N for SU(N) in the usual normalisation; in the construction’s normalisation it is 2N² = 18.", "af": "<b>Asymptotic freedom</b>: the strong coupling falls, logarithmically, at short distances. At one loop g²(μ) ≈ 8π²/(β₀ ln(μ/Λ)), with β₀ = 11 for pure SU(3) (Gross, Wilczek, Politzer 1973). Here μ = 1/a.", "anomaly": "<b>Trace anomaly</b>: classically, pure Yang–Mills has no length scale, so the trace Θ of its stress tensor vanishes. Quantum running breaks this: Θ = (β(g)/2g) F<sup>a</sup>F<sup>a</sup>, with β(g) the beta function.", "stress": "<b>Stress tensor</b> T<sub>μν</sub>: the energy, momentum and pressure of a field. Its trace is Θ = T<sup>μ</sup><sub>μ</sub>.", "wick": "<b>Wick contraction</b>: in a free theory, a correlation of products of fields is the sum over all ways of pairing the fields, each pair giving the two-point function.", "rp": "<b>Reflection positivity</b>: a positivity property of Euclidean correlations under time reflection. It is what lets a Euclidean theory be turned back into a quantum theory with a positive inner product."};
+let rpop=null;
+function rClose(){if(rpop){rpop.remove();rpop=null;}}
+document.addEventListener('click',e=>{const a=e.target.closest('a.r');
+  if(!a){if(rpop&&!e.target.closest('.rpop'))rClose();return;}
+  e.preventDefault();const d=RT[a.dataset.t];if(!d)return;rClose();
+  rpop=document.createElement('div');rpop.className='rpop';rpop.setAttribute('role','note');rpop.innerHTML=d;
+  document.body.appendChild(rpop);const b=a.getBoundingClientRect(),w=Math.min(340,window.innerWidth-24);
+  rpop.style.left=Math.max(12,Math.min(b.left+window.scrollX-20,window.scrollX+window.innerWidth-w-12))+'px';rpop.style.top=(b.bottom+window.scrollY+8)+'px';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')rClose();});
+const mbtns=[...document.querySelectorAll('.rsw button')];
+function setRm(v){document.body.dataset.rm=v;mbtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v));try{localStorage.setItem('mg-rm',v)}catch(e){};rClose();}
+mbtns.forEach(b=>b.addEventListener('click',()=>setRm(b.dataset.m)));
+const btns=[...document.querySelectorAll('.sw:not(.rsw) button')];
+function setLv(v){document.body.dataset.lv=v;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('mg-lv',v)}catch(e){}}
+btns.forEach(b=>b.addEventListener('click',()=>setLv(b.dataset.v)));
+try{const v=localStorage.getItem('mg-rm');if(v&&['off','key','all'].includes(v))setRm(v);const l=localStorage.getItem('mg-lv');if(l&&['ev','ph','ln'].includes(l))setLv(l)}catch(e){}
+</script>
+</body>
+</html>
