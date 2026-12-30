@@ -768,7 +768,7 @@ function drawWalk(){
   drawSquare(ev);
   const st=state(),f=Math.exp(-st.beta*(1-Math.cos(tot*Math.PI/180))),fs=Math.exp(-2*(1-Math.cos(tot*Math.PI/180)));
   $('verdict').textContent=ev?(tot===0?'The turns cancel: square p closes up.':`Total turn ${turnTxt(tot)}: square p does not close up.`):`θ_p = ${eff.map((e,i)=>(i&&e>=0?'+':'')+e).join(' ')} = ${tot}° (mod 360°)`;
-  $('like').textContent=ev?`With the rule as weak as the slider above sets it, this square makes the whole pattern ${f.toFixed(3)} times as likely as a perfectly closed one. With a strong rule (β = 2) it would be ${fs.toFixed(2)} times.`:`Weight factor e^(−β(1−cos θ_p)) = ${f.toFixed(4)} at the current β; ${fs.toFixed(3)} at β = 2.`;
+  $('like').textContent=ev?`With the rule as weak as the slider above sets it, this square makes the whole pattern ${f.toFixed(3)} times as likely as it would be if the square closed perfectly. With a strong rule (β = 2) it would be ${fs.toFixed(2)} times.`:`Weight factor e^(−β(1−cos θ_p)) = ${f.toFixed(4)} at the current β; ${fs.toFixed(3)} at β = 2.`;
 }
 $('strip').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;dial[i]=norm(dial[i]+ +b.dataset.d);drawWalk();});
 document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{const p=presets[+b.dataset.p];dial=p==='rnd'?dial.map(()=>15*Math.round((Math.random()*360-180)/15)):p?p.slice():window.__pInit.slice();drawWalk();}));
