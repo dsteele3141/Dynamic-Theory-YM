@@ -403,6 +403,5 @@ function setLv(v){document.body.dataset.lv=v;document.querySelectorAll('.srcfold
 btns.forEach(b=>b.addEventListener('click',()=>setLv(b.dataset.v)));
 try{const v=localStorage.getItem('mg-rm');if(v&&['off','key','all'].includes(v))setRm(v);const l=localStorage.getItem('mg-lv');if(l&&['ev','ph','ln'].includes(l))setLv(l)}catch(e){}
 </script>
-<script src="https://dsteele3141.github.io/assets/ask-claude.js" defer></script>
 </body>
 </html>
